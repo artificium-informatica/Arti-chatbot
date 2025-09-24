@@ -1,0 +1,31 @@
+# Requirements
+
+1. The web page implements a Chatbot functionality. **DONE**
+2. Web Interface requirements:  
+2.1. The web page is a single page **DONE**  
+2.2. It should be accessible for smartphones and laptops. **DONE**  
+2.3. A header with simple logo and dark color. **DONE**  
+2.4. Main area where the interaction (chat history) is visible - white or very light color background **DONE**  
+2.5. If chat history is too bit to fit on screen show only latest part of the history but allow to scroll up to browse earlier history. **DONE**  
+2.6. Bottom area (visible all the time) which a place for next user input **DONE**  
+2.7. Footer with centered text "Powered by Artificium Informatica" with link to web page   **DONE**  
+3. It has an interface to external LLM (the LLM responds based on user chat history) **DONE**  
+4. The external LLM provider is configurable (can be HuggingFace or OpenAI) and web page communicates with it via API with API_KEY. **DONE**  
+5. The code should be written in TypeScript and React. **DONE**  
+
+## Current limitations
+
+6. Current Limitation: now assume no concurrent chat session. Single session - only one user. 
+7. Current Limitation: No authentication and authorization. 
+
+
+## Additional Implementation Details
+
+8. LLM Provider: Start with HuggingFace integration (OpenAI support to be added later) **DONE**
+9. Message Storage: Chat history stored in browser sessionStorage (persists during session, cleared on tab close) **DONE**
+10. Message Format: Text-only messages initially (no rich content/markdown support) **DONE**
+11. Error Handling: Standard error handling for API failures, network issues, and rate limiting **DONE**
+12. Configuration: API keys and provider settings via environment variables **DONE**
+13. Message Types: Support for user messages and assistant responses only **DONE**
+14. Use serverless Functions for API calls to LLM. Use in Netlify: create API routes that handle LLM requests server-side then call it from the frontend. **DONE**
+

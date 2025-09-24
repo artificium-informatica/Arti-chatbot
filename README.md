@@ -1,0 +1,149 @@
+# AI Chatbot Application
+
+A modern, responsive chatbot application built with React, TypeScript, and Netlify Serverless Functions. Features real-time conversations with AI models through HuggingFace API integration.
+
+## ✨ Features
+
+- **Modern UI**: Clean, responsive design with message bubbles and typing indicators
+- **Real-time Chat**: Live conversations with AI assistant
+- **Session Storage**: Chat history persisted during browser session
+- **Error Handling**: Robust error handling with user-friendly messages
+- **Serverless Backend**: Netlify Functions for secure API calls
+- **Mobile Responsive**: Optimized for smartphones, tablets, and desktop
+
+
+UI based on [Figma project designed by slothUI](https://www.figma.com/community/file/1393822153168458311)
+
+![Screenshot](./screenshot.png)
+
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+ installed
+- HuggingFace account and API key
+- Git
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd ai-chatbot
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   # Copy the example file
+   cp .env.local.example .env.local
+   
+   # Edit .env.local and add your HuggingFace API key and LLM model of your choice
+   HUGGINGFACE_API_KEY=your_actual_api_key_here
+   HUGGINGFACE_MODEL=meta-llama/Llama-3.1-8B
+   ```
+
+4. **Run the development server**
+   ```bash
+   # For frontend development
+   npm run dev
+   
+   # For full-stack development with functions
+   npm run dev:netlify
+   ```
+
+5. **Open your browser**
+   - Frontend only: http://localhost:5173
+   - With Netlify Functions: http://localhost:8888
+
+## 🔑 Getting HuggingFace API Key
+
+1. Visit [HuggingFace](https://huggingface.co/)
+2. Sign up or log in to your account
+3. Go to Settings → Access Tokens
+4. Create a new token with read permissions
+5. Copy the token to your `.env.local` file
+
+
+## 🔧 Development Scripts
+
+- `npm run dev` - Start development server (frontend only)
+- `npm run dev:netlify` - Start with Netlify Functions
+- `npm run build` - Build for production
+- `npm run lint` - Run ESLint
+- `npm run preview` - Preview production build
+- `npm run deploy` - Deploy to Netlify
+
+## 🌐 Deployment
+
+### Netlify Deployment
+
+1. **Build and deploy**
+   ```bash
+   npm run build
+   npm run deploy
+   ```
+
+2. **Set environment variables in Netlify**
+   - Go to Netlify dashboard
+   - Site settings → Environment variables
+   - Add `HUGGINGFACE_API_KEY` and `HUGGINGFACE_MODEL`
+
+3. **Domain configuration**
+   - Custom domain setup in Netlify dashboard
+   - HTTPS automatically configured
+
+
+## 🧪 Testing the Integration
+
+1. Start the development server with `npm run dev:netlify`
+2. Open http://localhost:8888
+3. Type a message and press Enter
+4. Verify the AI responds correctly
+5. Check browser console for any errors
+6. Test error scenarios (invalid API key, network issues)
+
+## 🔧 Configuration
+
+
+
+### Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `HUGGINGFACE_API_KEY` | Your HuggingFace API key | Required |
+| `HUGGINGFACE_MODEL` | Chat completion compatible model | `mistralai/Mixtral-8x7B-Instruct-v0.1` |
+
+## 🐛 Troubleshooting
+
+**Common Issues:**
+
+1. **API Key Error**: Verify your HuggingFace API key is correct
+2. **Model Compatibility**: Ensure your model supports Chat Completion API
+3. **Model Loading**: Some models may take time to load initially
+4. **CORS Issues**: Use `npm run dev:netlify` for local development
+5. **Rate Limiting**: HuggingFace has rate limits; wait and retry
+
+**Debug Steps:**
+
+1. Check browser console for errors
+2. Verify environment variables are set
+3. Test API key with HuggingFace directly
+4. Check network tab for failed requests
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
