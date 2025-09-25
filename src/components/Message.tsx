@@ -13,7 +13,7 @@ const Message: React.FC<MessageProps> = ({ message }) => {
   return (
     <div className={`message ${isUser ? 'message-user' : 'message-assistant'} ${hasError ? 'message-error' : ''}`}>
       <div className="message-avatar">
-        {isUser ? 'U' : 'AI'}
+        {isUser ? 'You' : 'AI'}
       </div>
       <div className="message-content">
         <div className="message-bubble">

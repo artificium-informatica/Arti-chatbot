@@ -230,8 +230,7 @@ const result = await client.chatCompletion({
     { role: 'assistant', content: 'Hi there!' },
     { role: 'user', content: 'How are you?' }
   ],
-  max_tokens: 200,
-  temperature: 0.7,
+  max_tokens: MAX_TOKENS,
 });
 ```
 

@@ -44,8 +44,6 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
    cp .env.local.example .env.local
    
    # Edit .env.local and add your HuggingFace API key and LLM model of your choice
-   HUGGINGFACE_API_KEY=your_actual_api_key_here
-   HUGGINGFACE_MODEL=meta-llama/Llama-3.1-8B
    ```
 
 4. **Run the development server**
@@ -92,7 +90,7 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 2. **Set environment variables in Netlify**
    - Go to Netlify dashboard
    - Site settings → Environment variables
-   - Add `HUGGINGFACE_API_KEY` and `HUGGINGFACE_MODEL`
+
 
 3. **Domain configuration**
    - Custom domain setup in Netlify dashboard
@@ -117,7 +115,7 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `HUGGINGFACE_API_KEY` | Your HuggingFace API key | Required |
-| `HUGGINGFACE_MODEL` | Chat completion compatible model | `mistralai/Mixtral-8x7B-Instruct-v0.1` |
+| `HUGGINGFACE_MODEL` | Chat completion compatible model | Required, for example `mistralai/Mixtral-8x7B-Instruct-v0.1` |
 
 ## 🐛 Troubleshooting
 

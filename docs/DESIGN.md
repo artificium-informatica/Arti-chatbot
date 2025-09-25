@@ -63,8 +63,8 @@ interface Message {
 
 **Required Environment Variables**
 ```env
-VITE_HUGGINGFACE_API_KEY=your_api_key_here
-VITE_HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
+HUGGINGFACE_API_KEY=your_api_key_here
+HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
 ```
 
 ## Deployment

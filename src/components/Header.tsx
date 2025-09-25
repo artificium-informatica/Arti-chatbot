@@ -5,6 +5,9 @@ const Header: React.FC = () => {
   return (
     <header className="header">
       <div className="header-content">
+        <div className="header-logo">
+          <img src="/AI_logo_blue.svg" alt="AI Logo" className="logo-image" />
+        </div>
         <h1 className="header-title">AI Chatbot</h1>
       </div>
     </header>

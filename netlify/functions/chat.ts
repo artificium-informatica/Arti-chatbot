@@ -5,6 +5,9 @@ import {
   InferenceClientProviderApiError 
 } from '@huggingface/inference';
 
+const MAX_TOKENS: number = 1000
+const MAX_MESSAGES: number = 15
+
 interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
@@ -44,7 +47,7 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
   try {
     // Get environment variables
     const apiKey = process.env.HUGGINGFACE_API_KEY;
-    const defaultModel = process.env.HUGGINGFACE_MODEL || 'microsoft/DialoGPT-medium';
+    const defaultModel = process.env.HUGGINGFACE_MODEL || 'mistralai/Mixtral-8x7B-Instruct-v0.1';
 
     if (!apiKey) {
       return {
@@ -69,8 +72,17 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
       };
     }
 
+    // Limit messages to the most recent MAX_MESSAGES to save input tokens
+    const limitedMessages = messages.length > MAX_MESSAGES 
+      ? messages.slice(-MAX_MESSAGES) 
+      : messages;
+
+    if (messages.length > MAX_MESSAGES) {
+      console.log(`Limited messages from ${messages.length} to ${MAX_MESSAGES} to save input tokens`);
+    }
+
     // Prepare chat messages for the API
-    const chatMessages = messages.map(msg => ({
+    const chatMessages = limitedMessages.map(msg => ({
       role: msg.role as 'user' | 'assistant',
       content: msg.content
     }));
@@ -79,8 +91,8 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
     const result = await client.chatCompletion({
       model: model,
       messages: chatMessages,
-      max_tokens: 200,
-      temperature: 0.7,
+      max_tokens: MAX_TOKENS,
+ 
     });
 
     // Extract response from chat completion
