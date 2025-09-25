@@ -1,9 +1,10 @@
-import { useReducer, useEffect } from 'react';
+import { useReducer, useEffect, useContext } from 'react';
 import type { ReactNode } from 'react';
 import type { Message } from '../types';
 import { chatService } from '../services/chatService';
 import { storageService } from '../services/storageService';
 import { ChatContext, type ChatContextType } from './chat-context';
+import { ModelSelectionContext } from './model-selection-context';
 
 interface ChatState {
   messages: Message[];
@@ -47,6 +48,7 @@ interface ChatProviderProps {
 
 export default function ChatProvider({ children }: ChatProviderProps) {
   const [state, dispatch] = useReducer(chatReducer, initialState);
+  const modelContext = useContext(ModelSelectionContext);
 
   // Load messages from sessionStorage on mount
   useEffect(() => {
@@ -91,8 +93,9 @@ export default function ChatProvider({ children }: ChatProviderProps) {
       // Get current messages including the new user message
       const currentMessages = [...state.messages, userMessage];
       
-      // Send to API
-      const assistantMessage = await chatService.sendMessage(currentMessages);
+      // Send to API with selected model
+      const selectedModel = modelContext?.selectedModel || 'deepSeekV3'; // fallback to default
+      const assistantMessage = await chatService.sendMessage(currentMessages, selectedModel);
       
       dispatch({ type: 'ADD_MESSAGE', payload: assistantMessage });
     } catch (error) {

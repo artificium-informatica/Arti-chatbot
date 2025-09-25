@@ -463,3 +463,394 @@ src/
 5. Asset optimization and deployment
 
 This design provides a solid foundation for building a scalable, maintainable chatbot application that meets all the specified requirements while allowing for future enhancements.
+
+---
+
+## 🆕 Feature Proposal: User LLM Selection
+
+### Overview
+Add the ability for users to select their preferred Large Language Model (LLM) from a predefined list of HuggingFace Chat Completion compatible models. This enhances user experience by allowing them to choose models based on their specific needs (speed vs quality trade-offs).
+
+### Feature Requirements
+
+#### User Experience
+- **Location**: Model selector integrated into the message input area
+- **Interface**: Simple dropdown with model names only
+- **Persistence**: Selection stored in `sessionStorage` (resets with browser session)
+- **Error Handling**: Show error message and allow user to pick another model if selected model fails
+
+#### Technical Specifications
+
+##### 1. Model Configuration
+```typescript
+// Environment variable approach for flexibility
+HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct,meta-llama/Llama-3.2-3B-Instruct,Qwen/Qwen2.5-7B-Instruct
+HUGGINGFACE_DEFAULT_MODEL=deepseek-ai/DeepSeek-V3-0324
+```
+
+##### 2. Data Models
+
+```typescript
+interface LLMOption {
+  id: string;
+  name: string;
+  displayName: string;
+  isAvailable: boolean;
+}
+
+interface ModelSelectionState {
+  selectedModel: string;
+  availableModels: LLMOption[];
+  lastError?: string;
+}
+```
+
+##### 3. Frontend Components
+
+###### ModelSelector Component
+```typescript
+interface ModelSelectorProps {
+  selectedModel: string;
+  availableModels: LLMOption[];
+  onModelChange: (modelId: string) => void;
+  disabled?: boolean;
+}
+
+const ModelSelector: React.FC<ModelSelectorProps> = ({
+  selectedModel,
+  availableModels,
+  onModelChange,
+  disabled = false
+}) => {
+  return (
+    <div className="model-selector">
+      <select 
+        value={selectedModel}
+        onChange={(e) => onModelChange(e.target.value)}
+        disabled={disabled}
+        className="model-dropdown"
+      >
+        {availableModels.map(model => (
+          <option key={model.id} value={model.id} disabled={!model.isAvailable}>
+            {model.displayName}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
+```
+
+###### Integration in MessageInput Component
+```typescript
+const MessageInput: React.FC = () => {
+  const { selectedModel, setSelectedModel, availableModels } = useModelSelection();
+  
+  return (
+    <div className="message-input-container">
+      <div className="input-controls">
+        <ModelSelector 
+          selectedModel={selectedModel}
+          availableModels={availableModels}
+          onModelChange={setSelectedModel}
+          disabled={isLoading}
+        />
+        <div className="message-input-area">
+          {/* Existing message input */}
+        </div>
+      </div>
+    </div>
+  );
+};
+```
+
+##### 4. State Management
+
+###### Model Selection Context
+```typescript
+interface ModelSelectionContextType {
+  selectedModel: string;
+  availableModels: LLMOption[];
+  setSelectedModel: (modelId: string) => void;
+  modelError: string | null;
+  clearModelError: () => void;
+}
+
+const ModelSelectionContext = createContext<ModelSelectionContextType | undefined>(undefined);
+
+export const useModelSelection = () => {
+  const context = useContext(ModelSelectionContext);
+  if (!context) {
+    throw new Error('useModelSelection must be used within ModelSelectionProvider');
+  }
+  return context;
+};
+```
+
+###### Storage Service Extension
+```typescript
+export class StorageService {
+  // Existing methods...
+  
+  private MODEL_STORAGE_KEY = 'ai-chatbot-selected-model';
+  
+  saveSelectedModel(modelId: string): void {
+    try {
+      sessionStorage.setItem(this.MODEL_STORAGE_KEY, modelId);
+    } catch (error) {
+      console.error('Failed to save selected model:', error);
+    }
+  }
+  
+  loadSelectedModel(): string | null {
+    try {
+      return sessionStorage.getItem(this.MODEL_STORAGE_KEY);
+    } catch (error) {
+      console.error('Failed to load selected model:', error);
+      return null;
+    }
+  }
+  
+  clearSelectedModel(): void {
+    try {
+      sessionStorage.removeItem(this.MODEL_STORAGE_KEY);
+    } catch (error) {
+      console.error('Failed to clear selected model:', error);
+    }
+  }
+}
+```
+
+##### 5. Backend Integration
+
+###### Chat Service Update
+```typescript
+export class ChatService {
+  async sendMessage(
+    messages: Message[], 
+    selectedModel?: string
+  ): Promise<Message> {
+    try {
+      const response = await fetch('/.netlify/functions/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: messages.map(msg => ({
+            role: msg.role,
+            content: msg.content,
+          })),
+          model: selectedModel, // Pass selected model
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.details || 'Failed to send message');
+      }
+
+      const data = await response.json();
+      return {
+        role: 'assistant',
+        content: data.message.content,
+        timestamp: new Date(),
+      };
+    } catch (error) {
+      console.error('Chat service error:', error);
+      throw error;
+    }
+  }
+}
+```
+
+###### Netlify Function Enhancement
+```typescript
+// netlify/functions/chat.ts - No changes needed!
+// The function already accepts optional model parameter
+// and falls back to environment default
+```
+
+##### 6. Model Configuration Management
+
+###### Environment Setup
+```bash
+# .env.local.example
+HUGGINGFACE_API_KEY=your_actual_api_key_here
+
+# Available models (comma-separated)
+HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct,meta-llama/Llama-3.2-3B-Instruct,Qwen/Qwen2.5-7B-Instruct
+
+# Default fallback model
+HUGGINGFACE_DEFAULT_MODEL=deepseek-ai/DeepSeek-V3-0324
+```
+
+###### Model List Service
+```typescript
+export class ModelService {
+  private static parseAvailableModels(): LLMOption[] {
+    const modelsEnv = import.meta.env.VITE_HUGGINGFACE_AVAILABLE_MODELS;
+    const defaultModel = import.meta.env.VITE_HUGGINGFACE_DEFAULT_MODEL;
+    
+    if (!modelsEnv) {
+      // Hardcoded fallback list
+      return [
+        { 
+          id: 'deepseek-ai/DeepSeek-V3-0324', 
+          name: 'deepseek-ai/DeepSeek-V3-0324',
+          displayName: 'DeepSeek V3 (Recommended)', 
+          isAvailable: true 
+        },
+        { 
+          id: 'meta-llama/Llama-3.1-8B-Instruct', 
+          name: 'meta-llama/Llama-3.1-8B-Instruct',
+          displayName: 'Llama 3.1 8B', 
+          isAvailable: true 
+        },
+        { 
+          id: 'meta-llama/Llama-3.2-3B-Instruct', 
+          name: 'meta-llama/Llama-3.2-3B-Instruct',
+          displayName: 'Llama 3.2 3B (Fast)', 
+          isAvailable: true 
+        },
+        { 
+          id: 'Qwen/Qwen2.5-7B-Instruct', 
+          name: 'Qwen/Qwen2.5-7B-Instruct',
+          displayName: 'Qwen 2.5 7B', 
+          isAvailable: true 
+        }
+      ];
+    }
+    
+    return modelsEnv.split(',').map(model => ({
+      id: model.trim(),
+      name: model.trim(),
+      displayName: this.formatDisplayName(model.trim()),
+      isAvailable: true
+    }));
+  }
+  
+  private static formatDisplayName(modelId: string): string {
+    // Convert model IDs to user-friendly names
+    const displayNames: Record<string, string> = {
+      'deepseek-ai/DeepSeek-V3-0324': 'DeepSeek V3 (Recommended)',
+      'meta-llama/Llama-3.1-8B-Instruct': 'Llama 3.1 8B',
+      'meta-llama/Llama-3.2-3B-Instruct': 'Llama 3.2 3B (Fast)',
+      'Qwen/Qwen2.5-7B-Instruct': 'Qwen 2.5 7B'
+    };
+    
+    return displayNames[modelId] || modelId;
+  }
+  
+  static getAvailableModels(): LLMOption[] {
+    return this.parseAvailableModels();
+  }
+  
+  static getDefaultModel(): string {
+    return import.meta.env.VITE_HUGGINGFACE_DEFAULT_MODEL || 'deepseek-ai/DeepSeek-V3-0324';
+  }
+}
+```
+
+##### 7. Error Handling Strategy
+
+###### Error Display Component
+```typescript
+const ModelErrorAlert: React.FC<{ error: string; onRetry: () => void; onModelChange: () => void }> = ({
+  error,
+  onRetry,
+  onModelChange
+}) => (
+  <div className="model-error-alert">
+    <p>Model Error: {error}</p>
+    <div className="error-actions">
+      <button onClick={onRetry}>Retry</button>
+      <button onClick={onModelChange}>Choose Different Model</button>
+    </div>
+  </div>
+);
+```
+
+###### Error Handling Flow
+1. **Model Selection**: User selects a model from dropdown
+2. **API Call**: Chat service sends request with selected model
+3. **Error Detection**: If model-specific error occurs (model not supported, unavailable, etc.)
+4. **User Notification**: Show error message with model name
+5. **User Action**: Allow user to:
+   - Retry with same model
+   - Select different model from dropdown
+6. **No Auto-Fallback**: Respect user choice, don't silently switch models
+
+##### 8. UI/UX Design
+
+###### Visual Design
+- **Dropdown Style**: Matches existing input field styling
+- **Position**: Left side of message input area
+- **Width**: Auto-sized based on longest model name
+- **Disabled State**: Grayed out during message sending
+- **Loading State**: Show spinner during model switching
+
+###### CSS Styling
+```css
+.model-selector {
+  margin-right: 0.5rem;
+}
+
+.model-dropdown {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+  font-size: 0.9rem;
+  min-width: 180px;
+}
+
+.model-dropdown:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.model-error-alert {
+  background: #fee;
+  border: 1px solid #fcc;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.error-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.error-actions button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+```
+
+### Implementation Plan
+
+#### Phase 1: Core Infrastructure
+1. Create `LLMOption` and `ModelSelectionState` interfaces
+2. Extend `StorageService` with model persistence methods
+3. Create `ModelService` for configuration management
+4. Set up environment variables for model configuration
+
+#### Phase 2: UI Components
+1. Build `ModelSelector` component
+2. Integrate selector into `MessageInput` component
+3. Create `ModelErrorAlert` component
+4. Add responsive CSS styling
+
+#### Phase 3: State Management
+1. Create `ModelSelectionContext` and provider
+2. Integrate with existing `ChatContext`
+3. Add model selection to chat service calls
+4. Implement error handling flow
+
+#### Phase 4: Testing & Polish
+1. Test all supported models
+2. Verify error handling scenarios
+3. Test persistence across page reloads
+4. Responsive design validation
+

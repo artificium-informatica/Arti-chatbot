@@ -50,6 +50,33 @@ export class StorageService {
       return { used: 0, available: 5 * 1024 * 1024 };
     }
   }
+
+  private MODEL_STORAGE_KEY = 'ai-chatbot-selected-model';
+  
+  saveSelectedModel(modelId: string): void {
+    try {
+      sessionStorage.setItem(this.MODEL_STORAGE_KEY, modelId);
+    } catch (error) {
+      console.error('Failed to save selected model:', error);
+    }
+  }
+  
+  loadSelectedModel(): string | null {
+    try {
+      return sessionStorage.getItem(this.MODEL_STORAGE_KEY);
+    } catch (error) {
+      console.error('Failed to load selected model:', error);
+      return null;
+    }
+  }
+  
+  clearSelectedModel(): void {
+    try {
+      sessionStorage.removeItem(this.MODEL_STORAGE_KEY);
+    } catch (error) {
+      console.error('Failed to clear selected model:', error);
+    }
+  }
 }
 
 export const storageService = new StorageService();

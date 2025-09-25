@@ -15,7 +15,7 @@
 
 ## Current limitations
 
-6. Current Limitation: now assume no concurrent chat session. Single session - only one user. 
+6. Current Limitation: Basic multi-user experience achevied by a single-user-per-browser-session chatbot design. The current chat application does NOT support multiple users accessing it simultaneously with properly maintained conversation state for each user.
 7. Current Limitation: No authentication and authorization. 
 
 
