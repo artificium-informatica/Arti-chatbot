@@ -47,7 +47,7 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
   try {
     // Get environment variables
     const apiKey = process.env.HUGGINGFACE_API_KEY;
-    const defaultModel = process.env.HUGGINGFACE_MODEL || 'mistralai/Mixtral-8x7B-Instruct-v0.1';
+    const defaultModel = process.env.DEFAULT_HUGGINGFACE_MODEL || 'mistralai/Mixtral-8x7B-Instruct-v0.1';
 
     if (!apiKey) {
       return {

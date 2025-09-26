@@ -64,7 +64,7 @@ interface Message {
 **Required Environment Variables**
 ```env
 HUGGINGFACE_API_KEY=your_api_key_here
-HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
+DEFAULT_HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
 ```
 
 ## Deployment

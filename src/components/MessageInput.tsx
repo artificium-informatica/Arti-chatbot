@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
 import { IoSend } from 'react-icons/io5';
 import { useChat } from '../contexts/useChat';
+import { useModelSelection } from '../hooks/useModelSelection';
+import ModelSelector from './ModelSelector';
+import ModelErrorAlert from './ModelErrorAlert';
 import './MessageInput.css';
 
 const MessageInput: React.FC = () => {
   const [message, setMessage] = useState('');
   const { sendMessage, isLoading } = useChat();
+  const { modelError, clearModelError } = useModelSelection();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,8 +29,15 @@ const MessageInput: React.FC = () => {
 
   return (
     <div className="message-input-container">
+      {modelError && (
+        <ModelErrorAlert 
+          error={modelError} 
+          onClose={clearModelError} 
+        />
+      )}
       <form onSubmit={handleSubmit} className="message-input-form">
         <div className="input-wrapper">
+          <ModelSelector />
           <input
             type="text"
             value={message}

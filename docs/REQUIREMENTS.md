@@ -10,12 +10,12 @@
 2.6. Bottom area (visible all the time) which a place for next user input **DONE**  
 2.7. Footer with centered text "Powered by Artificium Informatica" with link to web page   **DONE**  
 3. It has an interface to external LLM (the LLM responds based on user chat history) **DONE**  
-4. The external LLM provider is configurable (can be HuggingFace or OpenAI) and web page communicates with it via API with API_KEY. **DONE**  
+4. The external LLM provider is configurable and web page communicates with it via API with API_KEY. User can select their preferred Large Language Model (LLM) from a predefined list of HuggingFace Chat Completion compatible models.  **DONE**  
 5. The code should be written in TypeScript and React. **DONE**  
 
 ## Current limitations
 
-6. Current Limitation: now assume no concurrent chat session. Single session - only one user. 
+6. Current Limitation: Basic multi-user experience achevied by a single-user-per-browser-session chatbot design. The current chat application does NOT support multiple users accessing it simultaneously with properly maintained conversation state for each user.
 7. Current Limitation: No authentication and authorization. 
 
 

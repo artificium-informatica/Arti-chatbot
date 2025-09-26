@@ -23,7 +23,7 @@ export class ChatService {
       : window.location.origin;
   }
 
-  async sendMessage(messages: Message[]): Promise<Message> {
+  async sendMessage(messages: Message[], selectedModel?: string): Promise<Message> {
     try {
       // Convert messages to the format expected by the API
       const apiMessages = messages.map(msg => ({
@@ -38,6 +38,7 @@ export class ChatService {
         },
         body: JSON.stringify({
           messages: apiMessages,
+          ...(selectedModel && { model: selectedModel }),
         }),
       });
 

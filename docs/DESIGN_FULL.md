@@ -14,18 +14,19 @@ This document outlines the design for a single-page React + TypeScript chatbot a
 ├─────────────────────────────────────────────────────────┤
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐  │
 │  │   Header    │  │  Chat Area  │  │  Input Area     │  │
-│  │ Component   │  │ Component   │  │  Component      │  │
+│  │ Component   │  │ Component   │  │  + Model Select │  │
 │  └─────────────┘  └─────────────┘  └─────────────────┘  │
 │                                                         │
-│  ┌─────────────────────────────────────────────────────┐  │
-│  │             Message Store (Context)                 │  │
-│  └─────────────────────────────────────────────────────┘  │
+│  ┌───────────────────┐  ┌─────────────────────────────┐  │
+│  │ Message Store     │  │ Model Selection Store       │  │
+│  │ (Context)         │  │ (Context)                   │  │
+│  └───────────────────┘  └─────────────────────────────┘  │
 │                                                         │
 │  ┌─────────────────────────────────────────────────────┐  │
-│  │             SessionStorage Service                  │  │
+│  │   SessionStorage Service (Messages + Models)        │  │
 │  └─────────────────────────────────────────────────────┘  │
 ├─────────────────────────────────────────────────────────┤
-│            HTTP Client → Netlify Functions              │
+│         HTTP Client → Netlify Functions (+ Model)       │
 └─────────────────────────────────────────────────────────┘
                               │
                               ▼
@@ -94,13 +95,15 @@ This document outlines the design for a single-page React + TypeScript chatbot a
   - Loading indicators during AI responses
 
 ### 4. MessageInput Component (`src/components/MessageInput.tsx`)
-- **Responsibility**: User input interface
+- **Responsibility**: User input interface with model selection
 - **Key Features**:
+  - LLM model selection dropdown
   - Text input field
   - Send button
   - Enter key submission
   - Input validation
   - Disabled state during AI processing
+  - Model error display
 
 ### 5. Footer Component (`src/components/Footer.tsx`)
 - **Responsibility**: Application footer
@@ -115,6 +118,19 @@ This document outlines the design for a single-page React + TypeScript chatbot a
   - User vs Assistant message styling
   - Timestamp display
   - Text content rendering
+
+### 7. ModelSelector Component (`src/components/ModelSelector.tsx`)
+- **Responsibility**: LLM model selection dropdown
+- **Key Features**:
+  - Dropdown with available models
+  - User-friendly display names
+  - Persistence of selection
+
+### 8. ModelErrorAlert Component (`src/components/ModelErrorAlert.tsx`)
+- **Responsibility**: Model-related error display
+- **Key Features**:
+  - Error message display
+  - User dismissal capability
 
 ## Data Models
 
@@ -149,6 +165,22 @@ interface LLMConfig {
 }
 ```
 
+### LLM Selection Interfaces
+```typescript
+interface LLMOption {
+  id: string;
+  name: string;
+  displayName: string;
+  isAvailable: boolean;
+}
+
+interface ModelSelectionState {
+  selectedModel: string;
+  availableModels: LLMOption[];
+  modelError: string | null;
+}
+```
+
 ## State Management
 
 ### Message Context
@@ -166,18 +198,31 @@ interface LLMConfig {
   }
   ```
 
+### Model Selection Context
+- **Purpose**: Global state management for LLM model selection
+- **Implementation**: React Context API with sessionStorage persistence
+- **State Structure**:
+  ```typescript
+  interface ModelSelectionContextType {
+    selectedModel: string;
+    availableModels: LLMOption[];
+    setSelectedModel: (modelId: string) => void;
+    modelError: string | null;
+    clearModelError: () => void;
+  }
+  ```
+
 ## Services
 
-### 1. LLM Service (`src/services/llmService.ts`)
-- **Responsibility**: Communication with external LLM APIs
+### 1. Chat Service (`src/services/chatService.ts`)
+- **Responsibility**: Chat API communication via Netlify Functions
 - **Key Methods**:
-  - `sendMessage(messages: Message[], config: LLMConfig): Promise<string>`
-  - `validateConfig(config: LLMConfig): boolean`
+  - `sendMessage(messages: Message[], selectedModel?: string): Promise<Message>`
 - **Features**:
-  - HuggingFace API integration
+  - Netlify Functions integration
+  - Model parameter support
   - Error handling and retry logic
-  - Request/response logging
-  - Rate limiting awareness
+  - Message format standardization
 
 ### 2. Storage Service (`src/services/storageService.ts`)
 - **Responsibility**: Browser storage management
@@ -185,10 +230,22 @@ interface LLMConfig {
   - `saveMessages(messages: Message[]): void`
   - `loadMessages(): Message[]`
   - `clearMessages(): void`
+  - `saveSelectedModel(modelId: string): void`
+  - `loadSelectedModel(): string | null`
 - **Features**:
   - SessionStorage persistence
+  - Model selection persistence
   - Data serialization/deserialization
-  - Storage quota management
+
+### 3. Model Service (`src/services/modelService.ts`)
+- **Responsibility**: LLM model configuration management
+- **Key Methods**:
+  - `getAvailableModels(): LLMOption[]`
+  - `getDefaultModel(): string`
+- **Features**:
+  - Environment-driven configuration
+  - Hardcoded fallback models
+  - User-friendly display names
 
 ### 3. Configuration Service (`src/services/configService.ts`)
 - **Responsibility**: Environment variable management
@@ -282,19 +339,23 @@ const result = await client.chatCompletion({
 ```env
 # Server-side configuration (secure)
 HUGGINGFACE_API_KEY=your_actual_api_key_here
-HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
+DEFAULT_HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
 ```
 
 ### Supported Models
 
-#### Chat Completion Compatible Models (Required)
+#### Available Models for User Selection
+Users can select from the following Chat Completion compatible models:
+
+- **DeepSeek V3** (`deepseek-ai/DeepSeek-V3-0324`) - Recommended, high-quality responses
+- **Llama 3.1 8B** (`meta-llama/Llama-3.1-8B-Instruct`) - Balanced performance
+- **Llama 3.2 3B** (`meta-llama/Llama-3.2-3B-Instruct`) - Fast responses  
+- **Qwen 2.5 7B** (`Qwen/Qwen2.5-7B-Instruct`) - Good multilingual support
+
+#### Model Configuration
 ```env
-# High-quality instruction-following models (recommended)
-HUGGINGFACE_MODEL=mistralai/Mixtral-8x7B-Instruct-v0.1  # Excellent quality
-HUGGINGFACE_MODEL=Qwen/Qwen2.5-7B-Instruct             # Good balance
-HUGGINGFACE_MODEL=meta-llama/Llama-2-7b-chat-hf        # Reliable chat model
-HUGGINGFACE_MODEL=HuggingFaceH4/zephyr-7b-beta         # Optimized for chat
-HUGGINGFACE_MODEL=microsoft/DialoGPT-medium             # Fast, conversational
+# Optional: Customize available models
+VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct
 ```
 
 #### Model Requirements
@@ -311,6 +372,21 @@ HUGGINGFACE_MODEL=microsoft/DialoGPT-medium             # Fast, conversational
 - **CORS Protection**: Controlled access from specific origins
 - **Rate Limiting**: Handled at function level
 - **Error Sanitization**: Sensitive details not exposed to client
+
+## User Interaction Flow
+
+### Model Selection Process
+1. **Initial Load**: Default model (DeepSeek V3) auto-selected
+2. **Model Selection**: User clicks dropdown to choose preferred LLM
+3. **Persistence**: Selected model saved to sessionStorage
+4. **Visual Feedback**: Dropdown shows user-friendly model names
+5. **Error Handling**: Model errors displayed with dismissal option
+
+### Chat Interaction
+1. **Model Context**: Selected model passed with each API request
+2. **Message Limitation**: Recent 15 messages sent for token optimization
+3. **Response Generation**: AI responds using selected model
+4. **Session Persistence**: Both messages and model selection persist during session
 
 ## Error Handling Strategy
 
@@ -356,21 +432,14 @@ HUGGINGFACE_MODEL=microsoft/DialoGPT-medium             # Fast, conversational
 - Error message sanitization
 
 ## Future Enhancements
-
-### Phase 2 Features
-1. **OpenAI Integration**: Add support for OpenAI GPT models
-2. **Rich Text Support**: Markdown rendering, code syntax highlighting
-3. **Multiple Sessions**: Support for multiple chat sessions
+1. **Custom Models**: Support for selecting conversational models from the list of available models
+2. **Vector store database** Use vector store database containing additional data to supply LLM with a specific domain knowledge 
 4. **Export/Import**: Chat history export functionality
 5. **Themes**: Dark/light mode toggle
 6. **Voice Input**: Speech-to-text functionality
-
-### Phase 3 Features
-1. **User Authentication**: Login/logout functionality
 2. **Cloud Storage**: Persistent chat history
-3. **Collaborative Chats**: Multi-user sessions
-4. **Custom Models**: Support for custom fine-tuned models
-5. **Analytics**: Usage tracking and insights
+
+
 
 ## Development Guidelines
 
@@ -463,3 +532,8 @@ src/
 5. Asset optimization and deployment
 
 This design provides a solid foundation for building a scalable, maintainable chatbot application that meets all the specified requirements while allowing for future enhancements.
+
+---
+
+
+
