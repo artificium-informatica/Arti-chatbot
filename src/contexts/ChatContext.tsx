@@ -94,7 +94,7 @@ export default function ChatProvider({ children }: ChatProviderProps) {
       const currentMessages = [...state.messages, userMessage];
       
       // Send to API with selected model
-      const selectedModel = modelContext?.selectedModel || 'deepSeekV3'; // fallback to default
+      const selectedModel = modelContext?.selectedModel || 'deepseek-ai/DeepSeek-V3-0324'; // fallback to default
       const assistantMessage = await chatService.sendMessage(currentMessages, selectedModel);
       
       dispatch({ type: 'ADD_MESSAGE', payload: assistantMessage });

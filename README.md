@@ -115,8 +115,8 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `HUGGINGFACE_API_KEY` | Your HuggingFace API key | Required |
-| `HUGGINGFACE_MODEL` | Chat completion compatible model | Required, for example `mistralai/Mixtral-8x7B-Instruct-v0.1` |
-
+| `DEFAULT_HUGGINGFACE_MODEL` | Chat completion compatible model | Required, for example `mistralai/Mixtral-8x7B-Instruct-v0.1` |
+| `HUGGINGFACE_AVAILABLE_MODELS` | List of models available to user | For example: `deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct,meta-llama/Llama-3.2-3B-Instruct,Qwen/Qwen2.5-7B-Instruct` |
 ## 🐛 Troubleshooting
 
 **Common Issues:**
