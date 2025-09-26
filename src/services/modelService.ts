@@ -2,7 +2,7 @@ import type { LLMOption } from '../types/model';
 
 export class ModelService {
   private static parseAvailableModels(): LLMOption[] {
-    const modelsEnv = import.meta.env.HUGGINGFACE_AVAILABLE_MODELS;
+    const modelsEnv = import.meta.env.VITE_HUGGINGFACE_AVAILABLE_MODELS;
     
     if (!modelsEnv) {
       // Hardcoded fallback list
@@ -59,6 +59,6 @@ export class ModelService {
   }
   
   static getDefaultModel(): string {
-    return import.meta.env.HUGGINGFACE_DEFAULT_MODEL || 'deepseek-ai/DeepSeek-V3-0324';
+    return import.meta.env.VITE_DEFAULT_HUGGINGFACE_MODEL || 'deepseek-ai/DeepSeek-V3-0324';
   }
 }
