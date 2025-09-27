@@ -4,6 +4,7 @@ import {
   InferenceClientError,
   InferenceClientProviderApiError 
 } from '@huggingface/inference';
+import { SimpleRAG } from './utils/ragUtils';
 
 const MAX_TOKENS: number = 1000
 const MAX_MESSAGES: number = 15
@@ -87,10 +88,52 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
       content: msg.content
     }));
 
+    // RAG Enhancement: Get the latest user message for context search
+    const latestUserMessage = limitedMessages
+      .slice()
+      .reverse()
+      .find(msg => msg.role === 'user')?.content || '';
+
+    // Initialize RAG and enhance the conversation with context if available
+    let enhancedMessages = [...chatMessages];
+    try {
+      console.log('Initializing RAG client...');
+      const ragClient = new SimpleRAG(apiKey);
+      
+      // Check if vector store exists and search for relevant context
+      console.log('Checking if vector store exists...');
+      const vectorStoreExists = await ragClient.vectorStoreExists();
+      console.log('Vector store exists:', vectorStoreExists);
+      
+      if (vectorStoreExists) {
+        const relevantDocs = await ragClient.searchSimilar(latestUserMessage);
+        
+        if (relevantDocs.length > 0) {
+          const context = relevantDocs
+            .map(doc => doc.content)
+            .join('\n\n---\n\n');
+          
+          // Add context as an assistant message to guide the response
+          const contextMessage = {
+            role: 'assistant' as const,
+            content: `Answer the question ONLY using below CONTEXT with relevant information.\n\n CONTEXT: ${context}`
+          };
+          
+          enhancedMessages = [...chatMessages, contextMessage];
+          console.log(`Enhanced conversation with ${relevantDocs.length} relevant documents`);
+          console.log(`Full context ${contextMessage.content}`);
+        } else {
+          console.log(`No relevant documents found for context.`);          
+        }
+      }
+    } catch (error) {
+      console.warn('RAG enhancement failed, proceeding with original messages:', error);
+    }
+
     // Call HuggingFace Chat Completion API
     const result = await client.chatCompletion({
       model: model,
-      messages: chatMessages,
+      messages: enhancedMessages,
       max_tokens: MAX_TOKENS,
  
     });

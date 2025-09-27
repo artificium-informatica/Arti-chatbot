@@ -58,7 +58,7 @@ This document outlines the design for a single-page React + TypeScript chatbot a
 
 #### Backend
 - **Platform**: Netlify Functions (Serverless)
-- **Runtime**: Node.js 18
+- **Runtime**: Node.js 20
 - **AI Client**: @huggingface/inference (Official SDK)
 - **Bundler**: esbuild
 - **HTTP**: Built-in Netlify Functions handling
@@ -257,6 +257,43 @@ interface ModelSelectionState {
   - Configuration validation
   - Default value handling
 
+### 4. RAG Service (`netlify/functions/utils/ragUtils.ts`)
+- **Responsibility**: Retrieval-Augmented Generation for enhanced AI responses
+- **Key Methods**:
+  - `loadVectorStore(): Promise<void>` - Load document embeddings from JSON storage
+  - `generateEmbedding(text: string): Promise<number[]>` - Create 384-dim embeddings via HuggingFace
+  - `searchSimilar(query: string): Promise<VectorDocument[]>` - Find relevant documents using cosine similarity
+  - `enhancePrompt(userMessage: string, basePrompt: string): Promise<string>` - Inject context into LLM prompts
+- **Features**:
+  - **Vector Storage**: File-based JSON storage with 384-dimensional embeddings
+  - **Embedding Model**: sentence-transformers/all-MiniLM-L6-v2 via HuggingFace API
+  - **Similarity Search**: ml-matrix cosine similarity with configurable threshold (0.7)
+  - **Text Processing**: compromise.js for intelligent document chunking
+  - **Context Injection**: Up to n=5 (n is configurable) relevant chunks automatically added to prompts
+  - **Graceful Fallbacks**: System continues normally if RAG fails or vector store unavailable
+  - **Path Resolution**: Multi-path fallback for vector store location (development/production)
+
+#### RAG Data Model
+```typescript
+interface VectorDocument {
+  id: string;
+  content: string;
+  embedding: number[];
+  filename: string;
+}
+
+interface VectorStore {
+  documents: VectorDocument[];
+}
+```
+
+#### RAG Integration Flow
+1. **Document Processing**: Text chunks converted to embeddings using prepare_vectors.js tools
+2. **Query Processing**: User messages embedded using same model for consistency
+3. **Similarity Search**: Cosine similarity finds most relevant document chunks
+4. **Context Injection**: Relevant content automatically added to LLM prompts
+5. **Enhanced Response**: AI generates responses using both conversation history and document context
+
 ## API Integration
 
 ### HuggingFace Integration
@@ -339,7 +376,7 @@ const result = await client.chatCompletion({
 ```env
 # Server-side configuration (secure)
 HUGGINGFACE_API_KEY=your_actual_api_key_here
-DEFAULT_HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
+VITE_DEFAULT_HUGGINGFACE_MODEL=deepseek-ai/DeepSeek-V3-0324
 ```
 
 ### Supported Models
@@ -432,12 +469,17 @@ VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-
 - Error message sanitization
 
 ## Future Enhancements
-1. **Custom Models**: Support for selecting conversational models from the list of available models
-2. **Vector store database** Use vector store database containing additional data to supply LLM with a specific domain knowledge 
-4. **Export/Import**: Chat history export functionality
-5. **Themes**: Dark/light mode toggle
-6. **Voice Input**: Speech-to-text functionality
-2. **Cloud Storage**: Persistent chat history
+1. **Custom Models**: Support for selecting conversational models from the list of available models - ✅ DONE!
+2. **Vector Store Database**: Use vector store database containing additional data to supply LLM with specific domain knowledge - ✅ DONE!
+   - **Implementation**: File-based JSON vector storage with 384-dimensional embeddings
+   - **Processing Tools**: Automated document chunking and embedding generation scripts
+   - **Integration**: Seamless RAG enhancement in chat.ts with graceful fallbacks
+   - **Current Dataset**: 50 chunks from Krzyżacy novel for testing
+3. **Export/Import**: Chat history export functionality
+4. **Themes**: Dark/light mode toggle
+5. **Voice Input**: Speech-to-text functionality
+6. **Cloud Storage**: Persistent chat history
+7. **Advanced RAG**: Expand vector store with larger document collections, semantic chunking strategies
 
 
 

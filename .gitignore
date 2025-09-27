@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+/documents/*
 
 # Editor directories and files
 .vscode/*
@@ -32,6 +33,7 @@ tmp
 
 # Netlify
 .netlify
+/netlify/functions/data/*
 
 # Build outputs
 build/

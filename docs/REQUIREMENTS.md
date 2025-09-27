@@ -12,6 +12,7 @@
 3. It has an interface to external LLM (the LLM responds based on user chat history) **DONE**  
 4. The external LLM provider is configurable and web page communicates with it via API with API_KEY. User can select their preferred Large Language Model (LLM) from a predefined list of HuggingFace Chat Completion compatible models.  **DONE**  
 5. The code should be written in TypeScript and React. **DONE**  
+6. Basic RAG functionality **DONE** 
 
 ## Current limitations
 
