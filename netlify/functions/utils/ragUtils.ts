@@ -18,9 +18,10 @@ const __dirname = getCurrentDir();
 
 // Configuration constants
 const VECTOR_STORE_ENABLED = true;
-const VECTOR_SIMILARITY_THRESHOLD = 0.7;
+const VECTOR_SIMILARITY_THRESHOLD = 0.4;
 const VECTOR_MAX_RESULTS = 5;
 const EMBEDDING_MODEL = 'sentence-transformers/all-MiniLM-L6-v2';
+const CHUNK_SIZE = 1024; // characters
 
 interface VectorDocument {
   id: string;
@@ -126,7 +127,7 @@ export class SimpleRAG {
   }
   
   // Text chunking with compromise
-  chunkText(text: string, chunkSize: number = 512): string[] {
+  chunkText(text: string, chunkSize: number = CHUNK_SIZE): string[] {
     try {
       const doc = nlp(text);
       const sentences = doc.sentences().out('array');
@@ -180,6 +181,7 @@ export class SimpleRAG {
       }
       
       results.sort((a, b) => b.score - a.score);
+      console.log('Similarity scores:', results.map(r => r.score.toFixed(3)));
       return results.slice(0, VECTOR_MAX_RESULTS).map(r => r.doc);
     } catch (error) {
       console.error('Error searching similar documents:', error);

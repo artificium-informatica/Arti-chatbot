@@ -30,6 +30,7 @@ loadEnvFile();
 const HUGGINGFACE_API_KEY = process.env.HUGGINGFACE_API_KEY;
 const EMBEDDING_MODEL = 'sentence-transformers/all-MiniLM-L6-v2';
 const MAX_CHUNKS = 100; // Limit for testing - process only first MAX_CHUNKS chunks
+const CHUNK_SIZE = 1024; // characters
 
 if (!HUGGINGFACE_API_KEY) {
   console.error('Error: HUGGINGFACE_API_KEY environment variable is required');
@@ -65,7 +66,7 @@ function chunkText(text, maxSize = 500) {
   } catch (error) {
     console.error('Error with compromise, falling back to simple chunking:', error);
     // Fallback to simple splitting
-    const words = text.split(/\\s+/);
+    const words = text.split(/\s+/);
     const chunks = [];
     for (let i = 0; i < words.length; i += 100) {
       const chunk = words.slice(i, i + 100).join(' ');
@@ -126,17 +127,17 @@ async function processDocuments() {
   
   for (const file of files) {
     if (totalChunksProcessed >= MAX_CHUNKS) {
-      console.log(`\\nReached maximum chunk limit (${MAX_CHUNKS}), stopping processing.`);
+      console.log(`\nReached maximum chunk limit (${MAX_CHUNKS}), stopping processing.`);
       break;
     }
     
-    console.log(`\\nProcessing ${file}...`);
+    console.log(`\nProcessing ${file}...`);
     
     try {
       const content = fs.readFileSync(path.join(inputDir, file), 'utf8');
       console.log(`File size: ${content.length} characters`);
       
-      const chunks = chunkText(content);
+      const chunks = chunkText(content, CHUNK_SIZE);
       console.log(`Created ${chunks.length} chunks (will process first ${Math.min(chunks.length, MAX_CHUNKS - totalChunksProcessed)})`);
       
       const chunksToProcess = chunks.slice(0, MAX_CHUNKS - totalChunksProcessed);
@@ -185,7 +186,7 @@ async function processDocuments() {
   // Save vector store
   fs.writeFileSync(outputPath, JSON.stringify({ documents }, null, 2));
   
-  console.log(`\\n✅ Successfully created vector store with ${documents.length} document chunks`);
+  console.log(`\n✅ Successfully created vector store with ${documents.length} document chunks`);
   console.log(`Vector store saved to: ${outputPath}`);
   
   // Display some statistics
