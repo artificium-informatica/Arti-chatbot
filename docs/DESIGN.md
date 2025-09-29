@@ -62,19 +62,11 @@ interface Message {
 - Error handling and loading states
 
 **Required Environment Variables**
-```env
-HUGGINGFACE_API_KEY=your_api_key_here
-DEFAULT_HUGGINGFACE_MODEL=microsoft/DialoGPT-medium
-```
+
+see .env.local.example
 
 ## Deployment
-- **Frontend**: Static hosting (Netlify) ✅ Ready
-- **Backend**: Netlify Functions 🔄 Pending
-- **Domain**: HTTPS with custom domain 🔄 Pending
+- **Frontend**: Static hosting (Netlify) 
+- **Backend**: Netlify Functions 
+- **Domain**: HTTPS with custom domain 
 
-## Next Steps
-1. Create Netlify Functions for LLM API calls
-2. Implement SessionStorage service
-3. Add loading/error states to UI
-4. Environment configuration setup
-5. Deploy to Netlify with custom domain

@@ -1,4 +1,5 @@
 import React from 'react';
+import ReactMarkdown from 'react-markdown';
 import type { Message as MessageType } from '../types';
 import './Message.css';
 
@@ -17,7 +18,7 @@ const Message: React.FC<MessageProps> = ({ message }) => {
       </div>
       <div className="message-content">
         <div className="message-bubble">
-          {message.content}
+          <ReactMarkdown>{message.content}</ReactMarkdown>
         </div>
         <div className="message-timestamp">
           {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}

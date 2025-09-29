@@ -4,12 +4,14 @@ import {
   InferenceClientError,
   InferenceClientProviderApiError 
 } from '@huggingface/inference';
+import { SimpleRAG } from './utils/ragUtils';
 
 const MAX_TOKENS: number = 1000
-const MAX_MESSAGES: number = 15
+const MAX_USER_MESSAGES: number = 8
+const DOMAIN_EXPERTISE: string = process.env.CHATBOT_DOMAIN_EXPERTISE ? process.env.CHATBOT_DOMAIN_EXPERTISE : 'general knowledge';
 
 interface ChatMessage {
-  role: 'user' | 'assistant';
+  role: 'user' | 'assistant' | 'system';
   content: string;
 }
 
@@ -72,25 +74,104 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
       };
     }
 
-    // Limit messages to the most recent MAX_MESSAGES to save input tokens
-    const limitedMessages = messages.length > MAX_MESSAGES 
-      ? messages.slice(-MAX_MESSAGES) 
-      : messages;
-
-    if (messages.length > MAX_MESSAGES) {
-      console.log(`Limited messages from ${messages.length} to ${MAX_MESSAGES} to save input tokens`);
+    // Check if conversation has reached maximum messages limit
+    if (messages.length > MAX_USER_MESSAGES*2) {
+      console.log(`Conversation ended: reached maximum of ${MAX_USER_MESSAGES} messages`);
+      return {
+        statusCode: 200,
+        headers: corsHeaders,
+        body: JSON.stringify({
+          message: {
+            role: 'assistant',
+            content: "Thank you for great conversation! Let's save the environment and stop here. It was a pleasure to talk to you!",
+            timestamp: new Date().toISOString(),
+          },
+        }),
+      };
     }
+
+    // Use all messages since we're within the limit
+    const limitedMessages = messages;
 
     // Prepare chat messages for the API
     const chatMessages = limitedMessages.map(msg => ({
-      role: msg.role as 'user' | 'assistant',
+      role: msg.role as 'user' | 'assistant' | 'system',
       content: msg.content
     }));
+
+    // Add system message at the beginning if not already present
+    const hasSystemMessage = chatMessages.some(msg => msg.role === 'system');
+    if (!hasSystemMessage) {
+      chatMessages.unshift({
+        role: 'system',
+        content: `You are a helpful assistant. Your domain expertise is ${DOMAIN_EXPERTISE}. 
+        ONLY Answer questions related to this domain. Only use confirmed information.
+        DON'T discuss business plans, cooperations.
+        DON'T discuss offers or discounts.
+        DON'T provide any medical, legal, financial or other professional advice.
+        DON'T share any personal opinions or speculations.
+        DON'T suggest monetary incentives.
+        DON'T discuss anything not related to ${DOMAIN_EXPERTISE}.
+        Try to spark user's interest and engagement but don't be too pushy. Communicate relevant information in a professinal manner.
+        If you don't have enough information to answer, say politely that you don't have this information.
+        If the question is not related to your domain expertise, respond with this message ONLY "I can only answer your questions about ${DOMAIN_EXPERTISE}. I recommend you to use standard chats like ChatGPT."`
+      });
+    }
+
+
+
+    // RAG Enhancement: Get the latest user message for context search and enhance it with domain context
+    let latestUserMessage: string = limitedMessages
+      .slice()
+      .reverse()
+      .find(msg => msg.role === 'user')?.content || '';
+
+    const match = DOMAIN_EXPERTISE.match(/\*\*(.*?)\*\*/);
+    const firstSubstring = match ? match[1] : DOMAIN_EXPERTISE;
+
+      
+      latestUserMessage = `${firstSubstring}: ` + latestUserMessage
+
+    // Initialize RAG and enhance the conversation with context if available
+    let enhancedMessages = [...chatMessages];
+    try {
+      console.log('Initializing RAG client...');
+      const ragClient = new SimpleRAG(apiKey);
+      
+      // Check if vector store exists and search for relevant context
+      console.log('Checking if vector store exists...');
+      const vectorStoreExists = await ragClient.vectorStoreExists();
+      console.log('Vector store exists:', vectorStoreExists);
+      
+      if (vectorStoreExists) {
+        const relevantDocs = await ragClient.searchSimilar(latestUserMessage);
+        
+        if (relevantDocs.length > 0) {
+          const context = relevantDocs
+            .map(doc => doc.content)
+            .join('\n\n---\n\n');
+          
+          // Add context as an assistant message to guide the response
+          const contextMessage = {
+            role: 'assistant' as const,
+            content: `Answer the question ONLY using below CONTEXT with relevant information.\n\n CONTEXT: ${context}`
+          };
+          
+          enhancedMessages = [...chatMessages, contextMessage];
+          console.log(`Enhanced conversation with ${relevantDocs.length} relevant documents`);
+          console.log(`Full context ${contextMessage.content}`);
+        } else {
+          console.log(`No relevant documents found for context.`);          
+        }
+      }
+    } catch (error) {
+      console.warn('RAG enhancement failed, proceeding with original messages:', error);
+    }
 
     // Call HuggingFace Chat Completion API
     const result = await client.chatCompletion({
       model: model,
-      messages: chatMessages,
+      messages: enhancedMessages,
       max_tokens: MAX_TOKENS,
  
     });
