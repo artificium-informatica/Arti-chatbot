@@ -21,7 +21,7 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 
 ### Prerequisites
 
-- Node.js 18+ installed
+- Node.js 20+ installed
 - HuggingFace account and API key
 - Git
 

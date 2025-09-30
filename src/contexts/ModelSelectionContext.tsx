@@ -19,7 +19,8 @@ const ModelSelectionProvider: React.FC<ModelSelectionProviderProps> = ({ childre
     if (savedModel && availableModels.some(model => model.id === savedModel)) {
       setSelectedModelState(savedModel);
     }
-  }, [availableModels]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const setSelectedModel = (modelId: string) => {
     setSelectedModelState(modelId);

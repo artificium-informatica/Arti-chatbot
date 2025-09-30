@@ -5,10 +5,18 @@ import {
   InferenceClientProviderApiError 
 } from '@huggingface/inference';
 import { SimpleRAG } from './utils/ragUtils';
+import { APIThrottler, isValidChatResponse } from './utils/apiThrottler';
+import { logger } from './utils/logger';
+import * as fs from 'fs';
+import * as path from 'path';
 
-const MAX_TOKENS: number = 1000
-const MAX_USER_MESSAGES: number = 8
-const DOMAIN_EXPERTISE: string = process.env.CHATBOT_DOMAIN_EXPERTISE ? process.env.CHATBOT_DOMAIN_EXPERTISE : 'general knowledge';
+const throttler = APIThrottler.getInstance();
+
+const MAX_TOKENS: number = process.env.OUTPUT_TOKENS_LIMIT ? parseInt(process.env.OUTPUT_TOKENS_LIMIT, 10) : 1000
+const domainExpertise: string = process.env.CHATBOT_DOMAIN_EXPERTISE ? process.env.CHATBOT_DOMAIN_EXPERTISE : 'general knowledge';
+const maxUserInteractions: number = process.env.MAX_USER_MESSAGES ? parseInt(process.env.MAX_USER_MESSAGES, 10) : 1000;
+const ragEnabled: boolean = process.env.ENABLE_RAG === "true"
+const customSystemPrompt: boolean = process.env.CUSTOM_SYSTEM_PROMPT === "true"
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -49,7 +57,7 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
   try {
     // Get environment variables
     const apiKey = process.env.HUGGINGFACE_API_KEY;
-    const defaultModel = process.env.DEFAULT_HUGGINGFACE_MODEL || 'mistralai/Mixtral-8x7B-Instruct-v0.1';
+    const defaultModel = process.env.DEFAULT_HUGGINGFACE_MODEL || '';
 
     if (!apiKey) {
       return {
@@ -74,110 +82,128 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
       };
     }
 
-    // Check if conversation has reached maximum messages limit
-    if (messages.length > MAX_USER_MESSAGES*2) {
-      console.log(`Conversation ended: reached maximum of ${MAX_USER_MESSAGES} messages`);
-      return {
-        statusCode: 200,
-        headers: corsHeaders,
-        body: JSON.stringify({
-          message: {
-            role: 'assistant',
-            content: "Thank you for great conversation! Let's save the environment and stop here. It was a pleasure to talk to you!",
-            timestamp: new Date().toISOString(),
-          },
-        }),
-      };
+    // Create a working copy to avoid mutating the original messages array
+    let processedMessages = [...messages];
+
+    if (customSystemPrompt) {
+      const hasSystemMessage = processedMessages.some(msg => msg.role === 'system');
+      // Add system prompt message at the beginning if not already present      
+      if (!hasSystemMessage) {
+        try {
+          // load a system prompt from a file
+          let systemPrompt = ''
+          const promptFile = path.resolve('netlify/functions/data/custom_system_prompt.md')
+          if (fs.existsSync(promptFile)) {
+            systemPrompt = fs.readFileSync(promptFile, 'utf8');
+            logger.log(`Prompt loaded from file: ${promptFile}`);
+
+            processedMessages = [
+              {
+                role: 'system',
+                content: systemPrompt
+              },
+              ...processedMessages
+            ];
+
+          } else {
+            throw new Error(`Prompt file not found in expected location ${promptFile}`);
+          }
+        } catch(error) {
+            logger.error(error);    
+        }     
+      }
+    } else {
+      logger.log('Custom system prompt feature disabled, proceeding with default system prompt.');
     }
 
-    // Use all messages since we're within the limit
-    const limitedMessages = messages;
+    // User input enhancement: Get the latest user message and enhance it with domain context
+    if (domainExpertise.toLowerCase() !== 'general knowledge') {
 
-    // Prepare chat messages for the API
-    const chatMessages = limitedMessages.map(msg => ({
-      role: msg.role as 'user' | 'assistant' | 'system',
-      content: msg.content
-    }));
+      const match = domainExpertise.match(/\*\*(.*?)\*\*/);
+      const domainExpertiseShort = match ? match[1] : domainExpertise;
 
-    // Add system message at the beginning if not already present
-    const hasSystemMessage = chatMessages.some(msg => msg.role === 'system');
-    if (!hasSystemMessage) {
-      chatMessages.unshift({
-        role: 'system',
-        content: `You are a helpful assistant. Your domain expertise is ${DOMAIN_EXPERTISE}. 
-        ONLY Answer questions related to this domain. Only use confirmed information.
-        DON'T discuss business plans, cooperations.
-        DON'T discuss offers or discounts.
-        DON'T provide any medical, legal, financial or other professional advice.
-        DON'T share any personal opinions or speculations.
-        DON'T suggest monetary incentives.
-        DON'T discuss anything not related to ${DOMAIN_EXPERTISE}.
-        Try to spark user's interest and engagement but don't be too pushy. Communicate relevant information in a professinal manner.
-        If you don't have enough information to answer, say politely that you don't have this information.
-        If the question is not related to your domain expertise, respond with this message ONLY "I can only answer your questions about ${DOMAIN_EXPERTISE}. I recommend you to use standard chats like ChatGPT."`
+      // Find and enhance the most recent user message (immutably)
+      let userMessageEnhanced = false;
+      processedMessages = processedMessages.map((msg, index) => {
+        // Only enhance the last user message
+        if (!userMessageEnhanced && msg.role === 'user' && index === processedMessages.findLastIndex(m => m.role === 'user')) {
+          userMessageEnhanced = true;
+          return {
+            ...msg,
+            content: `${domainExpertiseShort}: ${msg.content}`
+          };
+        }
+        return msg;
       });
+      logger.log(`Enhanced latest user message with domain expertise: ${domainExpertiseShort}`);
     }
 
-
-
-    // RAG Enhancement: Get the latest user message for context search and enhance it with domain context
-    let latestUserMessage: string = limitedMessages
-      .slice()
-      .reverse()
-      .find(msg => msg.role === 'user')?.content || '';
-
-    const match = DOMAIN_EXPERTISE.match(/\*\*(.*?)\*\*/);
-    const firstSubstring = match ? match[1] : DOMAIN_EXPERTISE;
-
-      
-      latestUserMessage = `${firstSubstring}: ` + latestUserMessage
+    let enhancedMessages = [...processedMessages];
 
     // Initialize RAG and enhance the conversation with context if available
-    let enhancedMessages = [...chatMessages];
-    try {
-      console.log('Initializing RAG client...');
-      const ragClient = new SimpleRAG(apiKey);
-      
-      // Check if vector store exists and search for relevant context
-      console.log('Checking if vector store exists...');
-      const vectorStoreExists = await ragClient.vectorStoreExists();
-      console.log('Vector store exists:', vectorStoreExists);
-      
-      if (vectorStoreExists) {
-        const relevantDocs = await ragClient.searchSimilar(latestUserMessage);
+    if (ragEnabled) {
+      try {
+        logger.log('Initializing RAG client...');
+        const ragClient = new SimpleRAG(apiKey);
         
-        if (relevantDocs.length > 0) {
-          const context = relevantDocs
-            .map(doc => doc.content)
-            .join('\n\n---\n\n');
+        // Check if vector store exists and search for relevant context
+        logger.log('Checking if vector store exists...');
+        const vectorStoreExists = await ragClient.vectorStoreExists();
+        logger.log('Vector store exists:', vectorStoreExists);
+
+        // Get the enhanced latest user message for RAG search
+        const latestUserMessage = processedMessages
+          .slice()
+          .reverse()
+          .find(msg => msg.role === 'user')?.content || '';
+        
+        if (vectorStoreExists) {
+          const relevantDocs = await ragClient.searchSimilar(latestUserMessage);
           
-          // Add context as an assistant message to guide the response
-          const contextMessage = {
-            role: 'assistant' as const,
-            content: `Answer the question ONLY using below CONTEXT with relevant information.\n\n CONTEXT: ${context}`
-          };
-          
-          enhancedMessages = [...chatMessages, contextMessage];
-          console.log(`Enhanced conversation with ${relevantDocs.length} relevant documents`);
-          console.log(`Full context ${contextMessage.content}`);
-        } else {
-          console.log(`No relevant documents found for context.`);          
+          if (relevantDocs.length > 0) {
+            const context = relevantDocs
+              .map(doc => doc.content)
+              .join('\n\n---\n\n');
+            
+            // Add context as an assistant message to guide the response
+            const contextMessage = {
+              role: 'assistant' as const,
+              content: `Answer the question ONLY using below CONTEXT with relevant information.\n\n CONTEXT: ${context}`
+            };
+            
+            enhancedMessages = [...processedMessages, contextMessage];
+            logger.log(`Enhanced conversation with ${relevantDocs.length} relevant documents`);
+            logger.log(`Full context ${contextMessage.content}`);
+          } else {
+            logger.log(`No relevant documents found for context.`);          
+          }
         }
+      } catch (error) {
+        console.warn('RAG enhancement failed, proceeding with original messages:', error);
       }
-    } catch (error) {
-      console.warn('RAG enhancement failed, proceeding with original messages:', error);
+    } else {
+      logger.log('RAG is disabled, proceeding without it.');
     }
 
-    // Call HuggingFace Chat Completion API
-    const result = await client.chatCompletion({
+    // Call HuggingFace Chat Completion API with throttling
+    const result = await throttler.throttledChatCompletion(client, {
       model: model,
-      messages: enhancedMessages,
+      messages: enhancedMessages.map(msg => ({
+        role: msg.role,
+        content: msg.content
+      })),
       max_tokens: MAX_TOKENS,
- 
     });
 
+
+   // Check if conversation has reached maximum messages limit
+    if (messages.length >= (maxUserInteractions-1)*2) {
+      logger.log(`Conversation ended: reached maximum of ${maxUserInteractions} interactions with a user`);
+    }
+
+
     // Extract response from chat completion
-    if (result.choices && result.choices.length > 0 && result.choices[0].message) {
+    if (isValidChatResponse(result)) {
       const generatedText = result.choices[0].message.content || '';
       
       if (!generatedText.trim()) {
@@ -192,6 +218,7 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
             role: 'assistant',
             content: generatedText.trim(),
             timestamp: new Date().toISOString(),
+            conversationEnded: (messages.length >= (maxUserInteractions-1)*2) ? true : false
           },
         }),
       };

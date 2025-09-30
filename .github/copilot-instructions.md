@@ -5,4 +5,4 @@ Update above files to align with current state of the project.
 Also keep application code simple and clean. 
 Minimize code additions. Add code when it is absolutely necessary.
 
-
+DO NOT CREATE NEW DOCUMENTATION FILES UNLESS EXPLICITLY REQUESTED.

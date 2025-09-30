@@ -20,12 +20,6 @@ export class ModelService {
           isAvailable: true 
         },
         { 
-          id: 'meta-llama/Llama-3.2-3B-Instruct', 
-          name: 'meta-llama/Llama-3.2-3B-Instruct',
-          displayName: 'Llama 3.2 3B (Fast)', 
-          isAvailable: true 
-        },
-        { 
           id: 'Qwen/Qwen2.5-7B-Instruct', 
           name: 'Qwen/Qwen2.5-7B-Instruct',
           displayName: 'Qwen 2.5 7B', 
@@ -47,7 +41,6 @@ export class ModelService {
     const displayNames: Record<string, string> = {
       'deepseek-ai/DeepSeek-V3-0324': 'DeepSeek V3 (Recommended)',
       'meta-llama/Llama-3.1-8B-Instruct': 'Llama 3.1 8B',
-      'meta-llama/Llama-3.2-3B-Instruct': 'Llama 3.2 3B (Fast)',
       'Qwen/Qwen2.5-7B-Instruct': 'Qwen 2.5 7B'
     };
     

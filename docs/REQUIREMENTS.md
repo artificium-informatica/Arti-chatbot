@@ -29,4 +29,21 @@
 12. Configuration: API keys and provider settings via environment variables **DONE**
 13. Message Types: Support for user messages and assistant responses only **DONE**
 14. Use serverless Functions for API calls to LLM. Use in Netlify: create API routes that handle LLM requests server-side then call it from the frontend. **DONE**
+15. Security: API throttling - delay between consecutive chatCompletion() calls to LLM (located in serverless function) and limiting number of concurrent calls in the queue **DONE**
 
+## Configurability requirements
+
+Configurability through environment variables
+- configurable maximum number of user interactions before end of chat **DONE**
+- configurable maximum size of message input from the user (in characters) **DONE**
+- use of RAG - if set then RAG is turned on **DONE**
+- custom system prompt - if set, store full info in the system prompt (system prompt content read from a file) **IN PROGRESS**
+- custom intro & closing messages **DONE**
+- enable/disable ability to select from a list of multiple LLMs **DONE**
+- set throttling interval and queue lenght **DONE**
+- limit of output tokens from LLM **DONE**
+
+
+## TODOs
+- feature: log user inputs with timestamp to a file on server/network drive using netlify functions
+- feature: log all errors to file on server/network drive using netlify functions
