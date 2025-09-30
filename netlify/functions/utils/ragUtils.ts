@@ -3,6 +3,7 @@ import { Matrix } from 'ml-matrix';
 import nlp from 'compromise';
 import * as fs from 'fs';
 import * as path from 'path';
+import { logger } from './logger';
 
 // Use process.cwd() as a fallback for Netlify Functions
 const getCurrentDir = () => {
@@ -17,7 +18,6 @@ const getCurrentDir = () => {
 const __dirname = getCurrentDir();
 
 // Configuration constants
-const VECTOR_STORE_ENABLED = true;
 const VECTOR_SIMILARITY_THRESHOLD = 0.4;
 const VECTOR_MAX_RESULTS = 5;
 const EMBEDDING_MODEL = 'sentence-transformers/all-MiniLM-L6-v2';
@@ -63,7 +63,7 @@ export class SimpleRAG {
           if (fs.existsSync(possiblePath)) {
             vectorStorePath = possiblePath;
             data = fs.readFileSync(possiblePath, 'utf8');
-            console.log(`Vector store loaded from: ${vectorStorePath}`);
+            logger.log(`Vector store loaded from: ${vectorStorePath}`);
             break;
           }
         } catch {
@@ -165,7 +165,7 @@ export class SimpleRAG {
   
   // Search similar documents
   async searchSimilar(query: string, threshold: number = VECTOR_SIMILARITY_THRESHOLD): Promise<VectorDocument[]> {
-    if (!VECTOR_STORE_ENABLED || !this.vectorStore || this.vectorStore.documents.length === 0) {
+    if (!this.vectorStore || this.vectorStore.documents.length === 0) {
       return [];
     }
     
@@ -181,7 +181,7 @@ export class SimpleRAG {
       }
       
       results.sort((a, b) => b.score - a.score);
-      console.log('Similarity scores:', results.map(r => r.score.toFixed(3)));
+      logger.log('Similarity scores:', results.map(r => r.score.toFixed(3)));
       return results.slice(0, VECTOR_MAX_RESULTS).map(r => r.doc);
     } catch (error) {
       console.error('Error searching similar documents:', error);
@@ -191,10 +191,6 @@ export class SimpleRAG {
   
   // Main RAG function
   async enhancePrompt(userMessage: string, basePrompt: string): Promise<string> {
-    if (!VECTOR_STORE_ENABLED) {
-      return basePrompt;
-    }
-    
     try {
       await this.loadVectorStore();
       const relevantDocs = await this.searchSimilar(userMessage);

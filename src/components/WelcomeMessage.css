@@ -1,0 +1,126 @@
+.welcome-message {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.welcome-message.loading {
+  opacity: 0.6;
+}
+
+.welcome-avatar {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.welcome-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.welcome-bubble {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eef7 100%);
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  line-height: 1.6;
+}
+
+.welcome-bubble h1 {
+  font-size: 24px;
+  margin: 0 0 16px 0;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.welcome-bubble h2 {
+  font-size: 18px;
+  margin: 20px 0 12px 0;
+  color: #34495e;
+  font-weight: 600;
+}
+
+.welcome-bubble p {
+  margin: 8px 0;
+  color: #4a5568;
+}
+
+.welcome-bubble ul {
+  margin: 8px 0;
+  padding-left: 24px;
+  color: #4a5568;
+}
+
+.welcome-bubble li {
+  margin: 6px 0;
+}
+
+.welcome-bubble strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.welcome-bubble hr {
+  border: none;
+  border-top: 2px solid rgba(102, 126, 234, 0.2);
+  margin: 16px 0;
+}
+
+.welcome-bubble code {
+  background: rgba(102, 126, 234, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9em;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .welcome-message {
+    padding: 12px;
+  }
+
+  .welcome-bubble {
+    padding: 16px 18px;
+  }
+
+  .welcome-bubble h1 {
+    font-size: 20px;
+  }
+
+  .welcome-bubble h2 {
+    font-size: 16px;
+  }
+
+  .welcome-avatar {
+    min-width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+}

@@ -1,10 +1,12 @@
 import type { Message } from '../types';
+import { generateUUID } from '../utils/uuid';
 
 interface ChatAPIResponse {
   message: {
     role: 'assistant';
     content: string;
     timestamp: string;
+    conversationEnded?: boolean;
   };
 }
 
@@ -50,11 +52,12 @@ export class ChatService {
       const data: ChatAPIResponse = await response.json();
       
       return {
-        id: crypto.randomUUID(),
+        id: generateUUID(),
         role: data.message.role,
         content: data.message.content,
         timestamp: new Date(data.message.timestamp),
         status: 'completed',
+        ...(data.message.conversationEnded && { conversationEnded: true }),
       };
     } catch (error) {
       console.error('Chat service error:', error);

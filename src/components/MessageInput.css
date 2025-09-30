@@ -75,6 +75,41 @@
   height: 18px;
 }
 
+/* Character counter styles */
+.character-counter {
+  font-size: 0.75rem;
+  color: #666;
+  text-align: right;
+  margin-top: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.character-counter.warning {
+  color: #f57c00;
+}
+
+.character-counter.error {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+/* Input visual feedback for character limit */
+.message-input.near-limit {
+  color: #f57c00;
+}
+
+.message-input.at-limit {
+  color: #d32f2f;
+}
+
+.input-wrapper:has(.message-input.near-limit) {
+  border-color: #f57c00;
+}
+
+.input-wrapper:has(.message-input.at-limit) {
+  border-color: #d32f2f;
+}
+
 @media (max-width: 768px) {
   .message-input-container {
     padding: 1rem;
@@ -96,5 +131,10 @@
   .send-button svg {
     width: 16px;
     height: 16px;
+  }
+  
+  .character-counter {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
   }
 }

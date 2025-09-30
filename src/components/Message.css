@@ -2,26 +2,30 @@
   display: flex;
   margin: 1rem 0;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 12px;
+  padding: 16px;
+  max-width: 800px;
 }
 
 .message-user {
   flex-direction: row-reverse;
+  margin-left: auto;
 }
 
 .message-assistant {
   flex-direction: row;
+  margin: 0 auto 20px;
 }
 
 .message-avatar {
-  width: 40px;
+  min-width: 40px;
   height: 40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 0.875rem;
+  font-weight: 600;
+  font-size: 14px;
   flex-shrink: 0;
 }
 
@@ -31,18 +35,27 @@
 }
 
 .message-assistant .message-avatar {
-  background-color: #6b7280;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
 }
 
 .message-content {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  max-width: 70%;
+  gap: 8px;
+}
+
+.message-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .message-user .message-content {
   align-items: flex-end;
+  max-width: 70%;
 }
 
 .message-assistant .message-content {
@@ -50,10 +63,10 @@
 }
 
 .message-bubble {
-  padding: 0.75rem 1rem;
-  border-radius: 1rem;
+  padding: 20px 24px;
+  border-radius: 12px;
   word-wrap: break-word;
-  line-height: 1.4;
+  line-height: 1.6;
 }
 
 .message-user .message-bubble {
@@ -63,9 +76,105 @@
 }
 
 .message-assistant .message-bubble {
-  background-color: #f5f5f5;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eef7 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(102, 126, 234, 0.1);
   color: #333;
-  border-bottom-left-radius: 0.25rem;
+}
+
+/* Markdown styling for assistant messages */
+.message-assistant .message-bubble h1 {
+  font-size: 24px;
+  margin: 0 0 16px 0;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.message-assistant .message-bubble h2 {
+  font-size: 18px;
+  margin: 20px 0 12px 0;
+  color: #34495e;
+  font-weight: 600;
+}
+
+.message-assistant .message-bubble h3 {
+  font-size: 16px;
+  margin: 16px 0 8px 0;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.message-assistant .message-bubble p {
+  margin: 8px 0;
+  color: #4a5568;
+}
+
+.message-assistant .message-bubble ul,
+.message-assistant .message-bubble ol {
+  margin: 8px 0;
+  padding-left: 24px;
+  color: #4a5568;
+}
+
+.message-assistant .message-bubble li {
+  margin: 6px 0;
+}
+
+.message-assistant .message-bubble strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.message-assistant .message-bubble hr {
+  border: none;
+  border-top: 2px solid rgba(102, 126, 234, 0.2);
+  margin: 16px 0;
+}
+
+.message-assistant .message-bubble em {
+  color: #888;
+  font-style: italic;
+}
+
+.message-assistant .message-bubble a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.message-assistant .message-bubble a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+.message-assistant .message-bubble code {
+  background: rgba(102, 126, 234, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9em;
+}
+
+.message-assistant .message-bubble pre {
+  background: rgba(102, 126, 234, 0.05);
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.message-assistant .message-bubble pre code {
+  background: none;
+  padding: 0;
+}
+
+.message-assistant .message-bubble blockquote {
+  border-left: 4px solid rgba(102, 126, 234, 0.3);
+  padding-left: 16px;
+  margin: 12px 0;
+  color: #4a5568;
+  font-style: italic;
 }
 
 .message-timestamp {
@@ -94,19 +203,32 @@
 @media (max-width: 768px) {
   .message {
     margin: 0.75rem 0;
+    padding: 12px;
   }
   
-  .message-content {
+  .message-user .message-content {
     max-width: 85%;
   }
   
   .message-avatar {
-    width: 32px;
-    height: 32px;
-    font-size: 0.75rem;
+    min-width: 36px;
+    height: 36px;
+    font-size: 12px;
   }
   
   .message-bubble {
-    padding: 0.625rem 0.875rem;
+    padding: 16px 18px;
+  }
+
+  .message-assistant .message-bubble h1 {
+    font-size: 20px;
+  }
+
+  .message-assistant .message-bubble h2 {
+    font-size: 16px;
+  }
+
+  .message-assistant .message-bubble h3 {
+    font-size: 15px;
   }
 }

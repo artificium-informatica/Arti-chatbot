@@ -1,10 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import Message from './Message';
+import WelcomeMessage from './WelcomeMessage';
+import EndMessage from './EndMessage';
 import { useChat } from '../contexts/useChat';
 import './ChatArea.css';
 
 const ChatArea: React.FC = () => {
-  const { messages, isLoading, error } = useChat();
+  const { messages, isLoading, error, hasConversationEnded } = useChat();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom when new messages are added
@@ -15,15 +17,14 @@ const ChatArea: React.FC = () => {
   return (
     <div className="chat-area">
       <div className="chat-messages">
-        {messages.length === 0 ? (
-          <div className="empty-state">
-            <p>Welcome to AI Chatbot! Start a conversation by typing a message below.</p>
-          </div>
-        ) : (
+        <WelcomeMessage />        
+        {messages.length === 0 ? ( '' ) : (
           messages.map((message) => (
             <Message key={message.id} message={message} />
           ))
         )}
+        
+        {hasConversationEnded && <EndMessage />}
         
         {isLoading && (
           <div className="loading-indicator-container">

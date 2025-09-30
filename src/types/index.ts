@@ -4,6 +4,7 @@ export interface Message {
   role: 'user' | 'assistant';
   timestamp: Date;
   status?: 'pending' | 'completed' | 'error';
+  conversationEnded?: boolean;
 }
 
 export interface ChatSession {

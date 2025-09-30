@@ -5,6 +5,7 @@ interface ChatState {
   messages: Message[];
   isLoading: boolean;
   error: string | null;
+  hasConversationEnded: boolean;
 }
 
 export interface ChatContextType extends ChatState {

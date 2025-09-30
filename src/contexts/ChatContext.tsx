@@ -1,10 +1,11 @@
-import { useReducer, useEffect, useContext } from 'react';
+import { useReducer, useEffect, useContext, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { Message } from '../types';
 import { chatService } from '../services/chatService';
 import { storageService } from '../services/storageService';
 import { ChatContext, type ChatContextType } from './chat-context';
 import { ModelSelectionContext } from './model-selection-context';
+import { generateUUID } from '../utils/uuid';
 
 interface ChatState {
   messages: Message[];
@@ -49,10 +50,24 @@ interface ChatProviderProps {
 export default function ChatProvider({ children }: ChatProviderProps) {
   const [state, dispatch] = useReducer(chatReducer, initialState);
   const modelContext = useContext(ModelSelectionContext);
+  
+  // Use ref to track latest messages synchronously, avoiding race conditions
+  const messagesRef = useRef<Message[]>(state.messages);
+
+  // Update ref whenever messages change
+  useEffect(() => {
+    messagesRef.current = state.messages;
+  }, [state.messages]);
 
   // Load messages from sessionStorage on mount
   useEffect(() => {
-    loadMessageHistory();
+    try {
+      const messages = storageService.loadMessages();
+      dispatch({ type: 'SET_MESSAGES', payload: messages });
+    } catch (error) {
+      console.error('Failed to load message history:', error);
+      dispatch({ type: 'SET_ERROR', payload: 'Failed to load message history' });
+    }
   }, []);
 
   // Save messages to sessionStorage whenever messages change
@@ -79,7 +94,7 @@ export default function ChatProvider({ children }: ChatProviderProps) {
     
     // Add user message
     const userMessage: Message = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       content: content.trim(),
       role: 'user',
       timestamp: new Date(),
@@ -90,8 +105,9 @@ export default function ChatProvider({ children }: ChatProviderProps) {
     dispatch({ type: 'SET_LOADING', payload: true });
 
     try {
-      // Get current messages including the new user message
-      const currentMessages = [...state.messages, userMessage];
+      // Use ref to get current messages synchronously, avoiding race conditions
+      // This ensures we always have the latest messages even if multiple sends happen rapidly
+      const currentMessages = [...messagesRef.current, userMessage];
       
       // Send to API with selected model
       const selectedModel = modelContext?.selectedModel || 'deepseek-ai/DeepSeek-V3-0324'; // fallback to default
@@ -105,7 +121,7 @@ export default function ChatProvider({ children }: ChatProviderProps) {
       
       // Add error message for user feedback
       const errorResponse: Message = {
-        id: crypto.randomUUID(),
+        id: generateUUID(),
         content: `Sorry, I encountered an error: ${errorMessage}. Please try again.`,
         role: 'assistant',
         timestamp: new Date(),
@@ -122,8 +138,13 @@ export default function ChatProvider({ children }: ChatProviderProps) {
     storageService.clearMessages();
   };
 
+  // Check if conversation has ended (last message has conversationEnded flag)
+  const hasConversationEnded = state.messages.length > 0 && 
+    state.messages[state.messages.length - 1]?.conversationEnded === true;
+
   const contextValue: ChatContextType = {
     ...state,
+    hasConversationEnded,
     sendMessage,
     clearMessages,
     loadMessageHistory,
