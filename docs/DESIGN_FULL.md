@@ -1,8 +1,8 @@
-# AI Chatbot Application Design
+# AI-powered Virtual Assistant Application Design
 
 ## Overview
 
-This document outlines the design for a single-page React + TypeScript chatbot application that integrates with external LLM providers (starting with HuggingFace). The application provides a clean, responsive interface for real-time conversations with AI models.
+This document outlines the design for a single-page React + TypeScript AI-powered Virtual Assistantapplication that integrates with external LLM providers (starting with HuggingFace). The application provides a clean, responsive interface for real-time conversations with AI models.
 
 ## Architecture
 
@@ -484,7 +484,7 @@ THROTTLING_QUEUE_LENGTH=15
 
 #### Chat Behavior Configuration
 - **CUSTOM_SYSTEM_PROMPT** (boolean, default: `true`): Enable custom system prompts with domain expertise
-- **CHATBOT_DOMAIN_EXPERTISE** (string, default: `"general knowledge"`): Domain specialization for chatbot responses
+- **CHATBOT_DOMAIN_EXPERTISE** (string, default: `"general knowledge"`): Domain specialization for AI-powered Virtual Assistantresponses
 - **MAX_USER_MESSAGES** (number, default: `20`): Maximum interactions before conversation reset prompt
 - **OUTPUT_TOKENS_LIMIT** (number, default: `1000`): Maximum tokens for AI responses
 
@@ -886,7 +886,7 @@ None
 4. Functions bundling (esbuild)
 5. Asset optimization and deployment
 
-This design provides a solid foundation for building a scalable, maintainable chatbot application that meets all the specified requirements while allowing for future enhancements.
+This design provides a solid foundation for building a scalable, maintainable AI-powered Virtual Assistantapplication that meets all the specified requirements while allowing for future enhancements.
 
 ---
 

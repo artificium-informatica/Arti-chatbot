@@ -1,6 +1,6 @@
-# AI Chatbot Application
+# AI-powered Virtual Assistant Application
 
-A modern, responsive chatbot application built with React, TypeScript, and Netlify Serverless Functions. Features real-time conversations with AI models through HuggingFace API integration.
+A modern, responsive AI-powered Virtual Assistantapplication built with React, TypeScript, and Netlify Serverless Functions. Features real-time conversations with AI models through HuggingFace API integration.
 
 ## ✨ Features
 
@@ -106,7 +106,7 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 5. Check browser console for any errors
 6. Test error scenarios (invalid API key, network issues)
 
-## 🔧 Configuration - Environment Variables for AI Chatbot
+## 🔧 Configuration - Environment Variables for AI-powered Virtual Assistant
 
 
 | Variable | Description | Default |

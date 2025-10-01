@@ -81,5 +81,5 @@ console.log('\n🚀 Next Steps:');
 console.log('1. If .env.local is missing, create it with your HUGGINGFACE_API_KEY');
 console.log('2. Run: node tools/prepare_vectors.js');
 console.log('3. Start development server: npm run dev:netlify');
-console.log('4. Test the chatbot with questions about your documents');
+console.log('4. Test the AI-powered Virtual Assistantwith questions about your documents');
 console.log('\n✨ RAG setup verification complete!');
