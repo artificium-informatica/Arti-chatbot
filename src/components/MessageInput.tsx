@@ -60,7 +60,7 @@ const MessageInput: React.FC = () => {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyPress}
-            placeholder={hasConversationEnded ? "Conversation has ended" : isLoading ? "AI is thinking..." : "Message AI Chatbot..."}
+            placeholder={hasConversationEnded ? "Conversation has ended" : isLoading ? "Arti is thinking..." : "Message Arti..."}
             className={`message-input ${isNearLimit ? 'near-limit' : ''} ${isAtLimit ? 'at-limit' : ''}`}
             maxLength={maxMessageSize}
             disabled={isLoading || hasConversationEnded}

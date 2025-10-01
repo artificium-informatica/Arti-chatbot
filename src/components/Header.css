@@ -22,7 +22,7 @@
 }
 
 .logo-image {
-  height: 2rem;
+  height: 3rem; /* increased by 50% */
   width: auto;
   filter: brightness(1.1);
 }
@@ -45,7 +45,7 @@
   }
   
   .logo-image {
-    height: 1.75rem;
+    height: 2.625rem; /* increased by 50% */
   }
   
   .header-title {

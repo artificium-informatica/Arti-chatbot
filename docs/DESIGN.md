@@ -1,8 +1,8 @@
-# AI Chatbot Application Design
+# AI-powered Virtual Assistant Application Design
 
 ## Overview
 
-Single-page React + TypeScript chatbot application with clean, responsive UI. **UI fully implemented**, backend integration pending.
+Single-page React + TypeScript AI-powered Virtual Assistanta pplication with clean, responsive UI. **UI fully implemented**, backend integration pending.
 
 ## Architecture
 
@@ -34,7 +34,7 @@ Backend Integration 🔄 PENDING
 **UI Components (Complete)**
 ```
 src/components/
-├── Header.tsx - Dark header with "AI Chatbot" title
+├── Header.tsx - Dark header with "AI-powered Virtual Assistant" title
 ├── ChatArea.tsx - Scrollable white background with mock messages  
 ├── Message.tsx - User/assistant message bubbles with avatars
 ├── MessageInput.tsx - Input field with React Icons send button

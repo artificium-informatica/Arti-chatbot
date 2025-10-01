@@ -38,7 +38,7 @@ const EndMessage: React.FC = () => {
 
   return (
     <div className="end-message">
-      <div className="end-avatar">AI</div>
+      <div className="end-avatar">Arti</div>
       <div className="end-content">
         <div className="end-bubble">
           <ReactMarkdown>{endContent}</ReactMarkdown>

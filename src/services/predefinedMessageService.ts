@@ -67,7 +67,7 @@ export class PredefinedMessageService {
    * Returns a default welcome message as fallback
    */
   private static getDefaultWelcomeMessage(): string {
-    return `# Welcome to AI Chatbot! 👋
+    return `# Welcome to AI-powered Virtual Assistant! 👋
 
 I'm here to assist you with your questions. Start a conversation by typing a message below.`;
   }

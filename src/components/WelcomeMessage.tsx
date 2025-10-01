@@ -38,7 +38,7 @@ const WelcomeMessage: React.FC = () => {
 
   return (
     <div className="welcome-message">
-      <div className="welcome-avatar">AI</div>
+      <div className="welcome-avatar">Arti</div>
       <div className="welcome-content">
         <div className="welcome-bubble">
           <ReactMarkdown>{welcomeContent}</ReactMarkdown>
