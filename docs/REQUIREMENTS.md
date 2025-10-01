@@ -1,6 +1,6 @@
 # Requirements
 
-1. The web page implements a AI-powered Virtual Assistantfunctionality. **DONE**
+1. The web page implements a AI-powered Virtual Assistant functionality. **DONE**
 2. Web Interface requirements:  
 2.1. The web page is a single page **DONE**  
 2.2. It should be accessible for smartphones and laptops. **DONE**  
@@ -16,7 +16,7 @@
 
 ## Current limitations
 
-6. Current Limitation: Basic multi-user experience achevied by a single-user-per-browser-session AI-powered Virtual Assistantdesign. The current chat application does NOT support multiple users accessing it simultaneously with properly maintained conversation state for each user.
+6. Current Limitation: Basic multi-user experience achieved by a single-user-per-browser-session AI-powered Virtual Assistant design. The current chat application does NOT support multiple users accessing it simultaneously with properly maintained conversation state for each user.
 7. Current Limitation: No authentication and authorization. 
 
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Single-page React + TypeScript AI-powered Virtual Assistantapplication with clean, responsive UI. **UI fully implemented**, backend integration pending.
+Single-page React + TypeScript AI-powered Virtual Assistanta pplication with clean, responsive UI. **UI fully implemented**, backend integration pending.
 
 ## Architecture
 

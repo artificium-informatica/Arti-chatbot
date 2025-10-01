@@ -1,6 +1,6 @@
 # AI-powered Virtual Assistant Application
 
-A modern, responsive AI-powered Virtual Assistantapplication built with React, TypeScript, and Netlify Serverless Functions. Features real-time conversations with AI models through HuggingFace API integration.
+A modern, responsive AI-powered Virtual Assistant application built with React, TypeScript, and Netlify Serverless Functions. Features real-time conversations with AI models through HuggingFace API integration.
 
 ## ✨ Features
 

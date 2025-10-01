@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the design for a single-page React + TypeScript AI-powered Virtual Assistantapplication that integrates with external LLM providers (starting with HuggingFace). The application provides a clean, responsive interface for real-time conversations with AI models.
+This document outlines the design for a single-page React + TypeScript AI-powered Virtual Assistant application that integrates with external LLM providers (starting with HuggingFace). The application provides a clean, responsive interface for real-time conversations with AI models.
 
 ## Architecture
 
@@ -484,7 +484,7 @@ THROTTLING_QUEUE_LENGTH=15
 
 #### Chat Behavior Configuration
 - **CUSTOM_SYSTEM_PROMPT** (boolean, default: `true`): Enable custom system prompts with domain expertise
-- **CHATBOT_DOMAIN_EXPERTISE** (string, default: `"general knowledge"`): Domain specialization for AI-powered Virtual Assistantresponses
+- **CHATBOT_DOMAIN_EXPERTISE** (string, default: `"general knowledge"`): Domain specialization for AI-powered Virtual Assistant responses
 - **MAX_USER_MESSAGES** (number, default: `20`): Maximum interactions before conversation reset prompt
 - **OUTPUT_TOKENS_LIMIT** (number, default: `1000`): Maximum tokens for AI responses
 
@@ -756,12 +756,6 @@ None
     - **Issue**: `saveMessages()` doesn't handle QuotaExceededError explicitly
     - **Recommendation**: Add specific catch for QuotaExceededError with cleanup strategy (e.g., remove oldest messages)
 
-7. **Typo in System Prompt** (`netlify/functions/chat.ts`)
-    - **Location**: Line 115
-    - **Issue**: "professinal" should be "professional"
-    - **Impact**: Negligible - Minor typo in prompt
-    - **Recommendation**: Fix spelling
-
 8. **Missing Null Safety in RAG Search** (`netlify/functions/chat.ts`)
     - **Location**: Line 171
     - **Issue**: `.find()` returns undefined but code uses `|| ''` (correct but implicit)
@@ -886,7 +880,7 @@ None
 4. Functions bundling (esbuild)
 5. Asset optimization and deployment
 
-This design provides a solid foundation for building a scalable, maintainable AI-powered Virtual Assistantapplication that meets all the specified requirements while allowing for future enhancements.
+This design provides a solid foundation for building a scalable, maintainable AI-powered Virtual Assistant application that meets all the specified requirements while allowing for future enhancements.
 
 ---
 
