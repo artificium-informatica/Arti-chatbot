@@ -95,7 +95,10 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
           const promptFile = path.resolve('netlify/functions/data/custom_system_prompt.md')
           if (fs.existsSync(promptFile)) {
             systemPrompt = fs.readFileSync(promptFile, 'utf8');
+            // Substitute ${domainExpertise} placeholder with actual value from env variable
+            systemPrompt = systemPrompt.replace(/\$\{domainExpertise\}/g, domainExpertise);
             logger.log(`Prompt loaded from file: ${promptFile}`);
+            logger.log(`Domain expertise substituted: ${domainExpertise}`);
 
             processedMessages = [
               {
