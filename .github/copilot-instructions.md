@@ -1,8 +1,33 @@
-Always start work with analysis of docs/REQUIREMENTS.md to learn project scope and context.
-Then follow project general design from docs/DESIGN.md file and detailed desing from docs/DESIGN_FULL.md file.
-Update above files to align with current state of the project.
+## AI Agent Project Instructions (Keep It Lean)
 
-Also keep application code simple and clean. 
-Minimize code additions. Add code when it is absolutely necessary.
-
-DO NOT CREATE NEW DOCUMENTATION FILES UNLESS EXPLICITLY REQUESTED.
+1. Start EVERY task by reading & aligning: `docs/REQUIREMENTS.md` (scope), `docs/DESIGN.md` (summary). If user requests a significant work read also `docs/DESIGN_FULL.md` (details). If behavior changes, update ONLY these existing docs (no new doc files) plus this file if guidance shifts.
+2. Architecture (do not fight it):
+	- React + TypeScript SPA (Vite). UI components in `src/components/*`; cross-cutting state via React Context in `src/contexts/*`.
+	- Services layer (`src/services/*`): Chat API (`chatService.ts`), model config (`modelService.ts`), storage/session (`storageService.ts`), predefined messages (`predefinedMessageService.ts`). Keep new logic here, not inside components.
+	- Backend: Single Netlify Function `netlify/functions/chat.ts` orchestrates: system prompt injection → domain expertise tagging → optional RAG context → throttled HuggingFace `chatCompletion` → structured JSON reply.
+	- RAG utilities isolated in `netlify/functions/utils/ragUtils.ts`; API rate limiting in `apiThrottler.ts` (singleton FIFO queue + interval). Avoid duplicating these concerns.
+3. Message contract (frontend ↔ function): `{ role: 'user'|'assistant'|'system', content: string }`; function returns `{ message: { role:'assistant', content, timestamp, conversationEnded? } }`. Preserve order; never mutate input arrays in-place—always copy (see `chat.ts` pattern `let processed = [...messages]`).
+4. HuggingFace integration: use `InferenceClient.chatCompletion({ model, messages, max_tokens })`. Validate responses with `isValidChatResponse` before accessing `choices[0].message.content`.
+5. Throttling: Always route new server-side chat calls through `APIThrottler.getInstance().throttledChatCompletion(...)`. Respect env vars `THROTTLING_INTERVAL` (ms) & `THROTTLING_QUEUE_LENGTH`. Reject gracefully if queue full (keep error text consistent).
+6. RAG (optional): Enabled iff `ENABLE_RAG === 'true'`. Do NOT inline vector logic elsewhere. Use `SimpleRAG` methods (`vectorStoreExists()`, `searchSimilar()`). Context is appended as an assistant message with delimiter `---`. Maintain fallback: swallow errors, proceed without context.
+7. System prompt: Only added if `CUSTOM_SYSTEM_PROMPT === 'true'` and file `netlify/functions/data/custom_system_prompt.md` exists. If extending, keep file-based loading + logging via `logger`.
+8. Domain expertise augmentation: Only modify the latest user message; preserve earlier history. Follow existing extraction of bolded short label if present.
+9. Environment variable conventions:
+	- Frontend-exposed must start with `VITE_` (e.g. `VITE_DEFAULT_HUGGINGFACE_MODEL`, `VITE_HUGGINGFACE_AVAILABLE_MODELS`).
+	- Server-only: `HUGGINGFACE_API_KEY`, flags (`ENABLE_RAG`, `CUSTOM_SYSTEM_PROMPT`), limits (`MAX_USER_MESSAGES`, `OUTPUT_TOKENS_LIMIT`, throttling vars).
+	- When adding new toggles, reflect them in all three design docs + README table.
+10. Conversation end logic: `conversationEnded: true` when `(messages.length >= (maxUserInteractions-1)*2)` BEFORE sending assistant reply. Keep formula consistent unless requirement changes.
+11. Error handling in `chat.ts`: Map HuggingFace provider issues → 503, client input issues → 400, unexpected → 500. Maintain JSON shape `{ error, details? }` so frontend parsing remains stable.
+12. Frontend fetch logic lives in `chatService.ts` only. If adding streaming later, introduce a new method instead of overloading existing one; preserve current synchronous contract.
+13. Performance & safety: Avoid adding global state outside contexts/services. No new dependencies unless indispensable; prefer extending existing utilities. Keep functions small & pure where possible.
+14. Testing utilities: Rate limiting behavior validated via `tools/test-api-throttler.ts`. If changing throttler semantics, update that script alongside code.
+15. Vector store path resolution already attempts multiple fallbacks—do NOT hardcode new paths; extend the `possiblePaths` array if absolutely required.
+16. When implementing a new feature:
+	 - Update requirements/design docs first.
+	 - Add env flags (off by default) for backend features.
+	 - Reuse or extend services; avoid pushing logic into components.
+	 - Keep this file concise; trim obsolete notes.
+17. Do NOT create new documentation files unless explicitly requested. Modify existing ones minimally & accurately. Keep PRs small.
+18. Style: Consistent TypeScript strictness; prefer interfaces; guard all external outputs; log via `logger` (avoid raw `console` except in catch fallback warnings like current RAG pattern).
+19. If uncertain: read design docs again before coding. When touching cross-cutting behavior (messages, throttling, RAG), scan related utils for side effects first.
+20. Goal: Minimal, composable changes that respect established flow → messages in, optional augmentation layers, single throttled model call, structured response out.
