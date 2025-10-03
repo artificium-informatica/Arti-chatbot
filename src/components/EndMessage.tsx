@@ -3,6 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import { PredefinedMessageService } from '../services/predefinedMessageService';
 import './EndMessage.css';
 
+const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
+
 /**
  * EndMessage component displays a static end message when the conversation limit is reached.
  * This message is purely for UI purposes and is never sent to the LLM.
@@ -38,7 +40,7 @@ const EndMessage: React.FC = () => {
 
   return (
     <div className="end-message">
-      <div className="end-avatar">Arti</div>
+      <div className="end-avatar">{chatbotName}</div>
       <div className="end-content">
         <div className="end-bubble">
           <ReactMarkdown>{endContent}</ReactMarkdown>

@@ -289,17 +289,7 @@ interface ModelSelectionState {
   - Fallback message if file unavailable
   - Error handling with graceful degradation
 
-### 5. Configuration Service (`src/services/configService.ts`)
-- **Responsibility**: Environment variable management
-- **Key Methods**:
-  - `getLLMConfig(): LLMConfig`
-  - `validateEnvironment(): boolean`
-- **Features**:
-  - Environment variable loading
-  - Configuration validation
-  - Default value handling
-
-### 6. RAG Service (`netlify/functions/utils/ragUtils.ts`)
+### 5. RAG Service (`netlify/functions/utils/ragUtils.ts`)
 - **Responsibility**: Retrieval-Augmented Generation for enhanced AI responses
 - **Control**: Enabled via `ENABLE_RAG` environment variable in chat.ts
 - **Key Methods**:
@@ -485,6 +475,7 @@ THROTTLING_QUEUE_LENGTH=15
 #### Chat Behavior Configuration
 - **CUSTOM_SYSTEM_PROMPT** (boolean, default: `true`): Enable custom system prompts with domain expertise
 - **CHATBOT_DOMAIN_EXPERTISE** (string, default: `"general knowledge"`): Domain specialization for AI-powered Virtual Assistant responses
+  - Value substituted into `${domainExpertise}` placeholders in system prompt file
 - **MAX_USER_MESSAGES** (number, default: `20`): Maximum interactions before conversation reset prompt
 - **OUTPUT_TOKENS_LIMIT** (number, default: `1000`): Maximum tokens for AI responses
 
@@ -642,9 +633,10 @@ src/
 ├── contexts/
 │   └── MessageContext.tsx
 ├── services/
-│   ├── llmService.ts
-│   ├── storageService.ts
-│   └── configService.ts
+│   ├── chatService.ts
+│   ├── modelService.ts
+│   ├── predefinedMessageService.ts
+│   └── storageService.ts
 ├── types/
 │   └── index.ts
 ├── utils/

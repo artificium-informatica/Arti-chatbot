@@ -37,7 +37,7 @@ Configurability through environment variables
 - configurable maximum number of user interactions before end of chat **DONE**
 - configurable maximum size of message input from the user (in characters) **DONE**
 - use of RAG - if set then RAG is turned on **DONE**
-- custom system prompt - if set, store full info in the system prompt (system prompt content read from a file) **IN PROGRESS**
+- custom system prompt - if set, store full info in the system prompt (system prompt content read from a file with ${domainExpertise} placeholder substitution) **DONE**
 - custom intro & closing messages **DONE**
 - enable/disable ability to select from a list of multiple LLMs **DONE**
 - set throttling interval and queue lenght **DONE**

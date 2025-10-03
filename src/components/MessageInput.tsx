@@ -6,16 +6,16 @@ import ModelSelector from './ModelSelector';
 import ModelErrorAlert from './ModelErrorAlert';
 import './MessageInput.css';
 
+const showModelSelector = import.meta.env.VITE_SHOW_LLM_SELECTION === 'true';
+const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
+const maxMessageSize = parseInt(import.meta.env.VITE_MAX_MESSAGE_SIZE || '1000', 10);
+
 const MessageInput: React.FC = () => {
   const [message, setMessage] = useState('');
   const { sendMessage, isLoading, hasConversationEnded } = useChat();
   const { modelError, clearModelError } = useModelSelection();
   const inputRef = useRef<HTMLInputElement>(null);
   
-  // get from env variable whether to show model selector
-  const showModelSelector = import.meta.env.VITE_SHOW_LLM_SELECTION === 'true';
-  // Get max message size from environment variable, fallback to 1000
-  const maxMessageSize = parseInt(import.meta.env.VITE_MAX_MESSAGE_SIZE || '1000', 10);
   const remainingChars = maxMessageSize - message.length;
   const isNearLimit = remainingChars <= 50;
   const isAtLimit = remainingChars <= 0;
@@ -60,7 +60,7 @@ const MessageInput: React.FC = () => {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyPress}
-            placeholder={hasConversationEnded ? "Conversation has ended" : isLoading ? "Arti is thinking..." : "Message Arti..."}
+            placeholder={hasConversationEnded ? "Conversation has ended" : isLoading ? `${chatbotName} is thinking...` : `Message ${chatbotName}...`}
             className={`message-input ${isNearLimit ? 'near-limit' : ''} ${isAtLimit ? 'at-limit' : ''}`}
             maxLength={maxMessageSize}
             disabled={isLoading || hasConversationEnded}

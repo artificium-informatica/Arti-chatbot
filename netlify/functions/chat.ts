@@ -13,6 +13,7 @@ import * as path from 'path';
 const throttler = APIThrottler.getInstance();
 
 const MAX_TOKENS: number = process.env.OUTPUT_TOKENS_LIMIT ? parseInt(process.env.OUTPUT_TOKENS_LIMIT, 10) : 1000
+const chatbotName: string = process.env.CHATBOT_NAME ? process.env.CHATBOT_NAME : 'Arti';
 const domainExpertise: string = process.env.CHATBOT_DOMAIN_EXPERTISE ? process.env.CHATBOT_DOMAIN_EXPERTISE : 'general knowledge';
 const maxUserInteractions: number = process.env.MAX_USER_MESSAGES ? parseInt(process.env.MAX_USER_MESSAGES, 10) : 1000;
 const ragEnabled: boolean = process.env.ENABLE_RAG === "true"
@@ -96,8 +97,10 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
           if (fs.existsSync(promptFile)) {
             systemPrompt = fs.readFileSync(promptFile, 'utf8');
             // Substitute ${domainExpertise} placeholder with actual value from env variable
-            systemPrompt = systemPrompt.replace(/\$\{domainExpertise\}/g, domainExpertise);
+            systemPrompt = systemPrompt.replace(/{{domainExpertise}}/g, domainExpertise);
+            systemPrompt = systemPrompt.replace(/{{chatbotName}}/g, chatbotName);
             logger.log(`Prompt loaded from file: ${promptFile}`);
+            logger.log(`Chatbot name set to: ${chatbotName}`);            
             logger.log(`Domain expertise substituted: ${domainExpertise}`);
 
             processedMessages = [

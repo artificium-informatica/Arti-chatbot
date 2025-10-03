@@ -3,6 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import { PredefinedMessageService } from '../services/predefinedMessageService';
 import './WelcomeMessage.css';
 
+const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
+
 /**
  * WelcomeMessage component displays a static welcome message at the start of a conversation.
  * This message is purely for UI purposes and is never sent to the LLM.
@@ -38,7 +40,7 @@ const WelcomeMessage: React.FC = () => {
 
   return (
     <div className="welcome-message">
-      <div className="welcome-avatar">Arti</div>
+      <div className="welcome-avatar">{chatbotName}</div>
       <div className="welcome-content">
         <div className="welcome-bubble">
           <ReactMarkdown>{welcomeContent}</ReactMarkdown>
