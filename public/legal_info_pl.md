@@ -20,7 +20,7 @@ Strona internetowa **www.artificiuminformatica.pl** jest prowadzona przez:
 3. Zabrania się dostarczania treści bezprawnych.
 4. Administrator nie ponosi odpowiedzialności za przerwy w działaniu strony wynikające z przyczyn technicznych.  
 5. Reklamacje związane z korzystaniem ze strony można zgłaszać na adres: **krzysztof.kucmierz@artificiuminformatica.pl**.  
-6. Dane osobowe podawane przez Użytkowników przetwarzane są zgodnie z Polityką prywatności. W ramach korzystania z wirtualnego asystenta treści zapytań mogą być przetwarzane wyłącznie w celu udzielenia odpowiedzi oraz w formie anonimowej do analizy i poprawy jakości usług.
+6. Dane osobowe podawane przez Użytkowników przetwarzane są zgodnie z Polityką prywatności. 
 
 ---
 
@@ -42,8 +42,7 @@ Strona internetowa **www.artificiuminformatica.pl** jest prowadzona przez:
 1. Strona internetowa umożliwia korzystanie z wirtualnego asystenta.  
 2. Użytkownik może zadawać pytania w formie tekstowej.  
 3. W celu analizy jakości działania asystenta oraz rozwoju usług Administrator zapisuje historię rozmów.  
-4. Przed zapisaniem rozmowy wszelkie dane osobowe, które mogłyby umożliwić identyfikację Użytkownika (np. imię, nazwisko, adres e-mail, numer telefonu, adres zamieszkania), są automatycznie **anonimizowane**.  
-5. Zapisane rozmowy nie zawierają danych osobowych w rozumieniu RODO i służą wyłącznie celom statystycznym oraz analitycznym.  
+4. Przed zapisaniem historii rozmowy wszelkie dane osobowe, które mogłyby umożliwić identyfikację Użytkownika (np. imię, nazwisko, adres e-mail, numer telefonu, adres zamieszkania), są automatycznie **anonimizowane**.  
  
 ---
 
@@ -70,9 +69,18 @@ Strona internetowa **www.artificiuminformatica.pl** jest prowadzona przez:
 1. Wszystkie treści publikowane na stronie (teksty, grafiki, zdjęcia, logo) są chronione prawem autorskim i stanowią własność Administratora lub zostały wykorzystane na podstawie odpowiednich licencji.  
 2. Wirtualny asystent udostępniany na stronie generuje odpowiedzi automatycznie. Treści generowane automatycznie mogą nie podlegać ochronie prawnoautorskiej, jednak sposób ich prezentacji, układ strony oraz elementy opracowane przez Administratora (np. pytania, struktura rozmowy, interfejs) mogą stanowić przedmiot ochrony.
 
+--- 
+
+## 8. Ograniczenie odpowiedzialności
+
+1. Wirtualny asystent udostępniany na stronie ma charakter informacyjny i pomocniczy.
+2. Dokładamy najwyższych starań żeby asystent posiadał prawdziwe i aktualne informacje, jednak odpowiedzi generowane przez asystenta mogą być niepełne, nieaktualne lub zawierać błędy.
+3. W przypadku wątpliwości lub potrzeby uzyskania wiążących informacji zaleca się bezpośredni kontakt z Administratorem lub przedstawicielem firmy.
+4. Administrator nie ponosi odpowiedzialności za decyzje podjęte przez Użytkownika na podstawie odpowiedzi udzielonych przez wirtualnego asystenta.
+
 ---
 
-## 8. Postanowienia końcowe
+## 9. Postanowienia końcowe
 
 1. Informacje prawne dostępne są nieodpłatnie w formie umożliwiającej ich pobranie i utrwalenie.  
 2. Administrator zastrzega sobie prawo do wprowadzania zmian w niniejszym dokumencie. Zmiany wchodzą w życie z chwilą publikacji na stronie.

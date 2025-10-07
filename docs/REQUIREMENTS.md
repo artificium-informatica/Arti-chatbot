@@ -45,5 +45,6 @@ Configurability through environment variables
 
 
 ## TODOs
+- feature: support many inference providers: Huggingface, OpenAI, Anthropic
 - feature: log user inputs with timestamp to a file on server/network drive using netlify functions
 - feature: log all errors to file on server/network drive using netlify functions
