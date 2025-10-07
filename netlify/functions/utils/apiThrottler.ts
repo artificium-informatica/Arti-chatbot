@@ -1,44 +1,10 @@
-import { InferenceClient } from '@huggingface/inference';
+import type { InferenceProvider, ChatCompletionParams, ChatCompletionResponse } from '../providers/InferenceProvider';
 import { logger } from './logger';
 
-// Type guard for chat response validation
-export function isValidChatResponse(result: unknown): result is { choices: Array<{ message: { content: string } }> } {
-  if (typeof result !== 'object' || result === null) {
-    return false;
-  }
-  
-  const response = result as Record<string, unknown>;
-  
-  if (!('choices' in response) || !Array.isArray(response.choices)) {
-    return false;
-  }
-  
-  const choices = response.choices as unknown[];
-  if (choices.length === 0) {
-    return false;
-  }
-  
-  const firstChoice = choices[0] as Record<string, unknown>;
-  if (!('message' in firstChoice)) {
-    return false;
-  }
-  
-  const message = firstChoice.message as Record<string, unknown>;
-  return typeof message?.content === 'string';
-}
-
-// Simple global throttling mechanism (1 API call per second)
-interface ChatCompletionParams {
-  model: string;
-  messages: Array<{ role: string; content: string }>;
-  max_tokens?: number;
-  [key: string]: unknown; // Index signature for HuggingFace compatibility
-}
-
 interface QueuedRequest {
-  resolve: (value: unknown) => void;
+  resolve: (value: ChatCompletionResponse) => void;
   reject: (error: Error) => void;
-  client: InferenceClient;
+  provider: InferenceProvider;
   params: ChatCompletionParams;
 }
 
@@ -57,10 +23,10 @@ export class APIThrottler {
     return APIThrottler.instance;
   }
 
-  async throttledChatCompletion(client: InferenceClient, params: ChatCompletionParams): Promise<unknown> {
+  async throttledChatCompletion(provider: InferenceProvider, params: ChatCompletionParams): Promise<ChatCompletionResponse> {
     return new Promise((resolve, reject) => {
         if (this.queue.length < this.queueLength) {
-            this.queue.push({ resolve, reject, client, params });
+            this.queue.push({ resolve, reject, provider, params });
             this.processQueue();
         } else { 
             logger.log('APIThrottler: Queue full, rejecting request'); 
@@ -90,9 +56,9 @@ export class APIThrottler {
       if (!request) break;
 
       try {
-        logger.log(`Processing API call, ${this.queue.length} requests remaining in queue`);
+        logger.log(`Processing ${request.provider.providerId} API call, ${this.queue.length} requests remaining in queue`);
         this.lastCallTime = Date.now();
-        const result = await request.client.chatCompletion(request.params);
+        const result = await request.provider.chatCompletion(request.params);
         request.resolve(result);
       } catch (error) {
         // Preserve error information for better debugging

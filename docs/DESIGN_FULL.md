@@ -59,7 +59,9 @@ This document outlines the design for a single-page React + TypeScript AI-powere
 #### Backend
 - **Platform**: Netlify Functions (Serverless)
 - **Runtime**: Node.js 20
-- **AI Client**: @huggingface/inference (Official SDK)
+- **AI Integration**: Multi-provider architecture (Strategy + Factory patterns)
+  - **Current**: HuggingFace (@huggingface/inference v4.8.0)
+  - **Planned**: OpenAI, Anthropic Claude
 - **Bundler**: esbuild
 - **HTTP**: Built-in Netlify Functions handling
 
@@ -330,6 +332,36 @@ interface VectorStore {
 
 ## API Integration
 
+### Multi-Provider Architecture
+
+The application implements a flexible provider-based architecture supporting multiple LLM services:
+
+**Design Patterns:**
+- **Strategy Pattern**: `InferenceProvider` interface abstracts provider-specific implementations
+- **Factory Pattern**: `InferenceProviderFactory` handles provider instantiation and validation
+
+**Provider Structure:**
+```typescript
+interface InferenceProvider {
+  providerId: string;
+  chatCompletion(params: ChatCompletionParams): Promise<ChatCompletionResponse>;
+  supportsModel(modelId: string): boolean;
+  getRequiredEnvVars(): string[];
+  isConfigured(): boolean;
+}
+```
+
+**Current Providers:**
+- ✅ **HuggingFace** (Phase 1 - Implemented)
+- ⏳ **OpenAI** (Phase 2 - Planned)
+- ⏳ **Anthropic Claude** (Phase 3 - Planned)
+
+**Key Files:**
+- `netlify/functions/providers/InferenceProvider.ts` - Interface definition
+- `netlify/functions/providers/HuggingFaceProvider.ts` - HF implementation
+- `netlify/functions/providers/InferenceProviderFactory.ts` - Provider factory
+- `netlify/functions/types/index.ts` - Shared types
+
 ### HuggingFace Integration
 
 https://huggingface.co/docs/huggingface.js/inference/README
@@ -370,7 +402,7 @@ const result = await client.chatCompletion({
 
 #### API Throttling Implementation
 
-To prevent API abuse and ensure fair usage, the application implements a global throttling mechanism:
+To prevent API abuse and ensure fair usage, the application implements a unified throttling mechanism working across all providers:
 
 ```typescript
 class APIThrottler {
@@ -388,13 +420,13 @@ class APIThrottler {
     return APIThrottler.instance;
   }
 
-  async throttledChatCompletion(client: InferenceClient, params: ChatCompletionParams): Promise<unknown> {
+  async throttledChatCompletion(provider: InferenceProvider, params: ChatCompletionParams): Promise<ChatCompletionResponse> {
     return new Promise((resolve, reject) => {
       if (this.queue.length >= this.MAX_QUEUE_SIZE) {
         reject(new Error('Request queue is full. Please try again later.'));
         return;
       }
-      this.queue.push({ resolve, reject, client, params });
+      this.queue.push({ resolve, reject, provider, params });
       this.processQueue();
     });
   }
