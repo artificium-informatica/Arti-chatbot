@@ -31,30 +31,43 @@ The website **www.artificiuminformatica.pl** is operated by:
 4. This data is processed solely to provide a response within the conversation.
 5. The data is not stored or used for other purposes unless voluntarily included by the User in the message content.
 6. If a query contains personal data (e.g. name, email, phone number), it will be processed on the basis of the Controller's legitimate interest – for the purpose of handling the inquiry.
-7. The User has the right to request access to, rectification or deletion of personal data that they voluntarily provided in their queries. Anonymized logs do not contain personal data and are not subject to these rights.
+7. The User may voluntarily include personal data in the content of queries sent to the virtual assistant. In such cases, the User has the right to request access to, rectification, or deletion of such data.
+8. Once the conversation records have been anonymized, these data no longer constitute personal data within the meaning of the GDPR and are therefore not subject to the aforementioned rights.
 
 ---
 
 ## 4. Virtual Assistant and Conversation Logging
 
 1. The website enables the use of a virtual assistant.  
-2. The User may ask questions in text form. The content of the queries is processed solely to provide a response.  
+2. The User may ask questions in text form. 
 3. To analyze assistant performance quality and develop services, the Administrator logs the conversation history.  
 4. Before a conversation is saved, any personal data that could enable identification of the User (e.g. name, surname, email address, phone number, home address) is automatically **anonymized**.  
 5. Saved conversations do not contain personal data within the meaning of GDPR and are used solely for statistical and analytical purposes.  
 
 ---
 
-## 5. Cookies Policy
+## 5. Data Processing by AI Service Providers
+
+1. In order to generate answers to the User’s questions, the content of the conversation may be transmitted as an **API request** to external large language models (LLMs) provided by artificial intelligence service providers such as **OpenAI**, **Anthropic (Claude)**, or **Hugging Face**.  
+2. The transmitted data includes only the content of the query and the necessary context of the conversation — without any information that could directly identify the User.  
+3. These providers process data in accordance with their respective privacy policies, available at the following addresses:  
+   - OpenAI: [https://openai.com/privacy](https://openai.com/privacy)  
+   - Anthropic (Claude): [https://www.anthropic.com/privacy](https://www.anthropic.com/privacy)  
+   - Hugging Face: [https://huggingface.co/privacy](https://huggingface.co/privacy)  
+4. The Administrator makes every effort to ensure that data transmission via API is secure, encrypted, and compliant with applicable data protection laws (including the GDPR).
+
+---
+
+## 6. Cookies Policy
 
 1. The website does not use cookies or similar tracking technologies, including for analytical or marketing purposes.
 
 ---
 
-## 6. Copyright
+## 7. Copyright Policy
 
-1. All content published on the website (texts, graphics, photos, logo) is protected by copyright law.  
-2. Copying and distributing materials without the Administrator's consent is prohibited.  
+1. All content published on the website (texts, graphics, images, logos) is protected by copyright and constitutes the property of the Administrator or has been used under appropriate licenses.  
+2. The virtual assistant available on the website generates responses automatically. Automatically generated content may not be subject to copyright protection; however, the manner of its presentation, the website layout, and elements developed by the Administrator (such as questions, conversation structure, or interface) may be protected.
 
 ---
 

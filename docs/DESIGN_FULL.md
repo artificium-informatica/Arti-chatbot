@@ -455,15 +455,18 @@ VITE_DEFAULT_HUGGINGFACE_MODEL=deepseek-ai/DeepSeek-V3-0324
 VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct
 VITE_SHOW_LLM_SELECTION=true
 VITE_MAX_MESSAGE_SIZE=1000
+VITE_CHATBOT_NAME=Arti
 ```
 
 ### Backend Environment Variables
 ```env
 # Server-side configuration (secure - Netlify Functions only)
-HUGGINGFACE_API_KEY=your_actual_api_key_here
-ENABLE_RAG=false
-CUSTOM_SYSTEM_PROMPT=true
+CHATBOT_NAME=Arti
 CHATBOT_DOMAIN_EXPERTISE=general knowledge
+CUSTOM_SYSTEM_PROMPT=true
+DEBUG_MODE=false
+ENABLE_RAG=false
+HUGGINGFACE_API_KEY=your_actual_api_key_here
 MAX_USER_MESSAGES=20
 OUTPUT_TOKENS_LIMIT=1000
 THROTTLING_INTERVAL=1000

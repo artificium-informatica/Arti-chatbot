@@ -1,8 +1,28 @@
-# APIThrottler Testing Tools
+# Development & Testing Tools
 
-This directory contains testing utilities for the APIThrottler mechanism.
+This directory contains utilities for development, testing, and analysis.
 
 ## Files
+
+### `count-tokens.ts` - Token Counter Utility
+Counts tokens in a text file using tiktoken with ChatGPT tokenization (cl100k_base encoding).
+
+**Usage:**
+```bash
+npx tsx tools/count-tokens.ts <file-path>
+npx tsx tools/count-tokens.ts netlify/functions/data/custom_system_prompt.md
+```
+
+**Features:**
+- ✅ Uses tiktoken library (same as OpenAI ChatGPT)
+- ✅ Provides detailed statistics (tokens, chars, words, lines)
+- ✅ Shows context window usage for various LLM models
+- ✅ Calculates chars/token and words/token ratios
+
+**Requirements:**
+```bash
+npm install tiktoken
+```
 
 ### `test-api-throttler.ts` - Main Test Script (TypeScript)
 A comprehensive unit test that validates the APIThrottler queue processing and rate limiting using the **actual TypeScript implementation**.
