@@ -1,5 +1,5 @@
 .header {
-  background-color: #1a1a1a;
+  background-color: #1f1442;
   padding: 1rem 2rem;
   border-bottom: 1px solid #333;
   position: sticky;
@@ -24,7 +24,7 @@
 }
 
 .logo-image {
-  height: 3rem; /* increased by 50% */
+  height: 4rem; /* increased by 50% */
   width: auto;
   filter: brightness(1.1);
 }
