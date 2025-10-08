@@ -54,7 +54,7 @@ const ICON_REGISTRY: Record<string, IconDefinition> = {
     external: false,
     getHref: () => {
       const email = import.meta.env.VITE_SOCIAL_EMAIL || 'krzysztof.kucmierz@artificiuminformatica.pl';
-      const subject = import.meta.env.VITE_SOCIAL_EMAIL_SUBJECT || 'Customer Inquiry routed by Virtual Assitant';
+      const subject = import.meta.env.VITE_SOCIAL_EMAIL_SUBJECT || 'Customer Inquiry routed by Virtual Assistant';
       return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
     },
     getAriaLabel: () => {
