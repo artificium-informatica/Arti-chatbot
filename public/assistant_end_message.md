@@ -3,7 +3,9 @@ If you’d like to learn more or continue the conversation, feel free to connect
 
 📧  [Email](mailto:krzysztof.kucmierz@artificiuminformatica.pl)
 
-🔗 [LinkedIn](https://www.linkedin.com/in/krzysztofkucmierz/)
+🔗 [LinkedIn](https://www.linkedin.com/company/artificium-informatica)
 
-We look forward to exploring how Artificium Informatica can support your business.
+🔎 or use Social Bar icons below
+
+We look forward to exploring how Artificium Informatica can support your company growth.
 Have a great day! 🌿

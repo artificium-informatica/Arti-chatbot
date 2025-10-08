@@ -9,8 +9,8 @@ const Header: React.FC = () => {
           <img src="/AI_logo_blue.svg" alt="AI Logo" className="logo-image" />
         </div>
         <div className="header-text">
-          <h1 className="header-title">Artificium Informatica company page</h1>
-          <p className="header-subtitle">Hosted by Arti, our Intelligent Assistant</p>
+          <h1 className="header-title">Welcome to Artificium Informatica</h1>
+          <p className="header-subtitle">Chat with Arti, our intelligent assistant, to learn more about our company and services</p>
         </div>
       </div>
     </header>

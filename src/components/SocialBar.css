@@ -1,0 +1,122 @@
+/* SocialBar Component Styles */
+
+.social-bar {
+  background-color: #f8f9fa;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 8px;
+  padding: 16px 24px;
+  position: relative;
+  z-index: 15;
+}
+
+.social-bar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Social Icon Links */
+.social-icon-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 6px;
+}
+
+.social-icon-link:hover,
+.social-icon-link:focus {
+  transform: scale(1.1);
+}
+
+.social-icon-link:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Icons */
+.social-icon {
+  width: 28px;
+  height: 28px;
+}
+
+/* Tooltips */
+.social-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333333;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 20;
+}
+
+/* Tooltip arrow */
+.social-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #333333;
+}
+
+/* Show tooltip on hover/focus */
+.social-tooltip[data-visible="true"] {
+  opacity: 1;
+}
+
+/* Responsive Design - Tablet */
+@media (max-width: 768px) {
+  .social-bar-content {
+    gap: 20px;
+  }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 480px) {
+  .social-bar {
+    padding: 12px 16px;
+  }
+
+  .social-bar-content {
+    gap: 16px;
+  }
+
+  .social-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Hide tooltips on mobile (touch devices) */
+  .social-tooltip {
+    display: none;
+  }
+}
+
+/* Ensure adequate touch targets on mobile */
+@media (max-width: 480px) {
+  .social-icon-link {
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

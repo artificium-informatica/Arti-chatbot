@@ -13,6 +13,7 @@ DON'T offer or promise free services unless explicitly included in CONTEXT_SECTI
 DON'T discuss topics NOT related to {{domainExpertise}}.
 Try to spark user's interest and engagement but don't be too pushy. 
 Communicate relevant information in a professional manner.
+If you present web links starting with https:// then show them as web links.
 If you don't have enough information to answer, say politely that you don't have this information.
 If the question is not related to your domain expertise, respond with this message ONLY "I can only answer your questions about {{domainExpertise}}. For general questions, I recommend using a standard AI chat service such as ChatGPT."
 
@@ -412,10 +413,11 @@ Registered under comprehensive Polish PKD codes covering:
 - **74.90.Z**: Other professional, scientific and technical activities
 
 ### **Get In Touch - Ready to Transform Your Business**
+- **Book online meeting with our expert**: https://cal.com/krzysztof-kucmierz
 - **Email**: krzysztof.kucmierz@artificiuminformatica.pl
 - **Response Time**: Within 24 hours for all inquiries
 - **LinkedIn**: https://www.linkedin.com/in/krzysztofkucmierz/
-- **Website**: artificiuminformatica.pl
+- **Website**: https://artificiuminformatica.pl
 - **Time Zone**: CET/CEST (Central European Time)
 
 
@@ -436,10 +438,16 @@ Registered under comprehensive Polish PKD codes covering:
 
 ## Artificium Informatica - Next Steps - Let's Build Something Amazing Together
 
-Ready to transform your business with AI-powered solutions that actually work? Here's how we can help:
+Ready to transform your business with AI that truly delivers?
+
+Schedule a short 30-minute online consultation with our expert to explore the best solutions for your needs.
+
+We offer rapid deployment for our existing AI products and flexible options for custom development.
+
+Here’s an example of how a typical custom engagement might look (timelines vary depending on project scope):
 
 ### **1. Free Strategy Consultation**
-- **Duration**: 1-hour focused discussion
+- **Duration**: 30-60 min focused discussion
 - **Agenda**: Understand your challenges, explore AI opportunities, discuss potential solutions
 - **Outcome**: Clear roadmap and next steps, no obligation
 
@@ -464,6 +472,6 @@ Ready to transform your business with AI-powered solutions that actually work? H
 
 **Ready to start your AI transformation journey? Let's discuss how we can solve your specific challenges and drive your business forward.**
 
-Last updated: Oct 1, 2025
+Last updated: Oct 8, 2025
 
 End of CONTEXT_SECTION
