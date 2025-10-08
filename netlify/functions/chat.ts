@@ -1,16 +1,31 @@
 import type { Handler, HandlerEvent, HandlerResponse } from '@netlify/functions';
-import { 
-  InferenceClient,
-  InferenceClientError,
-  InferenceClientProviderApiError 
-} from '@huggingface/inference';
+import { InferenceProviderFactory } from './providers/InferenceProviderFactory';
+import type { ChatRequest } from './types';
 import { SimpleRAG } from './utils/ragUtils';
-import { APIThrottler, isValidChatResponse } from './utils/apiThrottler';
+import { APIThrottler } from './utils/apiThrottler';
 import { logger } from './utils/logger';
 import * as fs from 'fs';
 import * as path from 'path';
 
+const defaultModelName = 'Qwen/Qwen3-30B-A3B-Instruct-2507'
 const throttler = APIThrottler.getInstance();
+
+// Validate provider configuration at startup
+const providerValidation = InferenceProviderFactory.validateConfiguration();
+providerValidation.forEach(result => {
+  if (result.configured) {
+    logger.log(`✓ Provider '${result.provider}' is configured`);
+  } else {
+    logger.warn(`✗ Provider '${result.provider}' is NOT configured. Missing: ${result.missingVars.join(', ')}`);
+  }
+});
+
+const configuredProviders = providerValidation.filter(p => p.configured).map(p => p.provider);
+if (configuredProviders.length === 0) {
+  logger.error('CRITICAL: No inference providers are configured! Please set at least one API key.');
+} else {
+  logger.log(`Available providers: ${configuredProviders.join(', ')}`);
+}
 
 const MAX_TOKENS: number = process.env.OUTPUT_TOKENS_LIMIT ? parseInt(process.env.OUTPUT_TOKENS_LIMIT, 10) : 1000
 const chatbotName: string = process.env.CHATBOT_NAME ? process.env.CHATBOT_NAME : 'Arti';
@@ -18,16 +33,6 @@ const domainExpertise: string = process.env.CHATBOT_DOMAIN_EXPERTISE ? process.e
 const maxUserInteractions: number = process.env.MAX_USER_MESSAGES ? parseInt(process.env.MAX_USER_MESSAGES, 10) : 1000;
 const ragEnabled: boolean = process.env.ENABLE_RAG === "true"
 const customSystemPrompt: boolean = process.env.CUSTOM_SYSTEM_PROMPT === "true"
-
-interface ChatMessage {
-  role: 'user' | 'assistant' | 'system';
-  content: string;
-}
-
-interface ChatRequest {
-  messages: ChatMessage[];
-  model?: string;
-}
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -56,20 +61,8 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
   }
 
   try {
-    // Get environment variables
-    const apiKey = process.env.HUGGINGFACE_API_KEY;
-    const defaultModel = process.env.DEFAULT_HUGGINGFACE_MODEL || '';
-
-    if (!apiKey) {
-      return {
-        statusCode: 500,
-        headers: corsHeaders,
-        body: JSON.stringify({ error: 'HuggingFace API key not configured' }),
-      };
-    }
-
-    // Initialize HuggingFace Inference Client
-    const client = new InferenceClient(apiKey);
+    // Get default model from environment
+    const defaultModel = process.env.VITE_DEFAULT_HUGGINGFACE_MODEL || process.env.DEFAULT_MODEL || defaultModelName;
 
     // Parse request body
     const requestBody: ChatRequest = JSON.parse(event.body || '{}');
@@ -80,6 +73,34 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
         statusCode: 400,
         headers: corsHeaders,
         body: JSON.stringify({ error: 'Messages array is required' }),
+      };
+    }
+
+    // Create provider for the selected model
+    let provider;
+    let modelId;
+    try {
+      const result = InferenceProviderFactory.createProvider(model);
+      provider = result.provider;
+      modelId = result.modelId;
+      logger.log(`Using provider: ${provider.providerId} for model: ${modelId}`);
+    } catch (error) {
+      logger.error('Provider creation failed:', error);
+      
+      // Provide detailed error information to user
+      const errorDetails = error instanceof Error 
+        ? `${error.message}. Please check your model identifier and ensure the provider API key is configured.`
+        : 'Unknown error occurred during provider initialization.';
+      
+      return {
+        statusCode: 400,
+        headers: corsHeaders,
+        body: JSON.stringify({ 
+          error: 'Provider Configuration Error',
+          details: errorDetails,
+          model: model,
+          suggestion: 'Verify that the model identifier is correct and the corresponding API key (HUGGINGFACE_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY) is set.'
+        }),
       };
     }
 
@@ -150,38 +171,44 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
     if (ragEnabled) {
       try {
         logger.log('Initializing RAG client...');
-        const ragClient = new SimpleRAG(apiKey);
+        // RAG needs HuggingFace API key
+        const hfApiKey = process.env.HUGGINGFACE_API_KEY;
+        if (!hfApiKey) {
+          logger.warn('RAG enabled but HUGGINGFACE_API_KEY not set, skipping RAG enhancement');
+        } else {
+          const ragClient = new SimpleRAG(hfApiKey);
         
-        // Check if vector store exists and search for relevant context
-        logger.log('Checking if vector store exists...');
-        const vectorStoreExists = await ragClient.vectorStoreExists();
-        logger.log('Vector store exists:', vectorStoreExists);
+          // Check if vector store exists and search for relevant context
+          logger.log('Checking if vector store exists...');
+          const vectorStoreExists = await ragClient.vectorStoreExists();
+          logger.log('Vector store exists:', vectorStoreExists);
 
-        // Get the enhanced latest user message for RAG search
-        const latestUserMessage = processedMessages
-          .slice()
-          .reverse()
-          .find(msg => msg.role === 'user')?.content || '';
-        
-        if (vectorStoreExists) {
-          const relevantDocs = await ragClient.searchSimilar(latestUserMessage);
+          // Get the enhanced latest user message for RAG search
+          const latestUserMessage = processedMessages
+            .slice()
+            .reverse()
+            .find(msg => msg.role === 'user')?.content || '';
           
-          if (relevantDocs.length > 0) {
-            const context = relevantDocs
-              .map(doc => doc.content)
-              .join('\n\n---\n\n');
+          if (vectorStoreExists) {
+            const relevantDocs = await ragClient.searchSimilar(latestUserMessage);
             
-            // Add context as an assistant message to guide the response
-            const contextMessage = {
-              role: 'assistant' as const,
-              content: `Answer the question ONLY using below CONTEXT with relevant information.\n\n CONTEXT: ${context}`
-            };
-            
-            enhancedMessages = [...processedMessages, contextMessage];
-            logger.log(`Enhanced conversation with ${relevantDocs.length} relevant documents`);
-            logger.log(`Full context ${contextMessage.content}`);
-          } else {
-            logger.log(`No relevant documents found for context.`);          
+            if (relevantDocs.length > 0) {
+              const context = relevantDocs
+                .map(doc => doc.content)
+                .join('\n\n---\n\n');
+              
+              // Add context as an assistant message to guide the response
+              const contextMessage = {
+                role: 'assistant' as const,
+                content: `Answer the question ONLY using below CONTEXT with relevant information.\n\n CONTEXT: ${context}`
+              };
+              
+              enhancedMessages = [...processedMessages, contextMessage];
+              logger.log(`Enhanced conversation with ${relevantDocs.length} relevant documents`);
+              logger.log(`Full context ${contextMessage.content}`);
+            } else {
+              logger.log(`No relevant documents found for context.`);          
+            }
           }
         }
       } catch (error) {
@@ -191,9 +218,9 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
       logger.log('RAG is disabled, proceeding without it.');
     }
 
-    // Call HuggingFace Chat Completion API with throttling
-    const result = await throttler.throttledChatCompletion(client, {
-      model: model,
+    // Call inference provider with throttling
+    const result = await throttler.throttledChatCompletion(provider, {
+      model: modelId,
       messages: enhancedMessages.map(msg => ({
         role: msg.role,
         content: msg.content
@@ -209,59 +236,64 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
 
 
     // Extract response from chat completion
-    if (isValidChatResponse(result)) {
-      const generatedText = result.choices[0].message.content || '';
-      
-      if (!generatedText.trim()) {
-        throw new Error('Empty response from AI model');
-      }
-      
-      return {
-        statusCode: 200,
-        headers: corsHeaders,
-        body: JSON.stringify({
-          message: {
-            role: 'assistant',
-            content: generatedText.trim(),
-            timestamp: new Date().toISOString(),
-            conversationEnded: (messages.length >= (maxUserInteractions-1)*2) ? true : false
-          },
-        }),
-      };
+    const generatedText = result.content || '';
+    
+    if (!generatedText.trim()) {
+      throw new Error('Empty response from AI model');
     }
-
-    // If no valid response was generated
-    throw new Error('No valid response received from AI model');
+    
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({
+        message: {
+          role: 'assistant',
+          content: generatedText.trim(),
+          timestamp: new Date().toISOString(),
+          conversationEnded: (messages.length >= (maxUserInteractions-1)*2) ? true : false
+        },
+      }),
+    };
 
   } catch (error) {
     console.error('Function error:', error);
     
-    // Handle HuggingFace specific errors
-    if (error instanceof InferenceClientProviderApiError) {
-      console.error('Provider API Error:', error.message);
+    // Handle standard Error objects
+    if (error instanceof Error) {
+      console.error('Error:', error.message);
+      
+      // Determine status code based on error message patterns
+      let statusCode = 500;
+      let errorType = 'Internal server error';
+      
+      // Client errors (400)
+      if (error.message.includes('Invalid') || 
+          error.message.includes('required') ||
+          error.message.includes('verify') ||
+          error.message.toLowerCase().includes('authentication')) {
+        statusCode = 400;
+        errorType = 'Request error';
+      }
+      
+      // Service unavailable errors (503)
+      if (error.message.includes('rate limit') ||
+          error.message.includes('timeout') ||
+          error.message.includes('unavailable')) {
+        statusCode = 503;
+        errorType = 'Service unavailable';
+      }
+      
       return {
-        statusCode: 503,
+        statusCode: statusCode,
         headers: corsHeaders,
         body: JSON.stringify({ 
-          error: 'AI service error',
-          details: 'The AI service is temporarily unavailable. Please try again later.'
+          error: errorType,
+          details: error.message
         }),
       };
     }
     
-    if (error instanceof InferenceClientError) {
-      console.error('Inference Client Error:', error.message);
-      return {
-        statusCode: 400,
-        headers: corsHeaders,
-        body: JSON.stringify({ 
-          error: 'Request error',
-          details: 'Invalid request. Please check your input and try again.'
-        }),
-      };
-    }
-    
-    // Handle general errors
+    // Handle general unknown errors
     return {
       statusCode: 500,
       headers: corsHeaders,
