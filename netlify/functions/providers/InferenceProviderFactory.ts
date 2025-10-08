@@ -7,6 +7,7 @@
 
 import type { InferenceProvider } from './InferenceProvider';
 import { HuggingFaceProvider } from './HuggingFaceProvider';
+import { OpenAIProvider } from './OpenAIProvider';
 import { logger } from '../utils/logger';
 
 export interface ProviderValidationResult {
@@ -15,21 +16,29 @@ export interface ProviderValidationResult {
   missingVars: string[];
 }
 
+export interface ProviderResult {
+  provider: InferenceProvider;
+  modelId: string;
+}
+
 type ProviderConstructor = new (apiKey: string) => InferenceProvider;
 
 export class InferenceProviderFactory {
   private static providerRegistry = new Map<string, ProviderConstructor>([
     ['huggingface', HuggingFaceProvider],
-    // OpenAI and Anthropic will be added in Phase 2 and 3
+    ['openai', OpenAIProvider],
+    // Anthropic will be added in Phase 3
   ]);
 
   /**
    * Create a provider instance based on model identifier
    * Model format options:
-   * 1. "provider:model" - explicit provider (e.g., "openai:gpt-4")
-   * 2. "model" - infer provider from model name (e.g., "gpt-4" -> OpenAI)
+   * 1. "provider:model" - explicit provider (e.g., "openai:gpt-4o-mini")
+   * 2. "model" - infer provider from model name (e.g., "gpt-4o-mini" -> OpenAI)
+   * 
+   * Returns both the provider instance and the parsed model ID
    */
-  static createProvider(modelIdentifier: string): InferenceProvider {
+  static createProvider(modelIdentifier: string): ProviderResult {
     const [providerOrModel, maybeModel] = modelIdentifier.split(':');
     
     let providerId: string;
@@ -63,7 +72,7 @@ export class InferenceProviderFactory {
       logger.warn(`Model ${modelId} may not be supported by ${providerId}`);
     }
 
-    return provider;
+    return { provider, modelId };
   }
 
   /**
@@ -71,7 +80,7 @@ export class InferenceProviderFactory {
    */
   private static inferProvider(modelId: string): string {
     // OpenAI models (Phase 2)
-    if (modelId.startsWith('gpt-') || modelId.startsWith('o1-')) {
+    if (modelId.startsWith('gpt-')) {
       return 'openai';
     }
 
@@ -137,7 +146,7 @@ export class InferenceProviderFactory {
       
       try {
         // Create a temporary instance to get required vars
-        const tempProvider = new ProviderClass(apiKey || 'dummy');
+        const tempProvider = new ProviderClass(apiKey || 'VALIDATION_PLACEHOLDER');
         const requiredVars = tempProvider.getRequiredEnvVars();
         const missingVars = requiredVars.filter(v => !process.env[v]);
 

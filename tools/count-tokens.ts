@@ -48,7 +48,7 @@ Options:
   --help, -h    Show this help message
 
 Encoding:
-  Uses cl100k_base encoding (GPT-4, GPT-3.5-turbo, text-embedding-ada-002)
+  Uses cl100k_base encoding (GPT-4, text-embedding-ada-002)
   This is compatible with most modern LLMs including HuggingFace models.
 `);
   process.exit(0);
@@ -64,7 +64,7 @@ try {
   console.log(`\n📄 Reading file: ${filePath}`);
   const content = readFileSync(absolutePath, 'utf-8');
   
-  // Get the encoding (cl100k_base is used by GPT-4, GPT-3.5-turbo)
+  // Get the encoding (cl100k_base is used by GPT-4)
   const encoding = tiktoken.get_encoding('cl100k_base');
   
   // Encode the text to tokens
@@ -96,11 +96,11 @@ try {
   console.log('\n💡 Context Window Implications:');
   console.log('─'.repeat(50));
   const contextSizes = [
-    { model: 'GPT-4', size: 8192 },
-    { model: 'GPT-4-turbo', size: 128000 },
-    { model: 'GPT-4o', size: 128000 },
+    { model: 'GPT-4o-mini', size: 128000 },
+    { model: 'GPT-4.1-mini', size: 128000 },
+    { model: 'GPT-5-mini', size: 200000 },
     { model: 'Claude 3', size: 200000 },
-    { model: 'Qwen 3 (typical)', size: 32768 }
+    { model: 'Qwen/Qwen3-30B-A3B-Instruct-2507', size: 128000 }
   ];
   
   contextSizes.forEach(({ model, size }) => {

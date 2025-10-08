@@ -7,6 +7,7 @@ import { logger } from './utils/logger';
 import * as fs from 'fs';
 import * as path from 'path';
 
+const defaultModelName = 'Qwen/Qwen3-30B-A3B-Instruct-2507'
 const throttler = APIThrottler.getInstance();
 
 // Validate provider configuration at startup
@@ -61,7 +62,7 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
 
   try {
     // Get default model from environment
-    const defaultModel = process.env.VITE_DEFAULT_HUGGINGFACE_MODEL || process.env.DEFAULT_MODEL || 'Qwen/Qwen3-30B-A3B-Instruct-2507';
+    const defaultModel = process.env.VITE_DEFAULT_HUGGINGFACE_MODEL || process.env.DEFAULT_MODEL || defaultModelName;
 
     // Parse request body
     const requestBody: ChatRequest = JSON.parse(event.body || '{}');
@@ -77,9 +78,12 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
 
     // Create provider for the selected model
     let provider;
+    let modelId;
     try {
-      provider = InferenceProviderFactory.createProvider(model);
-      logger.log(`Using provider: ${provider.providerId} for model: ${model}`);
+      const result = InferenceProviderFactory.createProvider(model);
+      provider = result.provider;
+      modelId = result.modelId;
+      logger.log(`Using provider: ${provider.providerId} for model: ${modelId}`);
     } catch (error) {
       logger.error('Provider creation failed:', error);
       
@@ -216,7 +220,7 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
 
     // Call inference provider with throttling
     const result = await throttler.throttledChatCompletion(provider, {
-      model: model,
+      model: modelId,
       messages: enhancedMessages.map(msg => ({
         role: msg.role,
         content: msg.content
