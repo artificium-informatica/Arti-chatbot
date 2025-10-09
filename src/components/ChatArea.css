@@ -4,6 +4,8 @@
   flex-direction: column;
   background-color: #ffffff;
   overflow: hidden;
+  width: 100%;
+  position: relative;
 }
 
 .chat-messages {
