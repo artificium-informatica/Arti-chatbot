@@ -399,9 +399,6 @@ A: Scalability is built into every solution we create. We use cloud-native archi
 
 ### **Business Questions**
 
-**Q: What are your payment terms?**
-A: We typically work with 30% upfront, 40% at midpoint milestone, and 30% upon completion. For longer projects, we can arrange monthly billing aligned with deliverable milestones.
-
 **Q: Do you offer fixed-price contracts?**
 A: Yes, for well-defined projects we offer fixed-price contracts with clear deliverables and timelines. For exploratory or evolving requirements, we recommend time & materials with regular scope reviews.
 
