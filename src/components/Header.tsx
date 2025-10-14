@@ -1,18 +1,78 @@
-import React from 'react';
+import React, { useState } from 'react';
+import HamburgerButton from './HamburgerButton';
+import NavigationMenu from './NavigationMenu';
 import './Header.css';
 
+// Feature flag - can be controlled via environment variable
+const ENABLE_NAVIGATION_MENU = import.meta.env.VITE_ENABLE_NAVIGATION_MENU === 'true' || true;
+
 const Header: React.FC = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => setMenuOpen(prev => !prev);
+  const closeMenu = () => setMenuOpen(false);
+
+  // Navigate to chat (clear hash to return to default view)
+  const handleLogoClick = () => {
+    window.location.hash = '';
+  };
+
+  // Navigate to chat when clicking subtitle
+  const handleSubtitleClick = () => {
+    window.location.hash = '';
+  };
+
   return (
     <header className="header">
-      <div className="header-content">
-        <div className="header-logo">
-          <img src="/AI_logo_blue.svg" alt="AI Logo" className="logo-image" />
-        </div>
-        <div className="header-text">
-          <h1 className="header-title">Artificium Informatica - we build AI solutions for your company</h1>
-          <p className="header-subtitle">Chat with Arti, our intelligent assistant, to learn more about our company and services</p>
+      <div className={`header-content ${ENABLE_NAVIGATION_MENU ? 'with-nav' : ''}`}>
+        {ENABLE_NAVIGATION_MENU && (
+          <div className="hamburger-button-container">
+            <HamburgerButton isOpen={menuOpen} onClick={toggleMenu} />
+          </div>
+        )}
+        
+        <div className="header-logo-text-wrapper">
+          <div 
+            className="header-logo clickable-logo" 
+            onClick={handleLogoClick}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleLogoClick();
+              }
+            }}
+            aria-label="Return to chat"
+            title="Return to chat"
+          >
+            <img src="/AI_logo_blue.svg" alt="AI Logo" className="logo-image" />
+          </div>
+          <div className="header-text">
+            <h1 className="header-title">Artificium Informatica - we build AI that works for your company</h1>
+            <p 
+              className="header-subtitle clickable-subtitle"
+              onClick={handleSubtitleClick}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleSubtitleClick();
+                }
+              }}
+              aria-label="Click to start chatting with Arti"
+              title="Click to start chatting with Arti"
+            >
+              Chat with Arti, our intelligent assistant, to learn more about our company and services
+            </p>
+          </div>
         </div>
       </div>
+      
+      {ENABLE_NAVIGATION_MENU && (
+        <NavigationMenu isOpen={menuOpen} onClose={closeMenu} />
+      )}
     </header>
   );
 };

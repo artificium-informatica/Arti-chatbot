@@ -63,7 +63,7 @@ We don't just add AI as an afterthought – we architect solutions with artifici
 Every AI solution we build is designed to solve real business problems:
 - **Automated audit documentation** that exceeds compliance standards
 - **Intelligent risk detection** in IT environments
-- **Scalable SaaS platforms** with built-in AI workflows
+- **Scalable SaaS Applications** with built-in AI workflows
 - **Custom software that learns** and adapts to your business needs
 
 ## Artificium Informatica - Our Products - Ready for Deployment
@@ -75,7 +75,7 @@ Every AI solution we build is designed to solve real business problems:
 
 ### **AI Solutions & Custom Development**
 - **Custom AI Applications**: Virtual Assistants, automation workflows, predictive analytics
-- **SaaS Platforms**: Scalable cloud solutions with integrated AI capabilities  
+- **SaaS Applications**: Scalable cloud solutions with integrated AI capabilities  
 - **Enterprise Applications**: Business-critical systems that grow with your company
 - **Data Analytics**: Turn your data into actionable business insights
 
@@ -280,7 +280,7 @@ Partner with Artificium Informatica to trial Arti for customer interaction and i
 
 ### Case Study **☁️ Scalable SaaS Innovation** 
 **Challenge**: Publishing industry client needed advanced, AI-powered toolset for content management  
-**Solution**: Architected Google Cloud-based SaaS platform with integrated AI workflows  
+**Solution**: Architected Google Cloud-based SaaS Application with integrated AI workflows  
 **Status**: Currently in production, delivering innovative automation tools to publishing workflows
 - **Business Impact**: Positioning client as industry leader with next-generation content capabilities
 - **Technical Achievement**: Scalable architecture supporting rapid user growth
@@ -487,6 +487,6 @@ Here’s an example of how a typical custom engagement might look (timelines var
 
 **Ready to start your AI transformation journey? Let's discuss how we can solve your specific challenges and drive your business forward.**
 
-Last updated: Oct 10, 2025
+Last updated: Oct 14, 2025
 
 End of CONTEXT_SECTION

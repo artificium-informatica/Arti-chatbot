@@ -84,21 +84,21 @@
 
 /* Markdown styling for assistant messages */
 .message-assistant .message-bubble h1 {
-  font-size: 24px;
+  font-size: 28px;
   margin: 0 0 16px 0;
   color: #2c3e50;
   font-weight: 600;
 }
 
 .message-assistant .message-bubble h2 {
-  font-size: 18px;
+  font-size: 20px;
   margin: 20px 0 12px 0;
   color: #34495e;
   font-weight: 600;
 }
 
 .message-assistant .message-bubble h3 {
-  font-size: 16px;
+  font-size: 18px;
   margin: 16px 0 8px 0;
   color: #2c3e50;
   font-weight: 600;
@@ -221,14 +221,14 @@
   }
 
   .message-assistant .message-bubble h1 {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   .message-assistant .message-bubble h2 {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .message-assistant .message-bubble h3 {
-    font-size: 15px;
+    font-size: 16px;
   }
 }

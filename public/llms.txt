@@ -2,29 +2,98 @@
 
 > Artificium Informatica is a modern Polish software company that specializes in **custom AI applications** and tailored software solutions. Founded in 2024 by industry veteran Krzysztof Kućmierz, we're not just another software company – we're your AI-first development partner that understands both cutting-edge technology and real business needs. We help small and medium-sized companies turn technology into a real competitive advantage — making everyday operations faster, smarter, and more efficient.
 
+## Website Navigation
+
+Our website features multiple pages with detailed information:
+
+- **Home** (/) - AI-powered chatbot for interactive customer engagement
+- **About** (#about) - Company information, expertise, and team details
+- **Services** (#services) - AI Solutions, Custom Development, SaaS, Enterprise Applications, and Technical Consulting
+- **Products** (#products) - Arti AI Virtual Assistant, Java Audit System, Network Audit System
+- **Pricing** (#pricing) - Transparent pricing models, consultation packages, and development rates
+- **Contact** (#contact) - Get in touch via email or book a consultation call
+
+## Our Mission
+
 **Our mission**: Empowering companies with smart, AI-driven software solutions that solve challenges and deliver real value.
-**Our Products** - Ready for Deployment
-- **Arti AI-powered Virtual Assistant** fully customizable online AI-powered Virtual Assistant interacting with your customers exactly as you need it.
-- **Java Audit System** Java licence auditing suite for mid-size and large IT environments. Joint parnership with ExpertsinIT.
-- **Network Audit System** Simplifies audits and technical documentation of mid-size/large-size computer networks for enterprises. Joint partnership with ExpertsinIT.
 
-**Our Services** - Tailored to Your Success
+## Our Products - Ready for Deployment
 
-**AI Solutions & Custom Development**
+- **Arti AI-powered Virtual Assistant** - Fully customizable online AI-powered Virtual Assistant interacting with your customers exactly as you need it. Features custom domain knowledge, RAG technology, multi-language support, and seamless integration.
+- **Java Audit System** - Java licence auditing suite for mid-size and large IT environments. Joint partnership with ExpertsinIT.
+- **Network Audit System** - Simplifies audits and technical documentation of mid-size/large-size computer networks for enterprises. Joint partnership with ExpertsinIT.
+
+## Our Services - Tailored to Your Success
+
+### AI Solutions & Custom Development
 - **Custom AI Applications**: Virtual Assistants, automation workflows, predictive analytics
-- **SaaS Platforms**: Scalable cloud solutions with integrated AI capabilities  
+- **SaaS Applications**: Scalable cloud solutions with integrated AI capabilities  
 - **Enterprise Applications**: Business-critical systems that grow with your company
 - **Data Analytics**: Turn your data into actionable business insights
 
-**Specialized Expertise Areas**
+### Specialized Expertise Areas
 - **Cloud & Infrastructure**: Google Cloud, IaaS automation, and scalable architectures
 - **IT Auditing Solutions**: Automated compliance and risk management systems
 - **Full-Stack Development**: From frontend user experience to backend infrastructure
 
-**Legal Details**
-- **Full Company Name**: Artificium Informatica Krzysztof Kućmierz
-- **Founded**: January 9, 2024
-- **Location**: Sportowa 26, 80-297 Banino, Poland (Gdańsk metropolitan area)
-- **Business Type**: Agile sole proprietorship with enterprise-level capabilities
-- **VAT ID**: 9570093109 (EU VAT registered for seamless European business)
-- **REGON**: 527411382
+### Partnership Models
+- **Project-based development** for specific initiatives
+- **Ongoing partnerships** for continuous innovation
+- **Consulting & strategy** to plan your AI transformation
+
+## Pricing Information
+
+### Free Initial Consultation
+- 1-hour strategy session
+- Understand your challenges
+- Discuss potential AI solutions
+- No commitment required
+
+### Discovery Package
+- **€500** - Detailed technical analysis and project roadmap
+- 4-8 hours of analysis work
+- Complete technical specification
+- Architecture recommendations
+- Detailed cost and timeline estimates
+
+### Development Services
+- **Custom AI applications**: €80-150/hour depending on complexity
+- **Enterprise solutions**: Custom quotes based on scope
+- **SaaS platforms**: From €15,000+ for MVP
+- All projects include comprehensive testing, documentation, and 90-day warranty
+
+## Company Information
+
+**Location**: Sportowa 26, Banino, 80-297, Poland
+**Email**: krzysztof.kucmierz@artificiuminformatica.pl
+**Founded**: 2024
+**LinkedIn**: https://www.linkedin.com/company/artificium-informatica
+**Founder**: Krzysztof Kućmierz - https://www.linkedin.com/in/krzysztofkucmierz/
+
+## What Makes Us Different
+
+### AI-First Approach
+We architect solutions with artificial intelligence at their core:
+- LLM-based automated workflows that streamline operations
+- Data analysis and predictive analytics for better decision-making
+- OpenAI API integration and custom model implementations
+- Custom AI-powered Virtual Assistants that understand your business context
+- Machine Learning & Deep Learning (Google Certified ML Engineer)
+
+### Business-Focused Innovation
+Every AI solution we build solves real business problems:
+- Automated audit documentation that exceeds compliance standards
+- Intelligent risk detection in IT environments
+- Scalable SaaS applications with built-in AI workflows
+- Custom software that learns and adapts to your business needs
+
+## For More Information
+
+Visit our website at https://artificiuminformatica.pl to:
+- Try our interactive AI chatbot (Arti)
+- Explore detailed service descriptions
+- View complete pricing information
+- Book a free consultation
+- Learn about our products and solutions
+
+

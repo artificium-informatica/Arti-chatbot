@@ -31,3 +31,4 @@
 18. Style: Consistent TypeScript strictness; prefer interfaces; guard all external outputs; log via `logger` (avoid raw `console` except in catch fallback warnings like current RAG pattern).
 19. If uncertain: read design docs again before coding. When touching cross-cutting behavior (messages, throttling, RAG), scan related utils for side effects first.
 20. Goal: Minimal, composable changes that respect established flow → messages in, optional augmentation layers, single throttled model call, structured response out.
+21. To test the UI run `npm run dev:netlify` . If you can't acquire port assume the service is running. 

@@ -1,0 +1,14 @@
+# robots.txt for Artificium Informatica
+
+User-agent: *
+Allow: /
+
+# Disallow chat API endpoints
+Disallow: /api/
+Disallow: /.netlify/
+
+# Sitemap location
+Sitemap: https://artificiuminformatica.pl/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
