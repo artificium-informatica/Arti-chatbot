@@ -50,6 +50,10 @@
   margin-bottom: 3rem;
 }
 
+.pricing-page .value-section {
+  display: none;
+}
+
 .pricing-page .section-description {
   text-align: center;
   font-size: 1.05rem;
