@@ -1,5 +1,5 @@
 .header {
-  background-color: #1f1442;
+  background-color: #ffffff;
   padding: 1rem 2rem;
   border-bottom: 1px solid #333;
   position: sticky;
@@ -42,7 +42,7 @@
 }
 
 .header-title {
-  color: #ffffff;
+  color: #000000;
   font-size: 1.5rem;
   font-weight: 600;
   margin: 0;
@@ -51,7 +51,7 @@
 }
 
 .header-subtitle {
-  color: #cccccc;
+  color: #000000;
   font-size: 16px;
   margin: 0;
   text-align: center;
