@@ -165,7 +165,7 @@ const ServicesPage: React.FC = () => {
       <section className="cta-section">
         <h2>Ready to Get Started?</h2>
         <p className="cta-link">
-          <a href="#contact">Visit our Contact page</a> to see how we can help transform your business with AI-powered software solutions.
+          <a href="/contact">Visit our Contact page</a> to see how we can help transform your business with AI-powered software solutions.
         </p>
       </section>
     </PageLayout>

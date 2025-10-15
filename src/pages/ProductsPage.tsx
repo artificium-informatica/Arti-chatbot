@@ -192,7 +192,7 @@ const ProductsPage: React.FC = () => {
       <section className="cta-section">
         <h2>Interested in Our Products?</h2>
         <p className="cta-link">
-          <a href="#contact">Visit our Contact page</a> and get in touch. Learn how our solutions can transform your business operations.
+          <a href="/contact">Visit our Contact page</a> and get in touch. Learn how our solutions can transform your business operations.
         </p>
       </section>
     </PageLayout>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import HamburgerButton from './HamburgerButton';
 import NavigationMenu from './NavigationMenu';
 import './Header.css';
@@ -8,18 +9,19 @@ const ENABLE_NAVIGATION_MENU = import.meta.env.VITE_ENABLE_NAVIGATION_MENU === '
 
 const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   const toggleMenu = () => setMenuOpen(prev => !prev);
   const closeMenu = () => setMenuOpen(false);
 
-  // Navigate to chat (clear hash to return to default view)
+  // Navigate to chat (return to home page)
   const handleLogoClick = () => {
-    window.location.hash = '';
+    navigate('/');
   };
 
   // Navigate to chat when clicking subtitle
   const handleSubtitleClick = () => {
-    window.location.hash = '';
+    navigate('/');
   };
 
   return (
