@@ -6,7 +6,7 @@ The website **www.artificiuminformatica.pl** is operated by:
 - Registered seat: **Banino, Poland**
 - Tax ID (NIP): **9570093109**
 - Legal form: **Sole Proprietorship (JDG)**
-- Contact: **krzysztof.kucmierz@artificiuminformatica.pl**
+- Contact: **contact@artificiuminformatica.pl**
 
 ---
 
@@ -18,7 +18,7 @@ The website **www.artificiuminformatica.pl** is operated by:
 2. The User is obliged to use the website in accordance with the law and good practices.  
 3. It is forbidden to provide unlawful content.  
 4. The Administrator is not liable for interruptions in the operation of the website resulting from technical reasons.  
-5. Complaints related to the use of the website may be submitted to: **krzysztof.kucmierz@artificiuminformatica.pl**.  
+5. Complaints related to the use of the website may be submitted to: **contact@artificiuminformatica.pl**.  
 6. Personal data provided by Users is processed in accordance with the Privacy Policy.
 
 ---

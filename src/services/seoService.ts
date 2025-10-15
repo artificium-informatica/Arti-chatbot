@@ -32,7 +32,7 @@ export const companyInfo = {
   name: 'Artificium Informatica',
   legalName: 'Artificium Informatica',
   foundingDate: '2024',
-  email: 'krzysztof.kucmierz@artificiuminformatica.pl',
+  email: 'contact@artificiuminformatica.pl',
   address: {
     streetAddress: 'Sportowa 26',
     addressLocality: 'Banino',

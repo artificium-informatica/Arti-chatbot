@@ -28,8 +28,8 @@ const ContactPage: React.FC = () => {
             <div className="cta-icon">📧</div>
             <h3>Send Us an Email</h3>
             <p>
-              <a href="mailto:krzysztof.kucmierz@artificiuminformatica.pl">
-                krzysztof.kucmierz@artificiuminformatica.pl
+              <a href="mailto:contact@artificiuminformatica.pl">
+                contact@artificiuminformatica.pl
               </a>
             </p>
             <p className="cta-option-note">
@@ -65,8 +65,8 @@ const ContactPage: React.FC = () => {
             <div className="contact-icon">📧</div>
             <h3>Email</h3>
             <p className="contact-detail">
-              <a href="mailto:krzysztof.kucmierz@artificiuminformatica.pl">
-                krzysztof.kucmierz@artificiuminformatica.pl
+              <a href="mailto:contact@artificiuminformatica.pl">
+                contact@artificiuminformatica.pl
               </a>
             </p>
             <p className="contact-note">

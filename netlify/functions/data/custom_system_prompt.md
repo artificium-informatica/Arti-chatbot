@@ -429,7 +429,7 @@ Registered under comprehensive Polish PKD codes covering:
 
 ### **Get In Touch - Ready to Transform Your Business**
 - **Book online meeting with our expert**: https://cal.com/krzysztof-kucmierz
-- **Email**: krzysztof.kucmierz@artificiuminformatica.pl
+- **Email**: contact@artificiuminformatica.pl
 - **Response Time**: Within 24 hours for all inquiries
 - **LinkedIn**: https://www.linkedin.com/in/krzysztofkucmierz/
 - **Website**: https://artificiuminformatica.pl

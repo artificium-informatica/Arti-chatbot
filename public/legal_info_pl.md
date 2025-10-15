@@ -6,7 +6,7 @@ Strona internetowa **www.artificiuminformatica.pl** jest prowadzona przez:
 - Siedziba: **Banino, Polska**
 - NIP: **9570093109**
 - forma prawna: **JDG**
-- Kontakt: **krzysztof.kucmierz@artificiuminformatica.pl**
+- Kontakt: **contact@artificiuminformatica.pl**
 
 ---
 
@@ -19,7 +19,7 @@ Strona internetowa **www.artificiuminformatica.pl** jest prowadzona przez:
 2. Użytkownik zobowiązany jest do korzystania ze strony zgodnie z prawem i dobrymi obyczajami.  
 3. Zabrania się dostarczania treści bezprawnych.
 4. Administrator nie ponosi odpowiedzialności za przerwy w działaniu strony wynikające z przyczyn technicznych.  
-5. Reklamacje związane z korzystaniem ze strony można zgłaszać na adres: **krzysztof.kucmierz@artificiuminformatica.pl**.  
+5. Reklamacje związane z korzystaniem ze strony można zgłaszać na adres: **contact@artificiuminformatica.pl**.  
 6. Dane osobowe podawane przez Użytkowników przetwarzane są zgodnie z Polityką prywatności. 
 
 ---
