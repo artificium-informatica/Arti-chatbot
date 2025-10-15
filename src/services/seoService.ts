@@ -77,7 +77,7 @@ export const updatePageMeta = (pageMeta: PageMeta): void => {
 
   // Update canonical URL - strip query parameters to avoid duplicate content issues
   // Always use clean URL without query params (like ?ref=something)
-  const canonical = canonicalUrl || `${seoConfig.siteUrl}${window.location.pathname}${window.location.hash}`.split('?')[0];
+  const canonical = canonicalUrl || `${seoConfig.siteUrl}${window.location.pathname}`.split('?')[0];
   updateLinkTag('canonical', canonical);
 
   // Open Graph tags

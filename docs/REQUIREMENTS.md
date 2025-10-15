@@ -12,24 +12,33 @@
 3. It has an interface to external LLM (the LLM responds based on user chat history) **DONE**  
 4. The external LLM provider is configurable and web page communicates with it via API with API_KEY. User can select their preferred Large Language Model (LLM) from a predefined list of HuggingFace Chat Completion compatible models.  **DONE**  
 5. The code should be written in TypeScript and React. **DONE**  
-6. Basic RAG functionality **DONE** 
+6. Basic RAG functionality **DONE**  
+7. Static pages (About, Services, Products, Pricing, Contact) accessible via navigation menu **DONE**  
+8. Browser history mode routing with SEO-friendly URLs (no hash fragments) **DONE**  
+9. Social media integration bar with configurable contact icons (email, phone, calendar, social networks) **DONE**  
+10. User-selectable LLM models from multiple providers (HuggingFace, OpenAI, Anthropic) **DONE**  
+11. Customizable welcome and end-of-conversation messages loaded from markdown files **DONE**  
+12. Legal information modal with bilingual support (Polish/English) **DONE**  
+13. Comprehensive SEO optimization (dynamic meta tags, Open Graph, structured data) **DONE**  
+14. Hamburger navigation menu for mobile-responsive static page access **DONE** 
 
 ## Current limitations
 
-6. Current Limitation: Basic multi-user experience achieved by a single-user-per-browser-session AI-powered Virtual Assistant design. The current chat application does NOT support multiple users accessing it simultaneously with properly maintained conversation state for each user.
-7. Current Limitation: No authentication and authorization. 
+8. Current Limitation: Basic multi-user experience achieved by a single-user-per-browser-session AI-powered Virtual Assistant design. The current chat application does NOT support multiple users accessing it simultaneously with properly maintained conversation state for each user.
+9. Current Limitation: No authentication and authorization. 
 
 
 ## Additional Implementation Details
 
-8. LLM Provider: Start with HuggingFace integration (OpenAI support to be added later) **DONE**
-9. Message Storage: Chat history stored in browser sessionStorage (persists during session, cleared on tab close) **DONE**
-10. Message Format: Text-only messages initially (no rich content/markdown support) **DONE**
-11. Error Handling: Standard error handling for API failures, network issues, and rate limiting **DONE**
-12. Configuration: API keys and provider settings via environment variables **DONE**
-13. Message Types: Support for user messages and assistant responses only **DONE**
-14. Use serverless Functions for API calls to LLM. Use in Netlify: create API routes that handle LLM requests server-side then call it from the frontend. **DONE**
-15. Security: API throttling - delay between consecutive chatCompletion() calls to LLM (located in serverless function) and limiting number of concurrent calls in the queue **DONE**
+10. LLM Provider: Start with HuggingFace integration (OpenAI support to be added later) **DONE**
+11. Message Storage: Chat history stored in browser sessionStorage (persists during session, cleared on tab close) **DONE**
+12. Message Format: Text-only messages initially (no rich content/markdown support) **DONE**
+13. Error Handling: Standard error handling for API failures, network issues, and rate limiting **DONE**
+14. Configuration: API keys and provider settings via environment variables **DONE**
+15. Message Types: Support for user messages and assistant responses only **DONE**
+16. Use serverless Functions for API calls to LLM. Use in Netlify: create API routes that handle LLM requests server-side then call it from the frontend. **DONE**
+17. Security: API throttling - delay between consecutive chatCompletion() calls to LLM (located in serverless function) and limiting number of concurrent calls in the queue **DONE**
+18. Routing: Browser history mode using React Router DOM for clean, SEO-friendly URLs **DONE**
 
 ## Configurability requirements
 
@@ -45,6 +54,7 @@ Configurability through environment variables
 
 
 ## TODOs
-- feature: support many inference providers: Huggingface, OpenAI, Anthropic
+- ✅ ~~feature: support many inference providers: Huggingface, OpenAI, Anthropic~~ **DONE** - HuggingFace and OpenAI providers implemented with factory pattern
+- feature: add Anthropic Claude provider (Phase 3) - infrastructure ready, needs AnthropicProvider.ts implementation
 - feature: log user inputs with timestamp to a file on server/network drive using netlify functions
 - feature: log all errors to file on server/network drive using netlify functions

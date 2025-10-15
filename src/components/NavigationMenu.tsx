@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react';
+import { NavLink } from 'react-router-dom';
 import './NavigationMenu.css';
 
 interface NavigationMenuItem {
   label: string;
   path: string;
   icon?: React.ReactNode;
-  external?: boolean;
   ariaLabel?: string;
 }
 
@@ -15,30 +15,16 @@ interface NavigationMenuProps {
 }
 
 const menuItems: NavigationMenuItem[] = [
-  { label: 'Chat', path: '#', ariaLabel: 'Return to chat interface' },
-  { label: 'About', path: '#about' },
-  { label: 'Services', path: '#services' },
-  { label: 'Products', path: '#products' },
-  { label: 'Pricing', path: '#pricing' },
-  { label: 'Contact', path: '#contact' }
+  { label: 'Chat', path: '/', ariaLabel: 'Return to chat interface' },
+  { label: 'About', path: '/about' },
+  { label: 'Services', path: '/services' },
+  { label: 'Products', path: '/products' },
+  { label: 'Pricing', path: '/pricing' },
+  { label: 'Contact', path: '/contact' }
 ];
 
 const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
   const menuRef = useRef<HTMLDivElement>(null);
-
-  // Check if current path is active
-  const isActive = (path: string): boolean => {
-    if (typeof window === 'undefined') return false;
-    return window.location.hash === path;
-  };
-
-  // Handle navigation
-  const handleNavigation = (path: string) => {
-    if (typeof window !== 'undefined') {
-      window.location.hash = path;
-    }
-    onClose();
-  };
 
   // ESC key handler
   useEffect(() => {
@@ -135,19 +121,18 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
 
         <div className="nav-menu-items">
           {menuItems.map((item) => (
-            <a
+            <NavLink
               key={item.path}
-              href={item.path}
-              className={`nav-menu-item ${isActive(item.path) ? 'active' : ''}`}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavigation(item.path);
-              }}
+              to={item.path}
+              className={({ isActive }) => 
+                `nav-menu-item ${isActive ? 'active' : ''}`
+              }
+              onClick={onClose}
               aria-label={item.ariaLabel || item.label}
             >
               {item.icon && <span className="nav-item-icon">{item.icon}</span>}
               {item.label}
-            </a>
+            </NavLink>
           ))}
         </div>
       </nav>

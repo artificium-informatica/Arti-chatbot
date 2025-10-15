@@ -33,7 +33,7 @@ SEO Impact: 🔴 HIGH
 Inefficient crawling
 Slower page discovery
 No priority signals to search engines
-4. Hash-Based Routing (SPA Problem)
+4. ⚠️ Hash-Based Routing (SPA Problem) → MIGRATION PLANNED
 Problem: All URLs use # fragment routing (#about, #contact)
 
 Search engines treat these as same URL
@@ -44,6 +44,53 @@ SEO Impact: 🔴 CRITICAL
 Pages may not be indexed separately
 No separate rankings for different pages
 URL structure not SEO-friendly
+
+**📋 MIGRATION PLAN DOCUMENTED** (October 15, 2025):
+A comprehensive migration plan from hash-based routing to browser history mode has been created. See `docs/ROUTING_MIGRATION.md` for full details.
+
+**Planned Changes**:
+- ❌ Remove: `/#/about`, `/#/services`, `/#/products`, `/#/pricing`, `/#/contact`
+- ✅ Implement: `/about`, `/services`, `/products`, `/pricing`, `/contact`
+- 🔧 Technology: React Router DOM v6+ with Browser History API
+- 📅 Implementation Status: Documented, pending execution
+
+**SEO Benefits After Migration**:
+- ✅ Each page will have unique, indexable URL
+- ✅ Search engines can index all 6 pages separately
+- ✅ Better social media sharing with page-specific previews
+- ✅ Improved analytics and page tracking
+- ✅ Clean, professional URL structure
+
+**Post-Migration SEO Actions Required**:
+1. **Submit Updated Sitemap**: Update `sitemap.xml` to use clean URLs (no hashes)
+2. **Google Search Console**:
+   - Submit new sitemap at `https://artificiuminformatica.pl/sitemap.xml`
+   - Request indexing for new URLs: `/about`, `/services`, `/products`, `/pricing`, `/contact`
+   - Monitor coverage report for successful indexing (expect 1-4 weeks)
+3. **Bing Webmaster Tools**: Submit updated sitemap
+4. **Social Media Debugger**: Force refresh cached previews:
+   - Facebook Sharing Debugger: https://developers.facebook.com/tools/debug/
+   - LinkedIn Post Inspector: https://www.linkedin.com/post-inspector/
+5. **Monitor Metrics**:
+   - Week 1: Verify URL discovery in Search Console
+   - Week 2-4: Track indexing status of all pages
+   - Month 2-3: Analyze organic traffic and ranking changes
+
+**Expected Timeline**:
+- Implementation: ~6-8 hours
+- Search engine discovery: 1-2 days
+- Full indexing: 1-4 weeks
+- SEO impact visible: 2-3 months
+
+**Critical Success Factor**: 
+Netlify SPA redirect already configured correctly in `netlify.toml`:
+```toml
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+```
+This ensures all clean URLs will work properly after migration.
 🟡 MAJOR ISSUES (Priority 2 - High Impact)
 5. No Structured Data (Schema.org)
 Problem: Missing JSON-LD structured data
