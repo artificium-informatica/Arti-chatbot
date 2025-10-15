@@ -84,11 +84,21 @@ const canonical = `${seoConfig.siteUrl}${window.location.pathname}${window.locat
 Google Search Console also reported "Page with redirect" for the homepage. This was caused by the site being accessible via both www and non-www versions.
 
 **Fix Applied**:
-- Added explicit 301 redirect in `netlify.toml` to redirect all www traffic to non-www
-- Ensures single canonical domain without redirect chains
-- Consolidates all SEO authority to one domain
+⚠️ **IMPORTANT UPDATE**: Initial attempt to add 301 redirect in `netlify.toml` caused a redirect loop (`ERR_TOO_MANY_REDIRECTS`) in production.
 
-See `docs/CANONICAL_URL_AND_REDIRECT_FIX.md` for complete technical details.
+**Correct Solution**: 
+- ❌ Removed redirect from `netlify.toml` to restore site access
+- ✅ **Must configure www → non-www redirect in Netlify Dashboard Domain Settings instead**
+- This is the proper way to handle domain-level redirects on Netlify
+
+**Action Required**: 
+1. Deploy the updated `netlify.toml` (redirect removed)
+2. Go to Netlify Dashboard → Domain Settings
+3. Set `artificiuminformatica.pl` as Primary domain
+4. Add `www.artificiuminformatica.pl` as Domain alias
+5. Netlify will automatically handle the 301 redirect
+
+See `docs/REDIRECT_LOOP_FIX.md` for detailed step-by-step instructions.
 
 7. No hreflang Tags
 Problem: Content available in multiple languages (PL/EN) but no hreflang
