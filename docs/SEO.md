@@ -199,3 +199,9 @@ All your information has been integrated. The SEO foundation is solid:
 ✅ Company information ready for structured data
 ✅ Social media links configured
 ✅ Keywords optimized for your target market
+    ✅ AI solutions
+    ✅ Custom AI development
+    ✅ Chatbot for small business (NEW - your product focus)
+    ✅ Conversational AI for websites (NEW - your technology)
+    ✅ OpenAI integration
+    ✅ AI consulting Poland

@@ -1,4 +1,6 @@
 ## AI Agent Project Instructions (Keep It Lean)
+IMPORTANT! DON'T CREATE A NEW DOCUMENTS UNLESS EXPLICITLY ASKED!
+IMPORTANT! IF YOU NEED MORE DETAILS TO COMPLETE A TASK, ASK FIRST!
 
 1. Start EVERY task by reading & aligning: `docs/REQUIREMENTS.md` (scope), `docs/DESIGN.md` (summary). If user requests a significant work read also `docs/DESIGN_FULL.md` (details). If behavior changes, update ONLY these existing docs (no new doc files) plus this file if guidance shifts.
 2. Architecture (do not fight it):
