@@ -27,6 +27,15 @@
   publish = "dist"
   functions = "netlify/functions"
 
+# Redirect www to non-www (must be before SPA redirect)
+# This ensures Google Search Console sees a clean, consistent domain
+[[redirects]]
+  from = "https://www.artificiuminformatica.pl/*"
+  to = "https://artificiuminformatica.pl/:splat"
+  status = 301
+  force = true
+
+# SPA fallback - serve index.html for all routes (must be last)
 [[redirects]]
   from = "/*"
   to = "/index.html"

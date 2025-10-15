@@ -8,3 +8,16 @@
   overflow-x: hidden;
   padding-top: 80px; /* Adjusted for smaller header height */
 }
+
+/* Mobile adjustments for header height */
+@media (max-width: 768px) {
+  .app {
+    padding-top: 140px; /* Increased padding for wrapped header text on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding-top: 160px; /* Further increased padding for very small screens */
+  }
+}

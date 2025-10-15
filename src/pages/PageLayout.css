@@ -92,6 +92,10 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .page-layout {
+    padding-top: 140px; /* Increased padding for wrapped header text on mobile */
+  }
+
   .page-content {
     padding: 1.5rem 1rem;
   }
@@ -111,6 +115,10 @@
 }
 
 @media (max-width: 480px) {
+  .page-layout {
+    padding-top: 160px; /* Further increased padding for very small screens */
+  }
+
   .page-content {
     padding: 1rem 0.75rem;
   }

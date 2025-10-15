@@ -24,6 +24,52 @@ npx tsx tools/count-tokens.ts netlify/functions/data/custom_system_prompt.md
 npm install tiktoken
 ```
 
+### `test-canonical-urls.ts` - Canonical URL Test
+Tests that canonical URLs are correctly generated without query parameters to prevent duplicate content issues in Google Search Console.
+
+**Usage:**
+```bash
+npx tsx tools/test-canonical-urls.ts
+npx tsx tools/test-canonical-urls.ts --verbose
+```
+
+**Tests:**
+- ✅ Basic homepage canonical URL
+- ✅ Query parameter stripping (?ref=, ?utm_source=, etc.)
+- ✅ Hash routing preservation (#about, #services, etc.)
+- ✅ Combined hash + query scenarios
+- ✅ Session IDs and tracking codes
+
+**Why This Matters:**
+- Prevents "Duplicate without user-selected canonical" errors in Google Search Console
+- Consolidates SEO authority to clean base URLs
+- Ensures all URL variations point to the same canonical URL
+
+### `test-redirect-config.ts` - Redirect Configuration Test
+Tests that the netlify.toml redirect rules are correctly configured for www to non-www redirect.
+
+**Usage:**
+```bash
+npx tsx tools/test-redirect-config.ts
+```
+
+**Tests:**
+- ✅ www to non-www redirect rule exists
+- ✅ Redirect target is correct (non-www)
+- ✅ 301 permanent redirect status
+- ✅ Force flag enabled
+- ✅ Redirect order (www redirect before SPA fallback)
+- ✅ SPA fallback configuration
+
+**Why This Matters:**
+- Prevents "Page with redirect" errors in Google Search Console
+- Ensures single canonical domain (non-www)
+- Eliminates redirect chains for better SEO
+- Consolidates domain authority
+
+**After Deployment:**
+Test live redirect with: `curl -I https://www.artificiuminformatica.pl/`
+
 ### `test-api-throttler.ts` - Main Test Script (TypeScript)
 A comprehensive unit test that validates the APIThrottler queue processing and rate limiting using the **actual TypeScript implementation**.
 
