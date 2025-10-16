@@ -3,7 +3,7 @@
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
-  padding-top: 80px; /* Adjusted for smaller header height */
+  padding-top: 0; /* No extra padding - header is sticky */
 }
 
 .page-content {
@@ -93,7 +93,7 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .page-layout {
-    padding-top: 140px; /* Increased padding for wrapped header text on mobile */
+    padding-top: 0; /* No extra padding needed */
   }
 
   .page-content {
@@ -116,7 +116,7 @@
 
 @media (max-width: 480px) {
   .page-layout {
-    padding-top: 160px; /* Further increased padding for very small screens */
+    padding-top: 0; /* No extra padding needed */
   }
 
   .page-content {
