@@ -14,8 +14,11 @@ interface NavigationMenuProps {
   onClose: () => void;
 }
 
+// Get chat route from environment variable (defaults to '/')
+const chatRoute = import.meta.env.VITE_CHAT_ROUTE || '/';
+
 const menuItems: NavigationMenuItem[] = [
-  { label: 'Chat', path: '/', ariaLabel: 'Return to chat interface' },
+  { label: 'Chat', path: chatRoute, ariaLabel: 'Go to chat interface' },
   { label: 'About', path: '/about' },
   { label: 'Services', path: '/services' },
   { label: 'Products', path: '/products' },

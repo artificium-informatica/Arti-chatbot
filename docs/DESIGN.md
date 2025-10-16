@@ -71,6 +71,7 @@ Frontend (exposed to browser):
 - `VITE_MAX_MESSAGE_SIZE` - Character limit for user messages
 - `VITE_CHAT_LANGUAGE` - UI language ('en' or 'pl')
 - `VITE_CHATBOT_NAME` - Chatbot display name
+- `VITE_CHAT_ROUTE` - Chat interface route path (default: '/')
 
 Backend (secure):
 - Provider API keys: `HUGGINGFACE_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` (at least one required)

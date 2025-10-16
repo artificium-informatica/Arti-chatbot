@@ -506,6 +506,7 @@ VITE_SHOW_LLM_SELECTION=true
 VITE_MAX_MESSAGE_SIZE=1000
 VITE_CHAT_LANGUAGE=en
 VITE_CHATBOT_NAME=Arti
+VITE_CHAT_ROUTE=/  # Optional: change chat route (default: /)
 ```
 
 ### Backend Environment Variables

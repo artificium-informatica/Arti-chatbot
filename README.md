@@ -139,6 +139,7 @@ The application supports multiple AI providers. Configure at least one provider'
 | `VITE_CHAT_LANGUAGE` | UI language (`en` or `pl`) | `en` |
 | `VITE_MAX_MESSAGE_SIZE` | Character limit for user messages | `1000` |
 | `VITE_CHATBOT_NAME` | Chatbot display name | `Arti` |
+| `VITE_CHAT_ROUTE` | Route path for chat interface | `/` |
 
 See `.env.local.example` for complete configuration options including backend settings (RAG, throttling, system prompts, etc.).
 
@@ -162,6 +163,7 @@ VITE_AVAILABLE_MODELS=openai:gpt-4o,openai:gpt-4o-mini,huggingface:Qwen/Qwen3-30
 VITE_SHOW_LLM_SELECTION=true
 VITE_CHAT_LANGUAGE=en
 VITE_MAX_MESSAGE_SIZE=1000
+# VITE_CHAT_ROUTE=/chat  # Optional: change chat route (default: /)
 ```
 
 ### Production (Netlify)
@@ -184,6 +186,7 @@ Configure these environment variables in your Netlify dashboard:
 - `VITE_SHOW_LLM_SELECTION`: Enable model selection (true/false)
 - `VITE_CHAT_LANGUAGE`: Language code (en/pl)
 - `VITE_MAX_MESSAGE_SIZE`: Character limit for messages
+- `VITE_CHAT_ROUTE`: Chat interface route path (default: `/`)
 
 See `.env.local.example` for all available backend configuration options.
 
