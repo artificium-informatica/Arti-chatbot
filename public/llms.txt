@@ -19,34 +19,34 @@
 ## Main Pages
 
 - [Home](https://artificiuminformatica.pl/): Interactive AI chatbot (Arti) for customer engagement and business inquiries
-- [About Us](https://artificiuminformatica.pl/#about): Company background, AI expertise, team experience, and what makes us different
-- [Services](https://artificiuminformatica.pl/#services): AI Solutions, Custom Development, SaaS Applications, Enterprise Systems, and Technical Consulting
-- [Products](https://artificiuminformatica.pl/#products): Arti AI Virtual Assistant, Java Audit System, Network Infrastructure Audit
-- [Pricing](https://artificiuminformatica.pl/#pricing): Transparent pricing models, consultation packages (free and paid), and development rates
-- [Contact](https://artificiuminformatica.pl/#contact): Email contact and consultation booking via cal.com
+- [About Us](https://artificiuminformatica.pl/about): Company background, AI expertise, team experience, and what makes us different
+- [Services](https://artificiuminformatica.pl/services): AI Solutions, Custom Development, SaaS Applications, Enterprise Systems, and Technical Consulting
+- [Products](https://artificiuminformatica.pl/products): Arti AI Virtual Assistant, Java Audit System, Network Infrastructure Audit
+- [Pricing](https://artificiuminformatica.pl/pricing): Transparent pricing models, consultation packages (free and paid), and development rates
+- [Contact](https://artificiuminformatica.pl/contact): Email contact and consultation booking via cal.com
 
 ## Products
 
-- [Arti AI-Powered Virtual Assistant](https://artificiuminformatica.pl/#products): Fully customizable chatbot for small business with custom domain knowledge, RAG technology, multi-language support, and seamless website integration
-- [Java Audit System](https://artificiuminformatica.pl/#products): Java licence auditing suite for mid-size and large IT environments (Joint partnership with ExpertsinIT)
-- [Network Audit System](https://artificiuminformatica.pl/#products): Technical documentation and audit tool for mid-size/large computer networks (Joint partnership with ExpertsinIT)
+- [Arti AI-Powered Virtual Assistant](https://artificiuminformatica.pl/products): Fully customizable chatbot for small business with custom domain knowledge, RAG technology, multi-language support, and seamless website integration
+- [Java Audit System](https://artificiuminformatica.pl/products): Java licence auditing suite for mid-size and large IT environments (Joint partnership with ExpertsinIT)
+- [Network Audit System](https://artificiuminformatica.pl/products): Technical documentation and audit tool for mid-size/large computer networks (Joint partnership with ExpertsinIT)
 
 ## Services Offered
 
-- [AI Solutions & Custom Development](https://artificiuminformatica.pl/#services): Virtual Assistants, automation workflows, predictive analytics, conversational AI for websites
-- [SaaS Applications](https://artificiuminformatica.pl/#services): Scalable cloud solutions with integrated AI capabilities on Google Cloud Platform
-- [Enterprise Applications](https://artificiuminformatica.pl/#services): Business-critical systems that grow with your company
-- [Technical Consulting](https://artificiuminformatica.pl/#services): AI transformation strategy, cloud infrastructure, and IT audit solutions
+- [AI Solutions & Custom Development](https://artificiuminformatica.pl/services): Virtual Assistants, automation workflows, predictive analytics, conversational AI for websites
+- [SaaS Applications](https://artificiuminformatica.pl/services): Scalable cloud solutions with integrated AI capabilities on Google Cloud Platform
+- [Enterprise Applications](https://artificiuminformatica.pl/services): Business-critical systems that grow with your company
+- [Technical Consulting](https://artificiuminformatica.pl/services): AI transformation strategy, cloud infrastructure, and IT audit solutions
 
 ## Pricing Information
 
-- [Free Initial Consultation](https://artificiuminformatica.pl/#pricing): 1-hour strategy session to understand challenges and discuss AI solutions
-- [Discovery Package](https://artificiuminformatica.pl/#pricing): €500 for detailed technical analysis, architecture recommendations, and project roadmap (4-8 hours)
-- [Development Services](https://artificiuminformatica.pl/#pricing): €80-150/hour for custom AI applications, with enterprise solutions requiring custom quotes
+- [Free Initial Consultation](https://artificiuminformatica.pl/pricing): 1-hour strategy session to understand challenges and discuss AI solutions
+- [Discovery Package](https://artificiuminformatica.pl/pricing): detailed technical analysis, architecture recommendations, and project roadmap (4-8 hours) - contact for quote
+- [Development Services](https://artificiuminformatica.pl/pricing): custom AI applications, with enterprise solutions requiring custom quotes - contact for quote
 
 ## Optional
 
-- [Company Information](https://artificiuminformatica.pl/#about): Founded 2024, located at Sportowa 26, Banino, 80-297, Poland
+- [Company Information](https://artificiuminformatica.pl/about): Founded 2024, located at Sportowa 26, Banino, 80-297, Poland
 - [LinkedIn Company Page](https://www.linkedin.com/company/artificium-informatica): Official company profile and updates
 - [Founder LinkedIn](https://www.linkedin.com/in/krzysztofkucmierz/): Krzysztof Kućmierz - 18+ years of software development experience
 - [GitHub](https://github.com/krzysztofkucmierz): Open source projects and technical contributions

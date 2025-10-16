@@ -36,4 +36,4 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["netlify/functions/data/custom_system_prompt.md"]
+  included_files = ["netlify/functions/data/custom_system_prompt_en.md", "netlify/functions/data/custom_system_prompt_pl.md"]

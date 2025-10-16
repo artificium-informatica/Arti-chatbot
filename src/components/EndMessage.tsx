@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { PredefinedMessageService } from '../services/predefinedMessageService';
+import { getChatTranslations } from '../services/languageService';
 import './EndMessage.css';
 
 const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
@@ -10,6 +11,7 @@ const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
  * This message is purely for UI purposes and is never sent to the LLM.
  */
 const EndMessage: React.FC = () => {
+  const t = getChatTranslations();
   const [endContent, setEndContent] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
 
@@ -32,7 +34,7 @@ const EndMessage: React.FC = () => {
     return (
       <div className="end-message loading">
         <div className="end-content">
-          <p>Loading...</p>
+          <p>{t.loading}</p>
         </div>
       </div>
     );

@@ -7,6 +7,10 @@
  * never sent to the LLM as part of the conversation context.
  */
 
+import { getLocalizedFilePath, getFallbackFilePath, getChatTranslations, getChatLanguage } from './languageService';
+
+const t = getChatTranslations();
+
 let cachedWelcomeMessage: string | null = null;
 let cachedEndMessage: string | null = null;
 
@@ -22,7 +26,17 @@ export class PredefinedMessageService {
     }
 
     try {
-      const response = await fetch('/assistant_start_message.md');
+      // Try language-specific file first
+      const localizedPath = getLocalizedFilePath('assistant_start_message.md');
+      let response = await fetch(localizedPath);
+      
+      // Fallback to English if localized version not found
+      if (!response.ok && response.status === 404) {
+        console.warn(`Localized welcome message not found, falling back to English`);
+        const fallbackPath = getFallbackFilePath('assistant_start_message.md');
+        response = await fetch(fallbackPath);
+      }
+      
       if (!response.ok) {
         throw new Error(`Failed to load welcome message: ${response.status}`);
       }
@@ -31,7 +45,7 @@ export class PredefinedMessageService {
       cachedWelcomeMessage = content;
       return content;
     } catch (error) {
-      console.error('Error loading welcome message:', error);
+      console.error(t.failedToLoadWelcome, error);
       // Return a fallback message if the file can't be loaded
       return this.getDefaultWelcomeMessage();
     }
@@ -48,7 +62,17 @@ export class PredefinedMessageService {
     }
 
     try {
-      const response = await fetch('/assistant_end_message.md');
+      // Try language-specific file first
+      const localizedPath = getLocalizedFilePath('assistant_end_message.md');
+      let response = await fetch(localizedPath);
+      
+      // Fallback to English if localized version not found
+      if (!response.ok && response.status === 404) {
+        console.warn(`Localized end message not found, falling back to English`);
+        const fallbackPath = getFallbackFilePath('assistant_end_message.md');
+        response = await fetch(fallbackPath);
+      }
+      
       if (!response.ok) {
         throw new Error(`Failed to load end message: ${response.status}`);
       }
@@ -57,7 +81,7 @@ export class PredefinedMessageService {
       cachedEndMessage = content;
       return content;
     } catch (error) {
-      console.error('Error loading end message:', error);
+      console.error(t.failedToLoadEnd, error);
       // Return a fallback message if the file can't be loaded
       return this.getDefaultEndMessage();
     }
@@ -67,18 +91,20 @@ export class PredefinedMessageService {
    * Returns a default welcome message as fallback
    */
   private static getDefaultWelcomeMessage(): string {
-    return `# Welcome to AI-powered Virtual Assistant! 👋
-
-I'm here to assist you with your questions. Start a conversation by typing a message below.`;
+    const lang = getChatLanguage();
+    return lang === 'pl'
+      ? 'Witaj! Jak mogę Ci dzisiaj pomóc?'
+      : 'Hello! How can I help you today?';
   }
 
   /**
    * Returns a default end message as fallback
    */
   private static getDefaultEndMessage(): string {
-    return `# Thank You for This Conversation! 🙏
-
-We've reached the conversation limit. Refresh the page to start a new conversation.`;
+    const lang = getChatLanguage();
+    return lang === 'pl'
+      ? 'Dziękuję za rozmowę!'
+      : 'Thank you for chatting!';
   }
 
   /**

@@ -33,6 +33,7 @@ const domainExpertise: string = process.env.CHATBOT_DOMAIN_EXPERTISE ? process.e
 const maxUserInteractions: number = process.env.MAX_USER_MESSAGES ? parseInt(process.env.MAX_USER_MESSAGES, 10) : 1000;
 const ragEnabled: boolean = process.env.ENABLE_RAG === "true"
 const customSystemPrompt: boolean = process.env.CUSTOM_SYSTEM_PROMPT === "true"
+const chatLanguage: string = (process.env.VITE_CHAT_LANGUAGE?.toLowerCase() === 'pl') ? 'pl' : 'en';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -114,27 +115,39 @@ const handler: Handler = async (event: HandlerEvent): Promise<HandlerResponse> =
         try {
           // load a system prompt from a file
           let systemPrompt = ''
-          const promptFile = path.resolve('netlify/functions/data/custom_system_prompt.md')
+          // Try language-specific file first
+          const promptFile = path.resolve(`netlify/functions/data/custom_system_prompt_${chatLanguage}.md`)
+          
           if (fs.existsSync(promptFile)) {
             systemPrompt = fs.readFileSync(promptFile, 'utf8');
-            // Substitute ${domainExpertise} placeholder with actual value from env variable
-            systemPrompt = systemPrompt.replace(/{{domainExpertise}}/g, domainExpertise);
-            systemPrompt = systemPrompt.replace(/{{chatbotName}}/g, chatbotName);
-            logger.log(`Prompt loaded from file: ${promptFile}`);
-            logger.log(`Chatbot name set to: ${chatbotName}`);            
-            logger.log(`Domain expertise substituted: ${domainExpertise}`);
-
-            processedMessages = [
-              {
-                role: 'system',
-                content: systemPrompt
-              },
-              ...processedMessages
-            ];
-
+            logger.log(`Prompt loaded from language-specific file (${chatLanguage}): ${promptFile}`);
           } else {
-            throw new Error(`Prompt file not found in expected location ${promptFile}`);
+            // Fallback to English if language-specific file not found
+            logger.warn(`System prompt file not found for language '${chatLanguage}', trying fallback to 'en'`);
+            const fallbackFile = path.resolve('netlify/functions/data/custom_system_prompt_en.md');
+            
+            if (fs.existsSync(fallbackFile)) {
+              systemPrompt = fs.readFileSync(fallbackFile, 'utf8');
+              logger.log(`Prompt loaded from fallback English file: ${fallbackFile}`);
+            } else {
+              throw new Error(`No system prompt files found. Expected: ${promptFile} or ${fallbackFile}`);
+            }
           }
+          
+          // Substitute placeholders with actual values from env variables
+          systemPrompt = systemPrompt.replace(/{{domainExpertise}}/g, domainExpertise);
+          systemPrompt = systemPrompt.replace(/{{chatbotName}}/g, chatbotName);
+          logger.log(`Chatbot name set to: ${chatbotName}`);            
+          logger.log(`Domain expertise substituted: ${domainExpertise}`);
+
+          processedMessages = [
+            {
+              role: 'system',
+              content: systemPrompt
+            },
+            ...processedMessages
+          ];
+
         } catch(error) {
             logger.error(error);    
         }     

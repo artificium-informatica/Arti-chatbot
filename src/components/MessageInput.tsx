@@ -4,6 +4,7 @@ import { useChat } from '../contexts/useChat';
 import { useModelSelection } from '../hooks/useModelSelection';
 import ModelSelector from './ModelSelector';
 import ModelErrorAlert from './ModelErrorAlert';
+import { getChatTranslations } from '../services/languageService';
 import './MessageInput.css';
 
 const showModelSelector = import.meta.env.VITE_SHOW_LLM_SELECTION === 'true';
@@ -11,6 +12,7 @@ const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
 const maxMessageSize = parseInt(import.meta.env.VITE_MAX_MESSAGE_SIZE || '1000', 10);
 
 const MessageInput: React.FC = () => {
+  const t = getChatTranslations();
   const [message, setMessage] = useState('');
   const { sendMessage, isLoading, hasConversationEnded } = useChat();
   const { modelError, clearModelError } = useModelSelection();
@@ -60,7 +62,13 @@ const MessageInput: React.FC = () => {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyPress}
-            placeholder={hasConversationEnded ? "Conversation has ended" : isLoading ? `${chatbotName} is thinking...` : `Message ${chatbotName}...`}
+            placeholder={
+              hasConversationEnded 
+                ? t.conversationEnded 
+                : isLoading 
+                  ? t.thinkingMessage(chatbotName) 
+                  : t.messagePlaceholder(chatbotName)
+            }
             className={`message-input ${isNearLimit ? 'near-limit' : ''} ${isAtLimit ? 'at-limit' : ''}`}
             maxLength={maxMessageSize}
             disabled={isLoading || hasConversationEnded}
@@ -69,13 +77,13 @@ const MessageInput: React.FC = () => {
             type="submit"
             disabled={!message.trim() || isLoading || isAtLimit || hasConversationEnded}
             className="send-button"
-            aria-label="Send message"
+            aria-label={t.sendButtonLabel}
           >
             <IoSend />
           </button>
         </div>
         <div className={`character-counter ${isNearLimit ? 'warning' : ''} ${isAtLimit ? 'error' : ''}`}>
-          {remainingChars} characters remaining
+          {remainingChars} {t.charactersRemaining}
         </div>
       </form>
     </div>
