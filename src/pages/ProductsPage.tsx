@@ -2,7 +2,7 @@ import React from 'react';
 import PageLayout from './PageLayout';
 import { pageSEO } from '../services/seoService';
 import './ProductsPage.css';
-
+import CTAButton from '../components/CTAButton';
 const ProductsPage: React.FC = () => {
   return (
     <PageLayout 
@@ -31,7 +31,9 @@ const ProductsPage: React.FC = () => {
           Fully customizable online AI-powered Virtual Assistant that interacts with your 
           customers exactly as you need it.
         </p>
-        
+        <p className="use-cases">
+          <CTAButton/>
+        </p>
         <div className="product-details">
           <h3>Key Features</h3>
           <ul className="feature-list">
@@ -55,19 +57,13 @@ const ProductsPage: React.FC = () => {
               <strong>Analytics & Insights:</strong> Track usage patterns, common questions, 
               and customer satisfaction
             </li>
-            <li>
-              <strong>European Data Protection:</strong> GDPR-compliant with data hosted 
-              in EU servers
-            </li>
           </ul>
 
           <h3>Perfect For</h3>
           <ul className="use-cases">
             <li>Customer support automation</li>
             <li>Product information and guidance</li>
-            <li>Lead qualification and engagement</li>
             <li>FAQ handling and knowledge base access</li>
-            <li>Appointment scheduling and routing</li>
           </ul>
 
           <h3>Technology Stack</h3>
@@ -176,8 +172,6 @@ const ProductsPage: React.FC = () => {
           <ul className="use-cases">
             <li>IT infrastructure audits and compliance</li>
             <li>Network documentation and asset management</li>
-            <li>Security assessments and vulnerability management</li>
-            <li>Change management and configuration tracking</li>
             <li>Disaster recovery planning and documentation</li>
           </ul>
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
+import CTAButton from './CTAButton';
 import './NavigationMenu.css';
 
 interface NavigationMenuItem {
@@ -12,24 +13,23 @@ interface NavigationMenuItem {
 interface NavigationMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
-// Get chat route from environment variable (defaults to '/')
-const chatRoute = import.meta.env.VITE_CHAT_ROUTE || '/';
-
 const menuItems: NavigationMenuItem[] = [
-  { label: 'Chat', path: chatRoute, ariaLabel: 'Go to chat interface' },
-  { label: 'About', path: '/about' },
-  { label: 'Services', path: '/services' },
-  { label: 'Products', path: '/products' },
-  { label: 'Pricing', path: '/pricing' },
-  { label: 'Contact', path: '/contact' }
+  { label: 'About', path: '/about', ariaLabel: 'About us' },
+  { label: 'Services', path: '/services', ariaLabel: 'Our services' },
+  { label: 'Products', path: '/products', ariaLabel: 'Our products' },
+  { label: 'Pricing', path: '/pricing', ariaLabel: 'Pricing information' },
+  { label: 'Contact', path: '/contact', ariaLabel: 'Contact us' }
 ];
+// Note: "Chat" removed - now available as CTA button in desktop nav
 
-const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
+const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose, triggerRef }) => {
   const menuRef = useRef<HTMLDivElement>(null);
 
   // ESC key handler
+  // Accessibility: Provides keyboard escape mechanism (WCAG 2.1.2 - No Keyboard Trap)
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -41,6 +41,7 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
   }, [isOpen, onClose]);
 
   // Body scroll lock with animation timing
+  // Accessibility: Prevents confusing scroll behavior behind modal (WCAG 2.4.3 - Focus Order)
   useEffect(() => {
     if (isOpen) {
       requestAnimationFrame(() => {
@@ -56,9 +57,17 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
     };
   }, [isOpen]);
 
-  // Focus trap implementation
+  // Focus trap implementation with focus return
+  // Accessibility: Traps Tab/Shift+Tab within menu, returns focus on close (WCAG 2.4.3, 2.1.2)
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      // Return focus to hamburger button when menu closes
+      // This provides clear feedback to keyboard users about where they are
+      if (triggerRef?.current) {
+        triggerRef.current.focus();
+      }
+      return;
+    }
 
     const menuEl = menuRef.current;
     const focusableEls = menuEl?.querySelectorAll<HTMLElement>(
@@ -67,8 +76,12 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
     const firstEl = focusableEls?.[0];
     const lastEl = focusableEls?.[focusableEls.length - 1];
 
-    firstEl?.focus(); // Focus first item on open
+    // Auto-focus first element when menu opens
+    firstEl?.focus();
 
+    // Handle Tab key to create focus trap
+    // When Shift+Tab on first element → jump to last
+    // When Tab on last element → jump to first
     const handleTab = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
 
@@ -83,7 +96,7 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
 
     menuEl?.addEventListener('keydown', handleTab);
     return () => menuEl?.removeEventListener('keydown', handleTab);
-  }, [isOpen]);
+  }, [isOpen, triggerRef]);
 
   if (!isOpen) return null;
 
@@ -137,6 +150,11 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
               {item.label}
             </NavLink>
           ))}
+          
+          {/* CTA Button for mobile users to access chat */}
+          <div className="nav-menu-cta">
+            <CTAButton className="cta-button-mobile" />
+          </div>
         </div>
       </nav>
     </>

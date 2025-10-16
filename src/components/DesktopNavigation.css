@@ -1,0 +1,102 @@
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.desktop-nav-items {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.desktop-nav-item {
+  display: inline-block;
+}
+
+.desktop-nav-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #333;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  border-radius: 6px;
+  position: relative;
+}
+
+.desktop-nav-link:hover {
+  color: #667eea;
+  background-color: rgba(102, 126, 234, 0.1);
+}
+
+.desktop-nav-link.active {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.desktop-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 1rem;
+  right: 1rem;
+  height: 2px;
+  background: #667eea;
+}
+
+.desktop-nav-link:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Hide on mobile */
+@media (max-width: 767px) {
+  .desktop-nav {
+    display: none;
+  }
+}
+
+/* Tablet optimization (768px - 1024px) - reduce spacing to prevent overflow */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .desktop-nav {
+    gap: 1rem; /* Reduced from 2rem */
+  }
+  
+  .desktop-nav-items {
+    gap: 0.75rem; /* Reduced from 1.5rem */
+  }
+  
+  .desktop-nav-link {
+    padding: 0.5rem 0.75rem; /* Reduced horizontal padding */
+    font-size: 0.9375rem; /* Slightly smaller font */
+  }
+}
+
+/* Small tablet (768px - 900px) - even tighter spacing */
+@media (min-width: 768px) and (max-width: 900px) {
+  .desktop-nav {
+    gap: 0.75rem;
+  }
+  
+  .desktop-nav-items {
+    gap: 0.5rem;
+  }
+  
+  .desktop-nav-link {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.875rem; /* 14px */
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .desktop-nav-link,
+  .desktop-nav-link::after {
+    transition: none !important;
+  }
+}

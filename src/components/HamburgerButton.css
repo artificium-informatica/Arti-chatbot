@@ -1,6 +1,6 @@
 .hamburger-button {
-  width: 40px;
-  height: 40px;
+  width: 44px;  /* Increased from 40px for better touch target */
+  height: 44px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -9,12 +9,18 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
-  padding: 8px;
+  padding: 10px;
   flex-shrink: 0;
 }
 
 .hamburger-button:hover {
   opacity: 0.8;
+}
+
+.hamburger-button:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .hamburger-line {
@@ -37,14 +43,17 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
-/* Mobile responsive */
-@media (max-width: 480px) {
+/* Hide on desktop */
+@media (min-width: 768px) {
   .hamburger-button {
-    width: 36px;
-    height: 36px;
+    display: none;
   }
-  
-  .hamburger-line {
-    width: 20px;
+}
+
+/* Mobile responsive - keep 44px for optimal touch */
+@media (max-width: 767px) {
+  .hamburger-button {
+    width: 44px;
+    height: 44px;
   }
 }

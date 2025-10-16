@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import HamburgerButton from './HamburgerButton';
 import NavigationMenu from './NavigationMenu';
+import DesktopNavigation from './DesktopNavigation';
 import './Header.css';
 
 // Feature flag - can be controlled via environment variable
@@ -9,6 +10,7 @@ const ENABLE_NAVIGATION_MENU = import.meta.env.VITE_ENABLE_NAVIGATION_MENU === '
 
 const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
 
   const toggleMenu = () => setMenuOpen(prev => !prev);
@@ -19,17 +21,21 @@ const Header: React.FC = () => {
     navigate('/');
   };
 
-  // Navigate to chat when clicking subtitle
-  const handleSubtitleClick = () => {
-    navigate('/');
-  };
-
   return (
     <header className="header">
+      {/* Skip to main content link for keyboard users */}
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
+      
       <div className={`header-content ${ENABLE_NAVIGATION_MENU ? 'with-nav' : ''}`}>
         {ENABLE_NAVIGATION_MENU && (
           <div className="hamburger-button-container">
-            <HamburgerButton isOpen={menuOpen} onClick={toggleMenu} />
+            <HamburgerButton 
+              ref={hamburgerRef}
+              isOpen={menuOpen} 
+              onClick={toggleMenu} 
+            />
           </div>
         )}
         
@@ -50,30 +56,38 @@ const Header: React.FC = () => {
           >
             <img src="/AI_logo_blue.svg" alt="AI Logo" className="logo-image" />
           </div>
-          <div className="header-text">
-            <h1 className="header-title">Artificium Informatica - we build AI that works for your company</h1>
-            <p 
-              className="header-subtitle clickable-subtitle"
-              onClick={handleSubtitleClick}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handleSubtitleClick();
-                }
-              }}
-              aria-label="Click to start chatting with Arti"
-              title="Click to start chatting with Arti"
-            >
-              Chat with Arti, our intelligent assistant, to learn more about our company and services
-            </p>
+          <div 
+            className="header-text clickable-title" 
+            onClick={handleLogoClick}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleLogoClick();
+              }
+            }}
+            aria-label="Go to home page"
+            title="Go to home page"
+          >
+            <h1 className="header-title">Artificium Informatica</h1>
           </div>
         </div>
+
+        {/* Desktop Navigation - visible on desktop (≥768px) */}
+        {ENABLE_NAVIGATION_MENU && (
+          <div className="desktop-navigation-container">
+            <DesktopNavigation />
+          </div>
+        )}
       </div>
       
       {ENABLE_NAVIGATION_MENU && (
-        <NavigationMenu isOpen={menuOpen} onClose={closeMenu} />
+        <NavigationMenu 
+          isOpen={menuOpen} 
+          onClose={closeMenu} 
+          triggerRef={hamburgerRef}
+        />
       )}
     </header>
   );

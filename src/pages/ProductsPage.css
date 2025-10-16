@@ -262,3 +262,8 @@
   }
 }
 
+/* Ensure CTA button has white text in product cards */
+.products-page .product-card .cta-button {
+  color: #ffffff !important;
+}
+

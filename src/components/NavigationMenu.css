@@ -35,7 +35,8 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 280px;
+  width: 75vw;
+  max-width: 320px;
   height: 100vh;
   background: #ffffff;
   z-index: 102;
@@ -67,8 +68,8 @@
 }
 
 .nav-close-button {
-  width: 32px;
-  height: 32px;
+  width: 44px;  /* Increased from 32px for better touch target */
+  height: 44px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -86,6 +87,12 @@
   opacity: 0.7;
 }
 
+.nav-close-button:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 /* Menu items */
 .nav-menu-items {
   flex: 1;
@@ -98,6 +105,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.5rem;
+  min-height: 44px;  /* Touch-friendly tap target */
   color: #333;
   text-decoration: none;
   font-size: 1rem;
@@ -129,23 +137,33 @@
   font-size: 1.25rem;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .nav-menu {
-    width: 280px;
+/* CTA button container in mobile menu */
+.nav-menu-cta {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e5e5e5;
+  margin-top: auto; /* Push to bottom if space allows */
+}
+
+/* Hide menu on desktop (≥768px) - use desktop navigation instead */
+@media (min-width: 768px) {
+  .nav-menu,
+  .nav-backdrop {
+    display: none !important;
   }
-  
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
   .nav-backdrop.open {
     background: rgba(0, 0, 0, 0.7);
+  }
+  
+  .nav-menu-item {
+    min-height: 44px;  /* Ensure 44px touch target on mobile */
   }
 }
 
 @media (max-width: 480px) {
-  .nav-menu {
-    width: 75vw;
-    max-width: 320px;
-  }
-  
   .nav-menu-header {
     padding: 1rem 1.25rem;
   }
@@ -156,6 +174,7 @@
   
   .nav-menu-item {
     padding: 0.875rem 1.25rem;
+    min-height: 44px;  /* Maintain 44px touch target */
     font-size: 0.9375rem;
   }
 }
@@ -176,4 +195,15 @@
 
 .nav-menu-items::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .nav-backdrop,
+  .nav-menu,
+  .nav-menu-item,
+  .nav-close-button {
+    transition: none !important;
+    animation: none !important;
+  }
 }

@@ -1,0 +1,66 @@
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.cta-button:focus {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Mobile: Full width in menu */
+@media (max-width: 767px) {
+  .cta-button-mobile {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+/* Tablet optimization (768px - 1024px) - compact button */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .cta-button {
+    padding: 10px 16px; /* Reduced from 12px 24px */
+    font-size: 0.9375rem; /* Slightly smaller */
+  }
+}
+
+/* Small tablet (768px - 900px) - more compact */
+@media (min-width: 768px) and (max-width: 900px) {
+  .cta-button {
+    padding: 10px 12px;
+    font-size: 0.875rem; /* 14px */
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .cta-button {
+    transition: none !important;
+  }
+  
+  .cta-button:hover {
+    transform: none;
+  }
+}
