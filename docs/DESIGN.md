@@ -56,15 +56,32 @@ interface Message {
 
 **Provider-Based LLM Integration**
 - Strategy Pattern for swappable inference providers
-- Factory Pattern for automatic provider selection
+- Factory Pattern for automatic provider selection and model inference
 - Unified API throttling across all providers
 - HuggingFace provider implemented (Phase 1 ✅)
 - OpenAI provider implemented (Phase 2 ✅)
-- Anthropic provider planned (Phase 3)
+- Anthropic provider infrastructure ready (Phase 3 pending)
 
 **Required Environment Variables**
 
-see .env.local.example
+Frontend (exposed to browser):
+- `VITE_DEFAULT_MODEL` - Default model with optional provider prefix (e.g., `openai:gpt-4o-mini`)
+- `VITE_AVAILABLE_MODELS` - Comma-separated models with optional provider prefixes
+- `VITE_SHOW_LLM_SELECTION` - Enable model selection UI
+- `VITE_MAX_MESSAGE_SIZE` - Character limit for user messages
+- `VITE_CHAT_LANGUAGE` - UI language ('en' or 'pl')
+- `VITE_CHATBOT_NAME` - Chatbot display name
+
+Backend (secure):
+- Provider API keys: `HUGGINGFACE_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` (at least one required)
+- `MAX_USER_MESSAGES` - Conversation length limit
+- `OUTPUT_TOKENS_LIMIT` - Token limit for responses
+- `ENABLE_RAG` - Enable Retrieval-Augmented Generation
+- `CUSTOM_SYSTEM_PROMPT` - Enable custom system prompts
+- `CHATBOT_DOMAIN_EXPERTISE` - Domain specialization
+- `THROTTLING_INTERVAL` / `THROTTLING_QUEUE_LENGTH` - API rate limiting
+
+See `.env.local.example` for full details and legacy variable support.
 
 ## Deployment
 - **Frontend**: Static hosting (Netlify) 

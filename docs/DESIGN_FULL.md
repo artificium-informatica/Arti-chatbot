@@ -125,9 +125,10 @@ This document outlines the design for a single-page React + TypeScript AI-powere
   - Text content rendering
 
 ### 7. WelcomeMessage Component (`src/components/WelcomeMessage.tsx`)
-- **Responsibility**: Static welcome message display
+- **Responsibility**: Static welcome message display with bilingual support
 - **Key Features**:
-  - Loads content from `public/assistant_start_message.md`
+  - Loads content from `public/assistant_start_message_{lang}.md` (en/pl)
+  - Language determined by `VITE_CHAT_LANGUAGE` environment variable
   - Displays markdown-formatted welcome message
   - Only visible when conversation is empty
   - Never sent to LLM (UI-only element)
@@ -135,9 +136,10 @@ This document outlines the design for a single-page React + TypeScript AI-powere
   - Styled to match assistant message appearance
 
 ### 8. EndMessage Component (`src/components/EndMessage.tsx`)
-- **Responsibility**: Static end-of-conversation message display
+- **Responsibility**: Static end-of-conversation message display with bilingual support
 - **Key Features**:
-  - Loads content from `public/assistant_end_message.md`
+  - Loads content from `public/assistant_end_message_{lang}.md` (en/pl)
+  - Language determined by `VITE_CHAT_LANGUAGE` environment variable
   - Displays markdown-formatted goodbye message with contact information
   - Only visible when conversation limit is reached
   - Never sent to LLM (UI-only element)
@@ -276,20 +278,27 @@ interface ModelSelectionState {
   - User-friendly display names
 
 ### 4. Welcome Message Service (`src/services/predefinedMessageService.ts`)
-- **Responsibility**: Loading and caching static messages (welcome and end)
+- **Responsibility**: Loading and caching static messages (welcome and end) with bilingual support
 - **Key Methods**:
-  - `loadWelcomeMessage(): Promise<string>` - Loads content from `public/assistant_start_message.md`
-  - `loadEndMessage(): Promise<string>` - Loads content from `public/assistant_end_message.md`
+  - `loadWelcomeMessage(language?: string): Promise<string>` - Loads from `public/assistant_start_message_{lang}.md`
+  - `loadEndMessage(language?: string): Promise<string>` - Loads from `public/assistant_end_message_{lang}.md`
   - `clearCache(): void` - Clears all cached content
 - **Features**:
-  - Separate caching for welcome and end messages
+  - Bilingual support (English/Polish) via language parameter
+  - Separate caching for welcome and end messages per language
   - Fallback messages if file loading fails
-  - Single fetch per message type per session
+  - Single fetch per message type per language per session
+
+### 5. Language Service (`src/services/languageService.ts`)
+- **Responsibility**: Chat UI language management and translations
+- **Key Methods**:
+  - `getChatLanguage(): SupportedLanguage` - Gets configured language from `VITE_CHAT_LANGUAGE`
+  - `chatTranslations` - Translation strings for UI elements
 - **Features**:
-  - Fetches content from `public/assistant_start_message.md`
-  - Automatic caching for performance
-  - Fallback message if file unavailable
-  - Error handling with graceful degradation
+  - Support for English (`en`) and Polish (`pl`)
+  - Configurable via environment variable
+  - Centralized translation strings for chat components
+  - Used by MessageInput, WelcomeMessage, EndMessage components
 
 ### 5. RAG Service (`netlify/functions/utils/ragUtils.ts`)
 - **Responsibility**: Retrieval-Augmented Generation for enhanced AI responses
@@ -354,7 +363,7 @@ interface InferenceProvider {
 **Current Providers:**
 - ✅ **HuggingFace** (Phase 1 - Implemented)
 - ✅ **OpenAI** (Phase 2 - Implemented)
-- ⏳ **Anthropic Claude** (Phase 3 - Planned)
+- 🔧 **Anthropic Claude** (Phase 3 - Infrastructure ready, needs AnthropicProvider.ts)
 
 **Key Files:**
 - `netlify/functions/providers/InferenceProvider.ts` - Interface definition
@@ -484,29 +493,59 @@ class APIThrottler {
 ### Frontend Environment Variables
 ```env
 # Client-side configuration (exposed to browser)
-VITE_DEFAULT_HUGGINGFACE_MODEL=deepseek-ai/DeepSeek-V3-0324
-VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct
+# Multi-provider model configuration (new format)
+VITE_DEFAULT_MODEL=openai:gpt-4o-mini
+VITE_AVAILABLE_MODELS=openai:gpt-4o,openai:gpt-4o-mini,huggingface:Qwen/Qwen3-30B-A3B-Instruct-2507
+
+# Legacy HuggingFace-only format (still supported)
+VITE_DEFAULT_HUGGINGFACE_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507
+VITE_HUGGINGFACE_AVAILABLE_MODELS=Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Llama-3.1-8B-Instruct
+
+# UI Configuration
 VITE_SHOW_LLM_SELECTION=true
 VITE_MAX_MESSAGE_SIZE=1000
+VITE_CHAT_LANGUAGE=en
 VITE_CHATBOT_NAME=Arti
 ```
 
 ### Backend Environment Variables
 ```env
 # Server-side configuration (secure - Netlify Functions only)
+# Provider API Keys (at least one required)
+HUGGINGFACE_API_KEY=your_huggingface_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
+ANTHROPIC_API_KEY=your_anthropic_api_key_here
+
+# Chat Configuration
 CHATBOT_NAME=Arti
 CHATBOT_DOMAIN_EXPERTISE=general knowledge
 CUSTOM_SYSTEM_PROMPT=true
-DEBUG_MODE=false
-ENABLE_RAG=false
-HUGGINGFACE_API_KEY=your_actual_api_key_here
 MAX_USER_MESSAGES=20
 OUTPUT_TOKENS_LIMIT=1000
+
+# Feature Toggles
+DEBUG_MODE=false
+ENABLE_RAG=false
+
+# API Rate Limiting
 THROTTLING_INTERVAL=1000
 THROTTLING_QUEUE_LENGTH=15
 ```
 
-### Configuration Details
+#### Configuration Details
+
+#### Multi-Provider Model Configuration
+- **VITE_DEFAULT_MODEL** (string): Default model with optional provider prefix
+  - Format: `provider:model` (e.g., `openai:gpt-4o-mini`) or just `model` (provider inferred)
+  - Provider inference: `gpt-*` → OpenAI, `claude-*` → Anthropic, others → HuggingFace
+- **VITE_AVAILABLE_MODELS** (comma-separated): List of models with optional provider prefixes
+- **Legacy variables**: `VITE_DEFAULT_HUGGINGFACE_MODEL` and `VITE_HUGGINGFACE_AVAILABLE_MODELS` still supported
+
+#### Language Configuration
+- **VITE_CHAT_LANGUAGE** (string, default: `en`): Chat UI language (`en` or `pl`)
+  - Controls welcome/end message files loaded (`assistant_start_message_{lang}.md`)
+  - Controls UI translation strings in MessageInput and other components
+  - Bilingual support: English and Polish
 
 #### Chat Behavior Configuration
 - **CUSTOM_SYSTEM_PROMPT** (boolean, default: `true`): Enable custom system prompts with domain expertise
@@ -530,20 +569,34 @@ THROTTLING_QUEUE_LENGTH=15
 - **THROTTLING_INTERVAL** (number, default: `1000`): Milliseconds between API calls
 - **THROTTLING_QUEUE_LENGTH** (number, default: `15`): Maximum queued requests before rejection
 
-### Supported Models
+#### Supported Models
 
-#### Available Models for User Selection
-Users can select from the following Chat Completion compatible models:
+The application supports models from multiple providers:
 
-- **DeepSeek V3** (`deepseek-ai/DeepSeek-V3-0324`) - Recommended, high-quality responses
-- **Llama 3.1 8B** (`meta-llama/Llama-3.1-8B-Instruct`) - Balanced performance
-- **Llama 3.2 3B** (`meta-llama/Llama-3.2-3B-Instruct`) - Fast responses  
-- **Qwen 2.5 7B** (`Qwen/Qwen2.5-7B-Instruct`) - Good multilingual support
+**OpenAI Models:**
+- `gpt-4o` - Latest GPT-4 Omni model
+- `gpt-4o-mini` - Cost-effective GPT-4 Omni Mini
+- Format: `openai:gpt-4o-mini` or just `gpt-4o-mini` (provider inferred)
+
+**HuggingFace Models:**
+- `Qwen/Qwen3-30B-A3B-Instruct-2507` - High-quality Qwen 3 model
+- `meta-llama/Llama-3.1-8B-Instruct` - Balanced performance
+- `meta-llama/Llama-3.2-3B-Instruct` - Fast responses
+- `Qwen/Qwen2.5-7B-Instruct` - Good multilingual support
+- Format: `huggingface:Qwen/Qwen3-30B-A3B-Instruct-2507` or model ID directly
+
+**Anthropic Models (Phase 3):**
+- Infrastructure ready, awaiting AnthropicProvider.ts implementation
+- Planned: `claude-3-5-sonnet`, `claude-3-opus`
+- Format: `anthropic:claude-3-5-sonnet` or just `claude-3-5-sonnet`
 
 #### Model Configuration
 ```env
-# Optional: Customize available models
-VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct
+# Configure available models with provider prefixes
+VITE_AVAILABLE_MODELS=openai:gpt-4o,openai:gpt-4o-mini,huggingface:Qwen/Qwen3-30B-A3B-Instruct-2507
+
+# Or use legacy HuggingFace-only format (still supported)
+VITE_HUGGINGFACE_AVAILABLE_MODELS=Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Llama-3.1-8B-Instruct
 ```
 
 #### Model Requirements
@@ -568,30 +621,32 @@ VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-
 - **Conversation Limits**: Maximum user interactions configurable (MAX_USER_MESSAGES)
 - **Error Sanitization**: Sensitive details not exposed to client
 
-## User Interaction Flow
+### User Interaction Flow
 
 ### Model Selection Process
-1. **Initial Load**: Default model (DeepSeek V3) auto-selected
-2. **Model Selection**: User clicks dropdown to choose preferred LLM
+1. **Initial Load**: Default model from `VITE_DEFAULT_MODEL` auto-selected (supports provider prefix)
+2. **Model Selection**: User clicks dropdown to choose preferred LLM from any provider
 3. **Persistence**: Selected model saved to sessionStorage
-4. **Visual Feedback**: Dropdown shows user-friendly model names
+4. **Visual Feedback**: Dropdown shows user-friendly model names with provider labels
 5. **Error Handling**: Model errors displayed with dismissal option
 
 ### Chat Interaction
-1. **Welcome Message**: Static welcome message displayed at conversation start (not sent to LLM)
-2. **Model Context**: Selected model passed with each API request
-3. **Message Limitation**: Configurable via MAX_USER_MESSAGES (default: 20 interactions)
-4. **Input Controls**: Character limit enforced with visual feedback (VITE_MAX_MESSAGE_SIZE)
-5. **Domain Specialization**: Custom system prompts with CHATBOT_DOMAIN_EXPERTISE
-6. **RAG Enhancement**: Optional context injection from vector store (when ENABLE_RAG=true)
-7. **Response Generation**: AI responds using selected model with configured token limits
-8. **Conversation End**: When limit reached:
+1. **Language Selection**: UI language determined by `VITE_CHAT_LANGUAGE` (en/pl)
+2. **Welcome Message**: Bilingual welcome message displayed from `assistant_start_message_{lang}.md` (not sent to LLM)
+3. **Model Context**: Selected model (with provider) passed with each API request
+4. **Provider Routing**: Backend factory routes to appropriate provider (HuggingFace, OpenAI, or Anthropic)
+5. **Message Limitation**: Configurable via MAX_USER_MESSAGES (default: 20 interactions)
+6. **Input Controls**: Character limit enforced with visual feedback (VITE_MAX_MESSAGE_SIZE)
+7. **Domain Specialization**: Custom system prompts with CHATBOT_DOMAIN_EXPERTISE
+8. **RAG Enhancement**: Optional context injection from vector store (when ENABLE_RAG=true)
+9. **Response Generation**: AI responds using selected model with configured token limits
+10. **Conversation End**: When limit reached:
    - Backend returns message with `conversationEnded: true` flag
-   - Frontend displays static end message from `public/assistant_end_message.md`
-   - Message input becomes disabled with "Conversation has ended" placeholder
+   - Frontend displays bilingual end message from `assistant_end_message_{lang}.md`
+   - Message input becomes disabled with localized "Conversation has ended" placeholder
    - End message styled with red/pink gradient to indicate closure
    - User can still view full conversation history
-8. **Session Persistence**: Both messages and model selection persist during session
+11. **Session Persistence**: Both messages and model selection persist during session
 
 ## Error Handling Strategy
 
@@ -637,21 +692,13 @@ VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-
 - Error message sanitization
 
 ## Future Enhancements
-1. **Custom Models**: Support for selecting conversational models from the list of available models - ✅ DONE!
-2. **Vector Store Database**: Use vector store database containing additional data to supply LLM with specific domain knowledge - ✅ DONE!
-   - **Implementation**: File-based JSON vector storage with 384-dimensional embeddings
-   - **Processing Tools**: Automated document chunking and embedding generation scripts
-   - **Integration**: Seamless RAG enhancement in chat.ts with graceful fallbacks
-   - **Current Dataset**: 50 chunks from Krzyżacy novel for testing
-3. **Welcome Message**: Static welcome message at conversation start - ✅ DONE!
-   - **Implementation**: Markdown file loaded from public directory
-   - **Location**: `public/assistant_start_message.md`
-   - **Features**: Cached for performance, never sent to LLM, fully customizable
-4. **Export/Import**: Chat history export functionality
-5. **Themes**: Dark/light mode toggle
-6. **Voice Input**: Speech-to-text functionality
-7. **Cloud Storage**: Persistent chat history
-8. **Advanced RAG**: Expand vector store with larger document collections, semantic chunking strategies
+1. **Anthropic Provider**: Complete Phase 3 by implementing AnthropicProvider.ts - infrastructure ready ✅
+2. **Export/Import**: Chat history export functionality
+3. **Themes**: Dark/light mode toggle
+4. **Voice Input**: Speech-to-text functionality
+5. **Cloud Storage**: Persistent chat history across sessions
+6. **Advanced RAG**: Expand vector store with larger document collections, semantic chunking strategies
+7. **Additional Languages**: Extend beyond English/Polish to support more languages
 
 
 

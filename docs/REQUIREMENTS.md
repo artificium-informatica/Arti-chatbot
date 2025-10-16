@@ -16,8 +16,8 @@
 7. Static pages (About, Services, Products, Pricing, Contact) accessible via navigation menu **DONE**  
 8. Browser history mode routing with SEO-friendly URLs (no hash fragments) **DONE**  
 9. Social media integration bar with configurable contact icons (email, phone, calendar, social networks) **DONE**  
-10. User-selectable LLM models from multiple providers (HuggingFace, OpenAI, Anthropic) **DONE**  
-11. Customizable welcome and end-of-conversation messages loaded from markdown files **DONE**  
+10. User-selectable LLM models from multiple providers (HuggingFace, OpenAI) **DONE** - Anthropic infrastructure ready
+11. Customizable welcome and end-of-conversation messages loaded from bilingual markdown files (en/pl) **DONE**  
 12. Legal information modal with bilingual support (Polish/English) **DONE**  
 13. Comprehensive SEO optimization (dynamic meta tags, Open Graph, structured data) **DONE**  
 14. Hamburger navigation menu for mobile-responsive static page access **DONE** 
@@ -47,14 +47,17 @@ Configurability through environment variables
 - configurable maximum size of message input from the user (in characters) **DONE**
 - use of RAG - if set then RAG is turned on **DONE**
 - custom system prompt - if set, store full info in the system prompt (system prompt content read from a file with ${domainExpertise} placeholder substitution) **DONE**
-- custom intro & closing messages **DONE**
+- custom intro & closing messages with bilingual support (en/pl) **DONE**
 - enable/disable ability to select from a list of multiple LLMs **DONE**
-- set throttling interval and queue lenght **DONE**
+- set throttling interval and queue length **DONE**
 - limit of output tokens from LLM **DONE**
+- multi-provider model configuration with provider prefix support **DONE**
+- UI language selection (en/pl) **DONE**
 
 
 ## TODOs
-- ✅ ~~feature: support many inference providers: Huggingface, OpenAI, Anthropic~~ **DONE** - HuggingFace and OpenAI providers implemented with factory pattern
-- feature: add Anthropic Claude provider (Phase 3) - infrastructure ready, needs AnthropicProvider.ts implementation
+- ✅ ~~feature: support many inference providers: Huggingface, OpenAI, Anthropic~~ **DONE** - HuggingFace ✅ and OpenAI ✅ providers implemented with factory pattern and model inference
+- feature: add Anthropic Claude provider (Phase 3) - infrastructure ready, factory supports it, needs AnthropicProvider.ts implementation
+- ✅ ~~feature: bilingual UI support (English/Polish)~~ **DONE** - Language service and bilingual message files implemented
 - feature: log user inputs with timestamp to a file on server/network drive using netlify functions
 - feature: log all errors to file on server/network drive using netlify functions

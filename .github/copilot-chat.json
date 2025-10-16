@@ -1,0 +1,9 @@
+{
+  "commands": [
+    {
+      "name": "docupdate",
+      "description": "Updates the documentation for the current project.",
+      "prompt": "Update DESIGN.md and DESIGN_FULL.md file so it is up to date with current project state. DON'T add new content, just update existing content. Be brief. If there are no changes, just respond with 'No changes needed'."
+    }  
+  ]
+}

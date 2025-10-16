@@ -108,21 +108,60 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 
 ## 🔧 Configuration - Environment Variables for AI-powered Virtual Assistant
 
+### Provider Configuration
+
+The application supports multiple AI providers. Configure at least one provider's API key:
+
+| Provider | Variable | Description |
+|----------|----------|-------------|
+| HuggingFace | `HUGGINGFACE_API_KEY` | Your HuggingFace API key |
+| OpenAI | `OPENAI_API_KEY` | Your OpenAI API key |
+| Anthropic | `ANTHROPIC_API_KEY` | Your Anthropic API key (Phase 3) |
+
+### Model Configuration
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `VITE_DEFAULT_MODEL` | Default model with optional provider prefix | `openai:gpt-4o-mini` or `huggingface:Qwen/Qwen3-30B-A3B-Instruct-2507` |
+| `VITE_AVAILABLE_MODELS` | Comma-separated models with optional provider prefixes | `openai:gpt-4o,openai:gpt-4o-mini,huggingface:Qwen/Qwen3-30B-A3B-Instruct-2507` |
+| `VITE_DEFAULT_HUGGINGFACE_MODEL` | Legacy: HuggingFace default model | `Qwen/Qwen3-30B-A3B-Instruct-2507` |
+| `VITE_HUGGINGFACE_AVAILABLE_MODELS` | Legacy: HuggingFace models list | `Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Llama-3.1-8B-Instruct` |
+
+**Model Format Options:**
+- Explicit: `provider:model` (e.g., `openai:gpt-4o-mini`)
+- Inferred: Just `model` (provider inferred from model name, e.g., `gpt-4o-mini` → OpenAI)
+
+### UI Configuration
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `HUGGINGFACE_API_KEY` | Your HuggingFace API key | Required |
-| `DEFAULT_HUGGINGFACE_MODEL` | Chat completion compatible model | Required, for example `mistralai/Mixtral-8x7B-Instruct-v0.1` |
-| `VITE_HUGGINGFACE_AVAILABLE_MODELS` | List of models available to user | For example: `deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct,meta-llama/Llama-3.2-3B-Instruct,Qwen/Qwen2.5-7B-Instruct` |
+| `VITE_SHOW_LLM_SELECTION` | Enable model selection dropdown | `true` |
+| `VITE_CHAT_LANGUAGE` | UI language (`en` or `pl`) | `en` |
+| `VITE_MAX_MESSAGE_SIZE` | Character limit for user messages | `1000` |
+| `VITE_CHATBOT_NAME` | Chatbot display name | `Arti` |
+
+See `.env.local.example` for complete configuration options including backend settings (RAG, throttling, system prompts, etc.).
 
 ### Development (.env.local)
 Create a `.env.local` file in the root directory for local development:
 
 ```env
-# HuggingFace Configuration
+# Provider API Keys (at least one required)
 HUGGINGFACE_API_KEY=your_huggingface_api_key_here
-VITE_DEFAULT_HUGGINGFACE_MODEL=mistralai/Mixtral-8x7B-Instruct-v0.1
-VITE_HUGGINGFACE_AVAILABLE_MODELS=deepseek-ai/DeepSeek-V3-0324,meta-llama/Llama-3.1-8B-Instruct,meta-llama/Llama-3.2-3B-Instruct,Qwen/Qwen2.5-7B-Instruct
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Multi-provider model configuration (new format)
+VITE_DEFAULT_MODEL=openai:gpt-4o-mini
+VITE_AVAILABLE_MODELS=openai:gpt-4o,openai:gpt-4o-mini,huggingface:Qwen/Qwen3-30B-A3B-Instruct-2507
+
+# OR use legacy HuggingFace-only format (still supported)
+# VITE_DEFAULT_HUGGINGFACE_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507
+# VITE_HUGGINGFACE_AVAILABLE_MODELS=Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Llama-3.1-8B-Instruct
+
+# UI Configuration
+VITE_SHOW_LLM_SELECTION=true
+VITE_CHAT_LANGUAGE=en
+VITE_MAX_MESSAGE_SIZE=1000
 ```
 
 ### Production (Netlify)
@@ -130,19 +169,39 @@ Configure these environment variables in your Netlify dashboard:
 
 1. Go to your Netlify site dashboard
 2. Navigate to Site settings > Environment variables
-3. Add the following variables:
+3. Add the required variables:
 
+**Provider API Keys** (at least one required):
 - `HUGGINGFACE_API_KEY`: Your HuggingFace API key
-- `VITE_DEFAULT_HUGGINGFACE_MODEL`: The model to use
-- `VITE_HUGGINGFACE_AVAILABLE_MODELS`: list of models available to the user
+- `OPENAI_API_KEY`: Your OpenAI API key
+- `ANTHROPIC_API_KEY`: Your Anthropic API key (Phase 3)
 
-### Getting HuggingFace API Key
+**Model Configuration**:
+- `VITE_DEFAULT_MODEL`: Default model with provider prefix (e.g., `openai:gpt-4o-mini`)
+- `VITE_AVAILABLE_MODELS`: Comma-separated list of models with provider prefixes
 
+**UI Configuration**:
+- `VITE_SHOW_LLM_SELECTION`: Enable model selection (true/false)
+- `VITE_CHAT_LANGUAGE`: Language code (en/pl)
+- `VITE_MAX_MESSAGE_SIZE`: Character limit for messages
+
+See `.env.local.example` for all available backend configuration options.
+
+### Getting API Keys
+
+**HuggingFace:**
 1. Go to https://huggingface.co/
 2. Sign up or log in to your account
 3. Go to Settings > Access Tokens
 4. Create a new token with read permissions
-5. Copy the token and use it as HUGGINGFACE_API_KEY
+5. Copy the token and use it as `HUGGINGFACE_API_KEY`
+
+**OpenAI:**
+1. Go to https://platform.openai.com/
+2. Sign up or log in to your account
+3. Navigate to API keys section
+4. Create a new API key
+5. Copy the key and use it as `OPENAI_API_KEY`
 
 ### Security Notes
 
