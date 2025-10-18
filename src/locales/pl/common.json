@@ -1,0 +1,41 @@
+{
+  "nav": {
+    "home": "Strona główna",
+    "about": "O Nas",
+    "products": "Produkty",
+    "services": "Usługi",
+    "pricing": "Ceny",
+    "contact": "Kontakt",
+    "chat": "Czat"
+  },
+  "header": {
+    "title": "Artificium Informatica",
+    "subtitle": "Rozwiązania AI które rozwiną twoją firmę"
+  },
+  "footer": {
+    "copyright": "© 2025 Artificium Informatica. Wszystkie prawa zastrzeżone.",
+    "language": "Język:",
+    "legalInfo": "Informacje prawne"
+  },
+  "buttons": {
+    "submit": "Wyślij",
+    "cancel": "Przerwij",
+    "send": "Wyślij",
+    "clear": "Wyczyść",
+    "back": "Wróć",
+    "learnMore": "Dowiedz się więcej",
+    "getStarted": "Rozpocznij",
+    "startChat": "Porozmawiaj z"
+  },
+  "errors": {
+    "generic": "An error occurred. Please try again.",
+    "network": "Network error. Please check your connection.",
+    "notFound": "Page not found"
+  },
+  "accessibility": {
+    "skipToContent": "Przejdź do głównej treści",
+    "toggleMenu": "Menu nawigacji otwarte",
+    "closeModal": "Zamknij okienko",
+    "switchLanguage": "Zmień język na {{language}}"
+  }
+}

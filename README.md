@@ -73,9 +73,100 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 - `npm run dev` - Start development server (frontend only)
 - `npm run dev:netlify` - Start with Netlify Functions
 - `npm run build` - Build for production
+- `npm run build:seo` - Build with SEO static files (recommended for production)
+- `npm run generate:seo` - Generate static SEO HTML files only
 - `npm run lint` - Run ESLint
 - `npm run preview` - Preview production build
 - `npm run deploy` - Deploy to Netlify
+
+## 🔍 SEO Configuration
+
+This project includes **production-grade SEO optimization** with full content pre-rendering for web crawlers while maintaining the React SPA experience for users.
+
+⚠️ **Critical**: Search engines rank based on **actual page content** (500+ words), not just meta tags! Our hybrid approach solves the SPA SEO problem.
+
+### The Problem with SPA SEO
+
+Traditional React SPAs have two fatal SEO flaws:
+1. **Client-side rendering**: Meta tags load via JavaScript (crawlers may miss them)
+2. **No actual content**: Crawlers see only the shell HTML, no indexable text content
+
+Result: Poor rankings, missing social previews, low keyword visibility.
+
+### Our Solution
+
+**Hybrid Architecture**: Different content for crawlers vs. users, served via Netlify redirects.
+
+| Visitor Type | URL Visited | What They Get | Benefits |
+|-------------|-------------|---------------|----------|
+| **Googlebot** | `/en/about` | `/_seo/en/about.html` (static HTML) | ✅ 500-1000 words content<br>✅ All meta tags<br>✅ Proper H1/H2/H3<br>✅ Fast (8-12 KB)<br>✅ **No React SPA** |
+| **User (Chrome)** | `/en/about` | `/index.html` (React SPA) | ✅ Full SPA experience<br>✅ Dynamic interactions<br>✅ Client-side routing |
+
+### Building with SEO
+
+```bash
+# Recommended for production deployment
+npm run build:seo
+```
+
+This command:
+1. Builds the React app (`npm run build`)
+2. Generates 12 static HTML files with **full page content** (6 pages × 2 languages)
+3. Copies them to `dist/_seo/` for crawler serving via Netlify redirects
+
+**Output**: Each SEO file contains:
+- ✅ 500-1000 words of actual content (extracted from locale JSON files)
+- ✅ All meta tags (title, description, keywords, OG, Twitter Card)
+- ✅ Proper semantic HTML (H1, H2, H3, sections, lists)
+- ✅ Internal navigation links
+- ✅ Hreflang tags (bilingual EN/PL support)
+- ✅ Schema.org structured data
+- ✅ **Critically**: NO React SPA loading (crawlers see pure HTML)
+
+**Why full content matters**: Google ranks based on content quality and quantity. Meta tags alone give you 20% of SEO value; content gives you the other 80%. See [`tools/SEO_CONTENT_PROBLEM.md`](tools/SEO_CONTENT_PROBLEM.md) for the full explanation.
+
+### SEO Content Management
+
+All SEO metadata is stored in locale JSON files:
+- `src/locales/en/*.json` - English SEO content
+- `src/locales/pl/*.json` - Polish SEO content
+
+Each page has a `seo` section with:
+- `title` - Page title
+- `description` - Meta description
+- `keywords` - SEO keywords
+- `ogTitle` - Open Graph title (social media)
+- `ogDescription` - Open Graph description
+
+**Example** (`src/locales/en/about.json`):
+```json
+{
+  "seo": {
+    "title": "About Us - AI Solutions Company",
+    "description": "Learn about our company...",
+    "keywords": "AI company, development team, experts",
+    "ogTitle": "About Us - AI Experts",
+    "ogDescription": "Meet the team behind innovative solutions"
+  }
+}
+```
+
+### Testing SEO
+
+```bash
+# Test as a web crawler
+curl -A "Googlebot" https://artificiuminformatica.pl/en/about
+
+# Check for keywords meta tag
+curl -A "Googlebot" https://artificiuminformatica.pl/en/about | grep "keywords"
+```
+
+**Tools for testing:**
+- [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
+- [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
+- [Twitter Card Validator](https://cards-dev.twitter.com/validator)
+
+📖 **Full documentation**: See [`tools/SEO_SETUP.md`](tools/SEO_SETUP.md) for complete setup guide
 
 ## 🌐 Deployment
 

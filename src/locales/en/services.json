@@ -1,0 +1,113 @@
+{
+  "seo": {
+    "title": "AI Development Services - Custom Solutions & Consulting",
+    "description": "Comprehensive AI development services: custom AI applications, SaaS platforms, enterprise solutions, and consulting. Transform your business with AI-driven software.",
+    "keywords": "AI development services, custom AI solutions, SaaS development, enterprise applications, AI consulting, cloud infrastructure",
+    "ogTitle": "AI Development Services - Custom Solutions & Consulting",
+    "ogDescription": "Comprehensive AI-driven software solutions tailored to your business needs."
+  },
+  "hero": {
+    "title": "AI Development Services - Custom Solutions & Consulting",
+    "subtitle": "Our Services",
+    "intro": "We offer comprehensive AI-driven software solutions tailored to your business needs. From custom development to strategic consulting, we're your partner in digital transformation."
+  },
+  "aiSolutions": {
+    "title": "AI Solutions & Custom Development",
+    "customAI": {
+      "title": "Custom AI Applications",
+      "description": "Build intelligent applications that leverage the power of artificial intelligence. We create Virtual Assistants, automation workflows, and predictive analytics solutions that transform how your business operates.",
+      "features": [
+        "LLM-based Virtual Assistants customized to your domain",
+        "Intelligent workflow automation and process optimization",
+        "Predictive analytics and data-driven decision support",
+        "OpenAI API integration and custom model implementations"
+      ]
+    },
+    "saas": {
+      "title": "SaaS Applications",
+      "description": "Scalable cloud solutions with integrated AI capabilities that grow with your business. We build platforms that are secure, performant, and designed for the modern web.",
+      "features": [
+        "Multi-tenant architecture with enterprise-grade security",
+        "Built-in AI workflows and intelligent automation",
+        "Scalable infrastructure on Google Cloud Platform",
+        "Modern React-based user interfaces"
+      ]
+    },
+    "enterprise": {
+      "title": "Enterprise Applications",
+      "description": "Business-critical systems that handle complex requirements and scale with your organization. From auditing platforms to compliance tools, we build software that delivers value.",
+      "features": [
+        "Automated audit and compliance systems",
+        "IT infrastructure documentation tools",
+        "Risk detection and management platforms",
+        "Legacy system modernization"
+      ]
+    },
+    "dataAnalytics": {
+      "title": "Data Analytics",
+      "description": "Turn your data into actionable business insights. We build analytics solutions that help you understand your operations, customers, and opportunities.",
+      "features": [
+        "Business intelligence dashboards and reporting",
+        "Predictive modeling and forecasting",
+        "Data pipeline design and implementation",
+        "Machine learning model deployments"
+      ]
+    }
+  },
+  "expertise": {
+    "title": "Specialized Expertise Areas",
+    "cloud": {
+      "title": "Cloud & Infrastructure",
+      "description": "Leverage modern cloud technologies to build scalable, reliable, and cost-effective solutions.",
+      "features": [
+        "Google Cloud Platform architecture and deployment",
+        "Infrastructure as Code (IaC) automation",
+        "Container orchestration and serverless solutions"
+      ]
+    },
+    "itAuditing": {
+      "title": "IT Auditing Solutions",
+      "description": "Automated compliance and risk management systems that ensure your IT environment meets regulatory requirements.",
+      "features": [
+        "Automated audit documentation generation",
+        "License compliance tracking and reporting",
+        "Risk assessment and vulnerability management"
+      ]
+    },
+    "fullStack": {
+      "title": "Full-Stack Development",
+      "description": "Complete software solutions from frontend user experience to backend infrastructure.",
+      "features": [
+        "Modern React and TypeScript frontends",
+        "Scalable backend services and APIs",
+        "Database design and optimization",
+        "Testing, deployment, and DevOps practices"
+      ]
+    }
+  },
+  "partnership": {
+    "title": "Partnership Models",
+    "description": "We offer flexible engagement options to match your needs:",
+    "projectBased": {
+      "title": "Project-Based Development",
+      "description": "Clear scope and timeline for specific initiatives. Perfect for well-defined projects with fixed requirements."
+    },
+    "ongoing": {
+      "title": "Ongoing Partnerships",
+      "description": "Continuous innovation and support. Ideal for companies that need dedicated development capacity and long-term collaboration."
+    },
+    "consulting": {
+      "title": "Consulting & Strategy",
+      "description": "Plan your AI transformation with expert guidance. We help you identify opportunities and design the roadmap to success."
+    },
+    "coInnovation": {
+      "title": "Co-Innovation Partnerships",
+      "description": "We collaborate closely with your team to design, prototype, and scale AI-driven solutions that become part of your core products or processes."
+    }
+  },
+  "cta": {
+    "title": "Ready to Get Started?",
+    "link": "Visit our Contact page",
+    "text": "to see how we can help transform your business with AI-powered software solutions."
+  }
+}

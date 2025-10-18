@@ -1,4 +1,11 @@
 // SEO Service - Manages dynamic meta tags, titles, and structured data
+// 
+// NOTE: SEO metadata has been migrated to i18n localization.
+// All page-specific SEO content (title, description, keywords, ogTitle, ogDescription)
+// is now stored in locale-specific JSON files under src/locales/{lang}/*.json
+// Each page accesses localized SEO data using t('seo.title'), t('seo.description'), etc.
+// 
+// The pageSEO object below is kept for backwards compatibility but is no longer used.
 
 interface PageMeta {
   title: string;
@@ -22,7 +29,7 @@ const seoConfig: SEOConfig = {
   siteName: 'Artificium Informatica',
   siteUrl: 'https://artificiuminformatica.pl',
   defaultImage: '/og_image.jpg',
-  locale: 'pl_PL',
+  locale: 'pl_PL', // Default locale, overridden by page-specific locale
 };
 
 /**
@@ -70,8 +77,8 @@ export const updatePageMeta = (pageMeta: PageMeta): void => {
   // Update or create meta description
   updateMetaTag('name', 'description', description);
 
-  // Update keywords if provided
-  if (keywords) {
+  // Update keywords if provided (and not just the translation key fallback)
+  if (keywords && keywords.trim() !== '' && !keywords.startsWith('seo.')) {
     updateMetaTag('name', 'keywords', keywords);
   }
 

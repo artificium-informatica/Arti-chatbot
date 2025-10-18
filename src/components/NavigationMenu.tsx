@@ -1,13 +1,14 @@
 import React, { useEffect, useRef } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import CTAButton from './CTAButton';
 import './NavigationMenu.css';
 
 interface NavigationMenuItem {
-  label: string;
+  labelKey: string;
   path: string;
   icon?: React.ReactNode;
-  ariaLabel?: string;
+  ariaLabelKey?: string;
 }
 
 interface NavigationMenuProps {
@@ -17,16 +18,26 @@ interface NavigationMenuProps {
 }
 
 const menuItems: NavigationMenuItem[] = [
-  { label: 'About', path: '/about', ariaLabel: 'About us' },
-  { label: 'Services', path: '/services', ariaLabel: 'Our services' },
-  { label: 'Products', path: '/products', ariaLabel: 'Our products' },
-  { label: 'Pricing', path: '/pricing', ariaLabel: 'Pricing information' },
-  { label: 'Contact', path: '/contact', ariaLabel: 'Contact us' }
+  { labelKey: 'nav.about', path: '/about', ariaLabelKey: 'nav.about' },
+  { labelKey: 'nav.services', path: '/services', ariaLabelKey: 'nav.services' },
+  { labelKey: 'nav.products', path: '/products', ariaLabelKey: 'nav.products' },
+  { labelKey: 'nav.pricing', path: '/pricing', ariaLabelKey: 'nav.pricing' },
+  { labelKey: 'nav.contact', path: '/contact', ariaLabelKey: 'nav.contact' }
 ];
 // Note: "Chat" removed - now available as CTA button in desktop nav
 
 const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose, triggerRef }) => {
   const menuRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation('common');
+  const location = useLocation();
+
+  // Extract locale from path
+  const getLocalePrefix = () => {
+    const match = location.pathname.match(/^\/(en|pl)/);
+    return match ? match[0] : '/en';
+  };
+
+  const localePrefix = getLocalePrefix();
 
   // ESC key handler
   // Accessibility: Provides keyboard escape mechanism (WCAG 2.1.2 - No Keyboard Trap)
@@ -104,7 +115,7 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose, trigge
     <>
       {/* Screen reader announcement */}
       <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {isOpen ? 'Navigation menu opened' : ''}
+        {isOpen ? t('accessibility.toggleMenu') : ''}
       </div>
 
       {/* Backdrop */}
@@ -125,11 +136,11 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose, trigge
         aria-hidden={!isOpen}
       >
         <div className="nav-menu-header">
-          <h2 className="nav-menu-title">Menu</h2>
+          <h2 className="nav-menu-title">{t('nav.home')}</h2>
           <button
             className="nav-close-button"
             onClick={onClose}
-            aria-label="Close navigation menu"
+            aria-label={t('accessibility.closeModal')}
           >
             ×
           </button>
@@ -139,15 +150,15 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose, trigge
           {menuItems.map((item) => (
             <NavLink
               key={item.path}
-              to={item.path}
+              to={`${localePrefix}${item.path}`}
               className={({ isActive }) => 
                 `nav-menu-item ${isActive ? 'active' : ''}`
               }
               onClick={onClose}
-              aria-label={item.ariaLabel || item.label}
+              aria-label={item.ariaLabelKey ? t(item.ariaLabelKey) : t(item.labelKey)}
             >
               {item.icon && <span className="nav-item-icon">{item.icon}</span>}
-              {item.label}
+              {t(item.labelKey)}
             </NavLink>
           ))}
           

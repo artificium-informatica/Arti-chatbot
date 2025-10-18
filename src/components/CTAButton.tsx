@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import './CTAButton.css';
 
 interface CTAButtonProps {
@@ -13,16 +14,29 @@ const CTAButton: React.FC<CTAButtonProps> = ({
   href,
   className = '' 
 }) => {
-  // Get chat route and chatbot name from environment variables
+  const location = useLocation();
+  const { t } = useTranslation('common');
+  
+  // Extract locale from path
+  const getLocalePrefix = () => {
+    const match = location.pathname.match(/^\/(en|pl)/);
+    return match ? match[0] : '/en';
+  };
+  
+  const localePrefix = getLocalePrefix();
+  
+  // Get chat route from environment variables
   const chatRoute = href || import.meta.env.VITE_CHAT_ROUTE || '/';
   const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
-  const buttonLabel = label || `Chat with ${chatbotName}`;
+
+  const fullChatRoute = `${localePrefix}${chatRoute}`;
+  const buttonLabel = label || `${t('buttons.startChat')} ${chatbotName}`;
 
   return (
     <Link 
-      to={chatRoute} 
+      to={fullChatRoute} 
       className={`cta-button ${className}`}
-      aria-label={`Start chat with ${chatbotName}`}
+      aria-label={`${t('nav.chat')} ${chatbotName}`}
     >
       {buttonLabel}
     </Link>

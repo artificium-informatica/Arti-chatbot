@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import Header from '../components/Header';
 import SocialBar from '../components/SocialBar';
-import Footer from '../components/Footer';
+import FooterStatic from '../components/FooterStatic';
 import { updatePageMeta } from '../services/seoService';
 import './PageLayout.css';
 
@@ -47,7 +47,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({
         </div>
       </main>
       <SocialBar />
-      <Footer />
+      <FooterStatic />
     </div>
   );
 };

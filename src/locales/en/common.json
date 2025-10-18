@@ -1,0 +1,41 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "products": "Products",
+    "services": "Services",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "chat": "Chat"
+  },
+  "header": {
+    "title": "Artificium Informatica",
+    "subtitle": "AI Solutions for Growing Businesses"
+  },
+  "footer": {
+    "copyright": "© 2025 Artificium Informatica. All rights reserved.",
+    "language": "Language:",
+    "legalInfo": "Legal Information"
+  },
+  "buttons": {
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "send": "Send",
+    "clear": "Clear",
+    "back": "Back",
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "startChat": "Chat with"
+  },
+  "errors": {
+    "generic": "An error occurred. Please try again.",
+    "network": "Network error. Please check your connection.",
+    "notFound": "Page not found"
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "toggleMenu": "Navigation menu opened",
+    "closeModal": "Close modal",
+    "switchLanguage": "Switch to {{language}}"
+  }
+}

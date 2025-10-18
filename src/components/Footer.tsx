@@ -4,6 +4,11 @@ import './Footer.css';
 
 type LegalLocale = 'pl' | 'en';
 
+/**
+ * Footer component for Chat page (non-localized)
+ * Displays company attribution and legal information links in both languages
+ * For static pages, use FooterStatic component instead
+ */
 const Footer: React.FC = () => {
   const [legalModalState, setLegalModalState] = useState<{ open: boolean; locale: LegalLocale }>({ open: false, locale: 'pl' });
 
@@ -46,7 +51,6 @@ const Footer: React.FC = () => {
           </p>
         </div>
       </footer>
-      
       <LegalInfoModal
         isOpen={legalModalState.open}
         onClose={closeLegal}

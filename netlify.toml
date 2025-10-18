@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "npm run build:seo"
   functions = "netlify/functions"
   publish = "dist"
 
@@ -27,7 +27,84 @@
   publish = "dist"
   functions = "netlify/functions"
 
-# SPA fallback - serve index.html for all routes
+# SEO-optimized redirects - serve static HTML to crawlers, SPA to browsers
+# Crawlers get pre-rendered HTML with proper meta tags for SEO
+
+# English pages - serve SEO HTML to crawlers
+[[redirects]]
+  from = "/en/"
+  to = "/_seo/en/index.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/en/about"
+  to = "/_seo/en/about.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/en/services"
+  to = "/_seo/en/services.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/en/products"
+  to = "/_seo/en/products.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/en/pricing"
+  to = "/_seo/en/pricing.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/en/contact"
+  to = "/_seo/en/contact.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+# Polish pages - serve SEO HTML to crawlers
+[[redirects]]
+  from = "/pl/"
+  to = "/_seo/pl/index.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/pl/about"
+  to = "/_seo/pl/about.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/pl/services"
+  to = "/_seo/pl/services.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/pl/products"
+  to = "/_seo/pl/products.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/pl/pricing"
+  to = "/_seo/pl/pricing.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+[[redirects]]
+  from = "/pl/contact"
+  to = "/_seo/pl/contact.html"
+  status = 200
+  conditions = {User-Agent = ["bot", "crawler", "spider", "Googlebot", "Bingbot", "LinkedInBot", "facebookexternalhit", "Twitterbot"]}
+
+# SPA fallback - serve index.html for all other routes (regular browsers)
 # This is a rewrite (status 200), not a redirect, so no loop
 [[redirects]]
   from = "/*"

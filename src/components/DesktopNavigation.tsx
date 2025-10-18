@@ -1,12 +1,13 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import CTAButton from './CTAButton';
 import './DesktopNavigation.css';
 
 interface NavigationItem {
-  label: string;
+  labelKey: string;
   path: string;
-  ariaLabel?: string;
+  ariaLabelKey?: string;
 }
 
 interface DesktopNavigationProps {
@@ -14,27 +15,38 @@ interface DesktopNavigationProps {
 }
 
 const defaultNavItems: NavigationItem[] = [
-  { label: 'About', path: '/about', ariaLabel: 'About us' },
-  { label: 'Services', path: '/services', ariaLabel: 'Our services' },
-  { label: 'Products', path: '/products', ariaLabel: 'Our products' },
-  { label: 'Pricing', path: '/pricing', ariaLabel: 'Pricing information' },
-  { label: 'Contact', path: '/contact', ariaLabel: 'Contact us' }
+  { labelKey: 'nav.about', path: '/about', ariaLabelKey: 'nav.about' },
+  { labelKey: 'nav.services', path: '/services', ariaLabelKey: 'nav.services' },
+  { labelKey: 'nav.products', path: '/products', ariaLabelKey: 'nav.products' },
+  { labelKey: 'nav.pricing', path: '/pricing', ariaLabelKey: 'nav.pricing' },
+  { labelKey: 'nav.contact', path: '/contact', ariaLabelKey: 'nav.contact' }
 ];
 
 const DesktopNavigation: React.FC<DesktopNavigationProps> = ({ items = defaultNavItems }) => {
+  const { t } = useTranslation('common');
+  const location = useLocation();
+
+  // Extract locale from path
+  const getLocalePrefix = () => {
+    const match = location.pathname.match(/^\/(en|pl)/);
+    return match ? match[0] : '/en';
+  };
+
+  const localePrefix = getLocalePrefix();
+
   return (
     <nav className="desktop-nav" role="navigation" aria-label="Main navigation">
       <ul className="desktop-nav-items">
         {items.map((item) => (
           <li key={item.path} className="desktop-nav-item">
             <NavLink
-              to={item.path}
+              to={`${localePrefix}${item.path}`}
               className={({ isActive }) => 
                 `desktop-nav-link ${isActive ? 'active' : ''}`
               }
-              aria-label={item.ariaLabel || item.label}
+              aria-label={item.ariaLabelKey ? t(item.ariaLabelKey) : t(item.labelKey)}
             >
-              {item.label}
+              {t(item.labelKey)}
             </NavLink>
           </li>
         ))}

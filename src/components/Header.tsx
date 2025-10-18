@@ -1,8 +1,10 @@
 import React, { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import HamburgerButton from './HamburgerButton';
 import NavigationMenu from './NavigationMenu';
 import DesktopNavigation from './DesktopNavigation';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import './Header.css';
 
 // Feature flag - can be controlled via environment variable
@@ -12,20 +14,32 @@ const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
+  const location = useLocation();
+  const { t } = useTranslation('common');
 
   const toggleMenu = () => setMenuOpen(prev => !prev);
   const closeMenu = () => setMenuOpen(false);
 
-  // Navigate to chat (return to home page)
+  // Extract locale from path
+  const getLocalePrefix = () => {
+    const match = location.pathname.match(/^\/(en|pl)/);
+    return match ? match[0] : '/en';
+  };
+
+  // Navigate to home page
+  // If chat is at root (/), this navigates to chat
+  // If landing page exists (chatRoute !== '/'), this navigates to landing page
   const handleLogoClick = () => {
-    navigate('/');
+    const localePrefix = getLocalePrefix();
+    // Always navigate to root (/) - which will be either chat or landing page depending on config
+    navigate(`${localePrefix}/`);
   };
 
   return (
     <header className="header">
       {/* Skip to main content link for keyboard users */}
       <a href="#main-content" className="skip-to-content">
-        Skip to main content
+        {t('accessibility.skipToContent')}
       </a>
       
       <div className={`header-content ${ENABLE_NAVIGATION_MENU ? 'with-nav' : ''}`}>
@@ -51,8 +65,8 @@ const Header: React.FC = () => {
                 handleLogoClick();
               }
             }}
-            aria-label="Return to chat"
-            title="Return to chat"
+            aria-label={t('nav.home')}
+            title={t('nav.home')}
           >
             <img src="/AI_logo_blue.svg" alt="AI Logo" className="logo-image" />
           </div>
@@ -67,10 +81,10 @@ const Header: React.FC = () => {
                 handleLogoClick();
               }
             }}
-            aria-label="Go to home page"
-            title="Go to home page"
+            aria-label={t('nav.home')}
+            title={t('nav.home')}
           >
-            <h1 className="header-title">Artificium Informatica</h1>
+            <h1 className="header-title">{t('header.title')}</h1>
           </div>
         </div>
 
@@ -80,6 +94,9 @@ const Header: React.FC = () => {
             <DesktopNavigation />
           </div>
         )}
+
+        {/* Language Switcher */}
+        <LanguageSwitcher variant="header" />
       </div>
       
       {ENABLE_NAVIGATION_MENU && (

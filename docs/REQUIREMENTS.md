@@ -62,3 +62,4 @@ Configurability through environment variables
 - ✅ ~~feature: bilingual UI support (English/Polish)~~ **DONE** - Language service and bilingual message files implemented
 - feature: log user inputs with timestamp to a file on server/network drive using netlify functions
 - feature: log all errors to file on server/network drive using netlify functions
+- change: move hamburger menu to top right

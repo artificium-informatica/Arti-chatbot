@@ -1,0 +1,83 @@
+{
+  "seo": {
+    "title": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
+    "description": "Chcesz wykorzystać sztuczną inteligencję w swoim biznesie? Skontaktuj się z nami i umów na bezpłatną konsultację. Napisz lub zarezerwuj rozmowę, by porozmawiać o swoim projekcie.",
+    "keywords": "kontakt firma AI, konsultacje AI Polska, tworzenie oprogramowania Gdańsk",
+    "ogTitle": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
+    "ogDescription": "Skontaktuj się z nami, aby umówić bezpłatną konsultację. Porozmawiajmy o Twoim projekcie AI."
+  },
+  "hero": {
+    "title": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
+    "subtitle": "Gotowy, by zacząć?"
+  },
+  "intro": {
+    "paragraph1": "Chcesz odmienić swój biznes dzięki rozwiązaniom opartym na sztucznej inteligencji?",
+    "paragraph2": "Wybierz najwygodniejszy sposób kontaktu:"
+  },
+  "cta": {
+    "email": {
+      "icon": "📧",
+      "title": "Napisz do nas",
+      "value": "contact@artificiuminformatica.pl",
+      "note": "W wiadomości opisz krótko swój projekt"
+    },
+    "booking": {
+      "icon": "📅",
+      "title": "Umów rozmowę",
+      "link": "Zarezerwuj spotkanie online",
+      "note": "Bezpłatna konsultacja trwająca 1 godzinę"
+    }
+  },
+  "contactInfo": {
+    "title": "Dane kontaktowe",
+    "email": {
+      "icon": "📧",
+      "title": "E-mail",
+      "value": "contact@artificiuminformatica.pl",
+      "note": "Odpowiadamy zazwyczaj w ciągu 24 godzin"
+    },
+    "linkedin": {
+      "icon": "💼",
+      "title": "LinkedIn",
+      "value": "Krzysztof Kućmierz",
+      "link": "https://www.linkedin.com/in/krzysztofkucmierz/",
+      "note": "Połącz się z naszym założycielem"
+    },
+    "github": {
+      "icon": "🐙",
+      "title": "GitHub",
+      "value": "@krzysztofkucmierz",
+      "link": "https://github.com/krzysztofkucmierz",
+      "note": "Zobacz nasze projekty open source"
+    },
+    "location": {
+      "icon": "🌍",
+      "title": "Lokalizacja",
+      "value": "Banino, okolice Gdańska, Polska",
+      "note": "Strefa czasowa: Europa (CET/CEST)"
+    }
+  },
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "q1": {
+      "question": "Jakie projekty realizujecie?",
+      "answer": "Specjalizujemy się w tworzeniu dedykowanych aplikacji AI, rozwiązań SaaS i oprogramowania klasy enterprise. Chętnie podejmujemy się również mniejszych projektów – pomagamy małym firmom rosnąć, wykorzystując potencjał sztucznej inteligencji do tworzenia realnej wartości."
+    },
+    "q2": {
+      "question": "Czy współpracujecie ze startupami?",
+      "answer": "Tak! Uwielbiamy współpracować z innowacyjnymi startupami. Oferujemy elastyczne warunki płatności i możemy rozmawiać o udziale kapitałowym w przypadku wartościowego partnerstwa."
+    },
+    "q3": {
+      "question": "Jaka jest Wasza dostępność?",
+      "answer": "Dostępność zależy od zakresu i harmonogramu projektu. Zazwyczaj rezerwujemy terminy z 2–4-tygodniowym wyprzedzeniem, więc warto skontaktować się wcześniej, by zarezerwować miejsce."
+    },
+    "q4": {
+      "question": "Czy oferujecie wsparcie po wdrożeniu?",
+      "answer": "Każdy projekt objęty jest 90-dniową gwarancją. Oferujemy też długoterminowe wsparcie, utrzymanie i rozwój systemu w ramach umów serwisowych."
+    },
+    "q5": {
+      "question": "Czy możecie pracować z naszym zespołem?",
+      "answer": "Oczywiście! Możemy dołączyć do Twojego zespołu, procesów i narzędzi. Możemy prowadzić cały projekt lub wspierać wybrane obszary projektu."
+    }
+  }
+}

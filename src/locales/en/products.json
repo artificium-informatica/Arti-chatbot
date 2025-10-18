@@ -1,0 +1,145 @@
+{
+  "seo": {
+    "title": "AI Products - Virtual Assistant & Audit Tools",
+    "description": "Ready-to-deploy AI products: Arti AI-Powered Virtual Assistant, Java Audit System, and Network Audit System. Solutions for customer service and IT compliance.",
+    "keywords": "AI virtual assistant, chatbot product, Java audit software, network audit system, IT compliance tools",
+    "ogTitle": "AI Products - Virtual Assistant & Audit Tools",
+    "ogDescription": "Ready-to-deploy AI-powered solutions designed to solve real business challenges."
+  },
+  "hero": {
+    "title": "AI Products - Virtual Assistant & Audit Tools",
+    "subtitle": "Our Products",
+    "intro": "Ready-to-deploy AI-powered solutions designed to solve real business challenges. Each product combines cutting-edge technology with practical usability."
+  },
+  "arti": {
+    "title": "🤖 Arti AI-Powered Virtual Assistant",
+    "badge": "Most Popular",
+    "tagline": "Fully customizable online AI-powered Virtual Assistant that interacts with your customers exactly as you need it.",
+    "featuresTitle": "Key Features",
+    "features": [
+      {
+        "label": "Custom Domain Knowledge:",
+        "description": "Train the assistant on your business documentation, products, and services"
+      },
+      {
+        "label": "Brand Personality:",
+        "description": "Configure tone, language style, and response patterns to match your brand"
+      },
+      {
+        "label": "Multi-Channel Support:",
+        "description": "Deploy on web, mobile, or integrate with existing platforms"
+      },
+      {
+        "label": "Intelligent Context Management:",
+        "description": "Maintains conversation history and understands complex queries"
+      },
+      {
+        "label": "Analytics & Insights:",
+        "description": "Track usage patterns, common questions, and customer satisfaction"
+      },
+      {
+        "label": "European Data Protection:",
+        "description": "GDPR-compliant with data hosted in EU servers"
+      }
+    ],
+    "perfectForTitle": "Perfect For",
+    "perfectFor": [
+      "Customer support automation",
+      "Product information and guidance",
+      "Lead qualification and engagement",
+      "FAQ handling and knowledge base access",
+      "Appointment scheduling and routing"
+    ],
+    "techTitle": "Technology Stack",
+    "tech": "Built with state-of-the-art LLM technology, React frontend, and scalable cloud infrastructure. Supports both OpenAI models and custom implementations."
+  },
+  "javaAudit": {
+    "title": "☕ Java Audit System",
+    "badge": "Partnership with ExpertsinIT",
+    "tagline": "Java license auditing suite for mid-size and large IT environments. Comprehensive compliance tracking and reporting.",
+    "featuresTitle": "Key Features",
+    "features": [
+      {
+        "label": "Automated Discovery:",
+        "description": "Scans your environment to identify all Java installations and usage"
+      },
+      {
+        "label": "License Compliance:",
+        "description": "Tracks license assignments against actual usage to ensure compliance"
+      },
+      {
+        "label": "Risk Assessment:",
+        "description": "Identifies potential compliance risks and provides actionable recommendations"
+      },
+      {
+        "label": "Detailed Reporting:",
+        "description": "Generate audit-ready documentation with complete usage history"
+      },
+      {
+        "label": "Cost Optimization:",
+        "description": "Identifies unused licenses and optimization opportunities"
+      },
+      {
+        "label": "Continuous Monitoring:",
+        "description": "Real-time tracking of Java deployment changes"
+      }
+    ],
+    "benefitsTitle": "Benefits",
+    "benefits": [
+      "Avoid costly compliance violations and penalties",
+      "Optimize license spending and reduce waste",
+      "Maintain audit-ready documentation at all times",
+      "Save hundreds of hours on manual audit processes",
+      "Enterprise-grade security and data protection"
+    ],
+    "savingsTitle": "Potential Savings",
+    "savings": "€100,000+ potential cost savings per audit project through optimization and risk prevention."
+  },
+  "networkAudit": {
+    "title": "🌐 Network Audit System",
+    "badge": "Partnership with ExpertsinIT",
+    "tagline": "Simplifies audits and technical documentation of mid-size and large-size computer networks for enterprises.",
+    "featuresTitle": "Key Features",
+    "features": [
+      {
+        "label": "Automated Network Discovery:",
+        "description": "Maps your entire network infrastructure automatically"
+      },
+      {
+        "label": "Documentation Generation:",
+        "description": "Creates comprehensive technical documentation with network diagrams"
+      },
+      {
+        "label": "Asset Inventory:",
+        "description": "Maintains up-to-date inventory of all network devices and configurations"
+      },
+      {
+        "label": "Change Tracking:",
+        "description": "Monitors and documents network changes over time"
+      },
+      {
+        "label": "Compliance Reporting:",
+        "description": "Generate reports for ISO, SOC2, and other compliance frameworks"
+      },
+      {
+        "label": "Security Assessment:",
+        "description": "Identifies potential security vulnerabilities and misconfigurations"
+      }
+    ],
+    "perfectForTitle": "Perfect For",
+    "perfectFor": [
+      "IT infrastructure audits and compliance",
+      "Network documentation and asset management",
+      "Security assessments and vulnerability management",
+      "Change management and configuration tracking",
+      "Disaster recovery planning and documentation"
+    ],
+    "timeSavingsTitle": "Time Savings",
+    "timeSavings": "Reduce manual documentation time from weeks to hours. Maintain always-current network documentation without ongoing manual effort."
+  },
+  "cta": {
+    "title": "Interested in Our Products?",
+    "link": "Visit our Contact page",
+    "text": "and get in touch. Learn how our solutions can transform your business operations."
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "seo": {
+    "title": "Transparent Pricing - AI Development Costs",
+    "description": "Transparent pricing for AI development services. Flexible engagement models, custom quotes, and clear deliverables. Free consultation available.",
+    "keywords": "AI development pricing, software development costs, consultation pricing, fixed price projects, retainer agreements",
+    "ogTitle": "Transparent Pricing - AI Development Costs",
+    "ogDescription": "Transparent pricing and flexible engagement models designed to fit your needs."
+  },
+  "hero": {
+    "title": "Transparent Pricing - AI Development Costs",
+    "subtitle": "Transparent Pricing",
+    "intro": "Transparent pricing and flexible engagement models designed to fit your needs. Every project includes comprehensive testing, documentation, and 90-day warranty."
+  },
+  "consultation": {
+    "title": "Discovery & Planning",
+    "description": "We start every engagement by understanding your unique challenges and objectives. This ensures we deliver solutions that truly address your needs.",
+    "free": {
+      "title": "Free Initial Consultation",
+      "price": "Free",
+      "features": [
+        "1-hour strategy session",
+        "Understand your challenges",
+        "Explore potential solutions",
+        "High-level recommendations",
+        "No obligation"
+      ],
+      "note": "Perfect for exploring possibilities"
+    },
+    "technical": {
+      "title": "Technical Assessment",
+      "price": "Custom Quote",
+      "features": [
+        "Comprehensive system evaluation",
+        "Current state analysis",
+        "Technical requirements gathering",
+        "Risk and constraint identification",
+        "Feasibility assessment"
+      ],
+      "note": "Deep dive into your technical landscape"
+    },
+    "solution": {
+      "title": "Solution Design",
+      "price": "Custom Quote",
+      "features": [
+        "Detailed project scoping",
+        "Architecture planning",
+        "Technology stack recommendations",
+        "Timeline and milestone definition",
+        "Resource and cost estimation"
+      ],
+      "note": "Complete roadmap for your project"
+    },
+    "poc": {
+      "title": "Proof of Concept",
+      "price": "Custom Quote",
+      "features": [
+        "Risk-free validation",
+        "Working prototype",
+        "Core functionality demonstration",
+        "Performance benchmarking",
+        "Before full commitment"
+      ],
+      "note": "See our approach in action"
+    }
+  },
+  "development": {
+    "title": "Development Pricing Models",
+    "description": "Choose the engagement model that best fits your project requirements and organizational preferences.",
+    "fixedPrice": {
+      "icon": "📋",
+      "title": "Fixed-Price Projects",
+      "description": "Clear scope and deliverables with guaranteed outcomes. Perfect for well-defined projects with stable requirements.",
+      "benefitsTitle": "Benefits:",
+      "benefits": [
+        "Predictable budget and timeline",
+        "Clearly defined deliverables",
+        "Single contract and invoicing",
+        "Comprehensive warranty included"
+      ],
+      "bestForTitle": "Best For:",
+      "bestFor": "Specific feature development, system migrations, compliance projects, product implementations"
+    },
+    "timeAndMaterials": {
+      "icon": "🔄",
+      "title": "Time & Materials",
+      "description": "Flexible approach for evolving requirements and exploratory projects. Pay only for the work performed.",
+      "benefitsTitle": "Benefits:",
+      "benefits": [
+        "Adapt to changing requirements",
+        "Continuous feedback and iteration",
+        "Transparent billing",
+        "Scale resources up or down"
+      ],
+      "bestForTitle": "Best For:",
+      "bestFor": "R&D projects, AI experimentation, continuous improvement, evolving requirements"
+    },
+    "retainer": {
+      "icon": "🤝",
+      "title": "Retainer Agreements",
+      "badge": "Most Flexible",
+      "description": "Ongoing partnerships with dedicated development capacity. Long-term collaboration for continuous innovation.",
+      "benefitsTitle": "Benefits:",
+      "benefits": [
+        "Dedicated team capacity",
+        "Priority support and response",
+        "Discounted hourly rates",
+        "Strategic planning included",
+        "Flexible monthly hours"
+      ],
+      "bestForTitle": "Best For:",
+      "bestFor": "SaaS Applications, ongoing feature development, technical partnerships, maintenance and support"
+    }
+  },
+  "warranty": {
+    "title": "What's Included",
+    "item1": {
+      "icon": "✅",
+      "title": "Comprehensive Testing",
+      "description": "Unit tests, integration tests, and user acceptance testing"
+    },
+    "item2": {
+      "icon": "📚",
+      "title": "Complete Documentation",
+      "description": "Technical docs, user guides, and API documentation"
+    },
+    "item3": {
+      "icon": "🛡️",
+      "title": "90-Day Warranty",
+      "description": "Bug fixes and issue resolution at no additional cost"
+    },
+    "item4": {
+      "icon": "🚀",
+      "title": "Deployment Support",
+      "description": "Production deployment and initial monitoring"
+    },
+    "item5": {
+      "icon": "🎓",
+      "title": "Knowledge Transfer",
+      "description": "Team training and handover documentation"
+    },
+    "item6": {
+      "icon": "🔒",
+      "title": "Security Review",
+      "description": "Code security audit and vulnerability assessment"
+    }
+  },
+  "value": {
+    "title": "Why Our Pricing is Competitive",
+    "item1": {
+      "title": "🇪🇺 European Quality, Polish Pricing",
+      "description": "Enterprise-grade quality with competitive Central European pricing. Get 30-40% cost savings compared to Western European rates."
+    },
+    "item2": {
+      "title": "🤖 AI-Accelerated Development",
+      "description": "We use AI tools to accelerate development, reducing time-to-market by 30-40% while maintaining quality standards."
+    },
+    "item3": {
+      "title": "🎯 No Hidden Costs",
+      "description": "Transparent pricing with clear deliverables. What you see is what you pay – honest timelines and realistic expectations."
+    },
+    "item4": {
+      "title": "💡 Strategic Value",
+      "description": "Not just coding – we provide strategic guidance, architecture planning, and long-term technical partnership."
+    }
+  },
+  "cta": {
+    "title": "Ready to Discuss Your Project?",
+    "paragraph1": "Schedule your free consultation to get a custom quote tailored to your specific needs.",
+    "paragraph2": "We'll provide a detailed proposal with timeline, deliverables, and transparent pricing within 48 hours of our initial discussion."
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "seo": {
+    "title": "Przejrzyste ceny – Koszty tworzenia rozwiązań AI",
+    "description": "Przejrzysty cennik usług tworzenia oprogramowania AI. Elastyczne modele współpracy, indywidualne wyceny i jasno określone rezultaty. Pierwsza konsultacja bezpłatna.",
+    "keywords": "cennik AI, koszty tworzenia oprogramowania, wycena konsultacji, projekty o stałej cenie, umowy abonamentowe",
+    "ogTitle": "Przejrzyste ceny – Koszty tworzenia rozwiązań AI",
+    "ogDescription": "Przejrzysty cennik i elastyczne modele współpracy dopasowane do Twoich potrzeb."
+  },
+  "hero": {
+    "title": "Przejrzyste ceny – Koszty tworzenia rozwiązań AI",
+    "subtitle": "Przejrzyste zasady współpracy",
+    "intro": "Przejrzysty cennik i elastyczne modele współpracy dopasowane do Twoich potrzeb. Każdy projekt obejmuje pełne testy, dokumentację oraz 90-dniową gwarancję jakości."
+  },
+  "consultation": {
+    "title": "Analiza i planowanie",
+    "description": "Każdą współpracę rozpoczynamy od zrozumienia Twoich potrzeb, wyzwań i celów. Dzięki temu dostarczamy rozwiązania, które naprawdę odpowiadają na konkretne problemy biznesowe.",
+    "free": {
+      "title": "Bezpłatna konsultacja wstępna",
+      "price": "Bezpłatnie",
+      "features": [
+        "Godzinna sesja strategiczna",
+        "Poznanie Twoich wyzwań",
+        "Omówienie możliwych rozwiązań",
+        "Wstępne rekomendacje",
+        "Bez zobowiązań"
+      ],
+      "note": "Idealne na start i poznanie możliwości AI"
+    },
+    "technical": {
+      "title": "Ocena techniczna",
+      "price": "Wycena indywidualna",
+      "features": [
+        "Szczegółowa analiza systemu",
+        "Ocena aktualnego stanu",
+        "Zbieranie wymagań technicznych",
+        "Identyfikacja ryzyk i ograniczeń",
+        "Ocena wykonalności projektu"
+      ],
+      "note": "Dogłębne zrozumienie Twojego środowiska technologicznego"
+    },
+    "solution": {
+      "title": "Projektowanie rozwiązania",
+      "price": "Wycena indywidualna",
+      "features": [
+        "Szczegółowy zakres projektu",
+        "Plan architektury systemu",
+        "Rekomendacje technologiczne",
+        "Definicja etapów i harmonogramu",
+        "Szacowanie zasobów i kosztów"
+      ],
+      "note": "Kompletny plan realizacji projektu"
+    },
+    "poc": {
+      "title": "Proof of Concept (PoC)",
+      "price": "Wycena indywidualna",
+      "features": [
+        "Bezpieczna weryfikacja pomysłu",
+        "Działający prototyp",
+        "Prezentacja kluczowych funkcjonalności",
+        "Test wydajności",
+        "Przed pełnym wdrożeniem"
+      ],
+      "note": "Sprawdź nasz sposób pracy w praktyce"
+    }
+  },
+  "development": {
+    "title": "Modele rozliczeń",
+    "description": "Wybierz model współpracy najlepiej dopasowany do Twojego projektu i sposobu działania organizacji.",
+    "fixedPrice": {
+      "icon": "📋",
+      "title": "Projekty o stałej cenie",
+      "description": "Jasno określony zakres, rezultaty i gwarantowany efekt końcowy. Idealne dla projektów o stabilnych wymaganiach.",
+      "benefitsTitle": "Korzyści:",
+      "benefits": [
+        "Przewidywalny budżet i harmonogram",
+        "Dokładnie zdefiniowane rezultaty",
+        "Jedna umowa i faktura",
+        "Wliczona gwarancja jakości"
+      ],
+      "bestForTitle": "Najlepsze dla:",
+      "bestFor": "Rozwoju określonych funkcji, migracji systemów, projektów zgodności i wdrożeń produktów"
+    },
+    "timeAndMaterials": {
+      "icon": "🔄",
+      "title": "Time & Materials",
+      "description": "Elastyczny model dla projektów o zmieniającym się zakresie. Płacisz tylko za realnie wykonaną pracę.",
+      "benefitsTitle": "Korzyści:",
+      "benefits": [
+        "Pełna elastyczność w reagowaniu na zmiany",
+        "Stała informacja zwrotna i iteracje",
+        "Przejrzyste rozliczenia",
+        "Możliwość skalowania zespołu"
+      ],
+      "bestForTitle": "Najlepsze dla:",
+      "bestFor": "Projektów badawczo-rozwojowych, eksperymentów AI, ciągłego doskonalenia i rozwoju"
+    },
+    "retainer": {
+      "icon": "🤝",
+      "title": "Stała współpraca (retainer)",
+      "badge": "Najbardziej elastyczne",
+      "description": "Długofalowa współpraca z dedykowanym zespołem deweloperskim. Idealna dla firm stawiających na ciągły rozwój i innowacje.",
+      "benefitsTitle": "Korzyści:",
+      "benefits": [
+        "Dedykowana dostępność zespołu",
+        "Priorytetowe wsparcie",
+        "Preferencyjne stawki godzinowe",
+        "Udział w planowaniu strategicznym",
+        "Elastyczna liczba godzin miesięcznie"
+      ],
+      "bestForTitle": "Najlepsze dla:",
+      "bestFor": "Aplikacji SaaS, stałego rozwoju funkcjonalności, partnerstw technologicznych oraz utrzymania systemów"
+    }
+  },
+  "warranty": {
+    "title": "W cenie każdego projektu",
+    "item1": {
+      "icon": "✅",
+      "title": "Pełne testowanie",
+      "description": "Testy jednostkowe, integracyjne i akceptacyjne"
+    },
+    "item2": {
+      "icon": "📚",
+      "title": "Kompletna dokumentacja",
+      "description": "Dokumentacja techniczna, instrukcje użytkownika i dokumentacja API"
+    },
+    "item3": {
+      "icon": "🛡️",
+      "title": "90-dniowa gwarancja",
+      "description": "Poprawki błędów i rozwiązanie problemów bez dodatkowych kosztów"
+    },
+    "item4": {
+      "icon": "🚀",
+      "title": "Wsparcie wdrożeniowe",
+      "description": "Wdrożenie na środowisko produkcyjne i początkowy monitoring"
+    },
+    "item5": {
+      "icon": "🎓",
+      "title": "Przekazanie wiedzy",
+      "description": "Szkolenie zespołu i dokumentacja przekazania projektu"
+    },
+    "item6": {
+      "icon": "🔒",
+      "title": "Przegląd bezpieczeństwa",
+      "description": "Audyt bezpieczeństwa kodu i analiza podatności"
+    }
+  },
+  "value": {
+    "title": "Dlaczego nasz cennik jest konkurencyjny",
+    "item1": {
+      "title": "🇪🇺 Europejska jakość, polska cena",
+      "description": "Standard klasy enterprise w połączeniu z konkurencyjnymi stawkami Europy Środkowej. Oszczędzasz 30–40% w porównaniu z rynkami zachodnimi."
+    },
+    "item2": {
+      "title": "🤖 Tworzenie przyspieszone przez AI",
+      "description": "Wykorzystujemy narzędzia AI, aby skrócić czas realizacji o 30–40%, zachowując najwyższą jakość i precyzję kodu."
+    },
+    "item3": {
+      "title": "🎯 Zero ukrytych kosztów",
+      "description": "Przejrzyste ceny i jasno określone rezultaty. Płacisz za to, co rzeczywiście otrzymujesz – z realistycznym harmonogramem i uczciwymi zasadami."
+    },
+    "item4": {
+      "title": "💡 Wartość strategiczna",
+      "description": "Nie tylko programowanie – dostarczamy także doradztwo techniczne, planowanie architektury i długoterminowe wsparcie rozwoju."
+    }
+  },
+  "cta": {
+    "title": "Chcesz porozmawiać o swoim projekcie?",
+    "paragraph1": "Umów się na bezpłatną konsultację, aby otrzymać indywidualną wycenę dopasowaną do Twoich potrzeb.",
+    "paragraph2": "W ciągu 48 godzin od rozmowy przedstawimy szczegółową propozycję obejmującą harmonogram, zakres prac i przejrzystą wycenę."
+  }
+}

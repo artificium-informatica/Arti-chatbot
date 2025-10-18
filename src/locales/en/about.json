@@ -1,0 +1,113 @@
+{
+  "seo": {
+    "title": "About Artificium Informatica - AI Solutions Experts",
+    "description": "Learn about Artificium Informatica, a modern Polish software company specializing in custom AI applications and tailored software solutions.",
+    "keywords": "About Artificium Informatica, AI experts, Polish software company, AI development team, custom AI solutions",
+    "ogTitle": "About Artificium Informatica - AI Solutions Experts",
+    "ogDescription": "Modern Polish software company specializing in custom AI applications and tailored software solutions."
+  },
+  "hero": {
+    "title": "About Artificium Informatica - AI Solutions Experts",
+    "subtitle": "Who We Are"
+  },
+  "intro": {
+    "paragraph1Part1": "Artificium Informatica is a modern Polish software company that specializes in",
+    "paragraph1Part2": "custom AI applications",
+    "paragraph1Part3": "and tailored software solutions. Founded in 2024 by industry veteran Krzysztof Kućmierz, we're not just another software company – we're your AI-first development partner that understands both cutting-edge technology and real business needs.",
+    "paragraph2": "We help small and medium-sized companies turn technology into a real competitive advantage — making everyday operations faster, smarter, and more efficient."
+  },
+  "mission": {
+    "label": "Our mission:",
+    "text": "Empowering companies with smart, AI-driven software solutions that solve challenges and deliver real value."
+  },
+  "different": {
+    "title": "What Makes Us Different",
+    "aiFirst": {
+      "title": "🤖 AI-First Approach",
+      "intro": "We don't just add AI as an afterthought – we architect solutions with artificial intelligence at their core. Our expertise includes:",
+      "item1": "LLM-based automated workflows",
+      "item1Detail": "that streamline operations",
+      "item2": "Data analysis and predictive analytics",
+      "item2Detail": "for better decision-making",
+      "item3": "OpenAI API integration",
+      "item3Detail": "and custom model implementations",
+      "item4": "Custom AI-powered Virtual Assistants",
+      "item4Detail": "that understand your business context",
+      "item5": "Machine Learning & Deep Learning",
+      "item5Detail": "(Google Certified ML Engineer)"
+    },
+    "businessFocused": {
+      "title": "🎯 Business-Focused Innovation",
+      "intro": "Every AI solution we build is designed to solve real business problems:",
+      "item1": "Automated audit documentation",
+      "item1Detail": "that exceeds compliance standards",
+      "item2": "Intelligent risk detection",
+      "item2Detail": "in IT environments",
+      "item3": "Scalable SaaS Applications",
+      "item3Detail": "with built-in AI workflows",
+      "item4": "Custom software that learns",
+      "item4Detail": "and adapts to your business needs"
+    }
+  },
+  "whyChoose": {
+    "title": "Why Customers Choose Us",
+    "uniqueValue": {
+      "title": "Unique Value Propositions",
+      "item1Label": "Intel-Grade Quality:",
+      "item1": "20+ years of enterprise-level development standards and proven methodologies",
+      "item2Label": "AI-First Architecture:",
+      "item2": "Not retrofitting AI, but building with artificial intelligence at the core",
+      "item3Label": "Rapid Delivery:",
+      "item3": "AI-assisted development accelerates time-to-market by 30-40%",
+      "item4Label": "Complete Security:",
+      "item4": "If required solutions operate within client environments with zero data exposure",
+      "item5Label": "Polish Advantage:",
+      "item5": "European data protection standards, competitive pricing, and cultural alignment",
+      "item6Label": "Google Certified Expertise:",
+      "item6": "Official ML Engineer certification ensures cutting-edge AI implementation"
+    },
+    "competitive": {
+      "title": "Competitive Differentiators",
+      "item1Label": "Enterprise Heritage:",
+      "item1": "Fortune 500 experience with startup agility",
+      "item2Label": "Open Source Leadership:",
+      "item2": "Active community contributor with 14+ public projects",
+      "item3Label": "Strategic Partnerships:",
+      "item3": "Extended capabilities through EXPinIT and technology alliances",
+      "item4Label": "Transparent Pricing:",
+      "item4": "No hidden costs, clear deliverables, honest timelines"
+    }
+  },
+  "track": {
+    "title": "Our Track Record in Numbers",
+    "experience": {
+      "number": "20+",
+      "label": "Years of Combined Enterprise Experience"
+    },
+    "delivery": {
+      "number": "100%",
+      "label": "On-time Delivery Rate"
+    },
+    "savings": {
+      "number": "€100K+",
+      "label": "Potential Cost Savings per Audit Project"
+    }
+  },
+  "industries": {
+    "title": "Industries We Serve",
+    "it": {
+      "title": "Information Technology",
+      "description": "Advanced software solutions, automation tools, and AI-powered systems for IT companies looking to innovate and streamline operations."
+    },
+    "publishing": {
+      "title": "Publishing & Media",
+      "description": "Content management systems, automated workflows, and AI-powered tools that transform how content is created, managed, and distributed."
+    },
+    "insurance": {
+      "title": "Insurance & Pharmaceutical",
+      "description": "Automated audit solutions for IT environments that efficiently ensure compliance and enhance risk management."
+    },
+    "readyExpandLabel": "Ready to expand:",
+    "readyExpand": "We're always excited to bring our AI expertise to new industries and unique challenges."
+  }
+}

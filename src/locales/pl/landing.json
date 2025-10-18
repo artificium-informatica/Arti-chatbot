@@ -1,0 +1,123 @@
+{
+  "seo": {
+    "title": "Artificium Informatica - Rozwiązania AI dla rozwijających się firm",
+    "description": "Niestandardowe chatboty AI, automatyzacja przepływu pracy i analiza danych dla małych i średnich firm. Przekształć swoją działalność dzięki inteligentnej sztucznej inteligencji.",
+    "keywords": "chatbot AI, automatyzacja biznesu, niestandardowa sztuczna inteligencja, technologia MŚP, inteligentni asystenci, automatyzacja przepływu pracy",
+    "ogTitle": "Artificium Informatica - Rozwiązania AI dla rozwijających się firm",
+    "ogDescription": "Tworzymy inteligentne chatboty i niestandardowe aplikacje AI, które automatyzują powtarzalne zadania i odkrywają informacje z Twoich danych."
+  },
+  "hero": {
+    "headline": "Rozwiązania AI które rozwiną twoją firmę",
+    "subheadline": "Tworzymy inteligentne aplikacje AI: chatboty, automatyzacje i agentów. Automatyzują rutynowe zadania, przyspieszają obsługę klienta i odkrywają nowe możliwości w danych — abyś mógł skupić się na tym, co naprawdę ważne.",
+    "ctaPrimary": "Umów bezpłatną konsultację →",
+    "ctaSecondary": "Zobacz, jak to działa ↓"
+  },
+  "value": {
+    "sectionTitle": "Dlaczego warto wybrać Artificium Informatica",
+    "card1": {
+      "icon": "🎯",
+      "title": "AI skupione na biznesie",
+      "description": "Nie tworzymy AI dla samej technologii — rozwiązujemy konkretne problemy biznesowe. Każdy projekt dopasowujemy do Twoich procesów i celów."
+    },
+    "card2": {
+      "icon": "⚡",
+      "title": "Szybkie wdrożenie",
+      "description": "Od prototypu do produkcji w kilka tygodni, a nie miesięcy. Dzięki podejściu agile zobaczysz efekty szybciej niż myślisz."
+    },
+    "card3": {
+      "icon": "🔍",
+      "title": "Zaufanie i doświadczenie",
+      "description": "Oparte na doświadczeniu, potwierdzone wynikami. Dwie dekady innowacji, na których możesz polegać."
+    },
+    "card4": {
+      "icon": "🛡️",
+      "title": "Dla małych i średnich firm",
+      "description": "Technologia klasy enterprise w zasięgu MŚP. Specjalizujemy się w rozwiązaniach, które rosną razem z Twoją firmą."
+    }
+  },
+  "services": {
+    "sectionTitle": "Co tworzymy dla Ciebie",
+    "service1": {
+      "icon": "💬",
+      "title": "Inteligentne chatboty i asystenci AI",
+      "description": "Dedykowane chatboty konwersacyjne, które obsługują klientów, automatyzują wsparcie i prowadzą użytkowników 24/7.",
+      "idealFor": "Idealne dla: asystenta na stronie firmowej, obsługi klienta, wewnętrznych helpdesków"
+    },
+    "service2": {
+      "icon": "🤖",
+      "title": "Automatyzacja procesów",
+      "description": "Narzędzia oparte na AI, które eliminują powtarzalne zadania — od przetwarzania dokumentów po raportowanie i wprowadzanie danych.",
+      "idealFor": "Idealne dla: działów operacyjnych, HR i finansów"
+    },
+    "service3": {
+      "icon": "📊",
+      "title": "Analityka danych i insighty",
+      "description": "Przekształć surowe dane w praktyczne wnioski biznesowe dzięki spersonalizowanym dashboardom, modelom predykcyjnym i narzędziom wizualizacji.",
+      "idealFor": "Idealne dla: kadry zarządzającej, marketingu i sprzedaży"
+    },
+    "service4": {
+      "icon": "☁️",
+      "title": "Wdrożenie i skalowanie w chmurze",
+      "description": "Bezpieczna, skalowalna infrastruktura chmurowa w oparciu o nowoczesne technologie serverless (Google Cloud, AWS, Azure).",
+      "idealFor": "Idealne dla: firm poszukujących niezawodnego i ekonomicznego hostingu"
+    }
+  },
+  "socialProof": {
+    "sectionTitle": "Zaufali nam innowacyjni przedsiębiorcy",
+    "case1": {
+      "metric": "30%",
+      "title": "Lepsza interakcja z klientami online",
+      "description": "Dzięki chatbotowi Arti użytkownicy strony szybciej znajdują potrzebne informacje — skrócenie czasu wyszukiwania o 30% i większe zaangażowanie odwiedzających.",
+      "industry": "Branża: usługi"
+    },
+    "case2": {
+      "metric": "5 dni → 120 min",
+      "title": "Automatyzacja dokumentacji audytowej",
+      "description": "Duży dział IT może jednym kliknięciem generować aktualną dokumentację audytową, oszczędzając ponad 100 godzin rocznie.",
+      "industry": "Branża: produkcja"
+    },
+    "testimonial": {
+      "quote": "Świetne wyczucie moich potrzeb jako klienta, podejście agile, szybka reakcja na zmiany i niezwykle otwarty umysł...",
+      "author": "— Stanisław, CIO"
+    }
+  },
+  "about": {
+    "sectionTitle": "O Artificium Informatica",
+    "paragraph1": "Jesteśmy firmą programistyczną z podejściem AI-first, specjalizującą się w praktycznych, biznesowych rozwiązaniach dla małych i średnich przedsiębiorstw.",
+    "paragraph2": "Powstaliśmy z misją udostępnienia zaawansowanej sztucznej inteligencji firmom w fazie wzrostu. Łączymy głęboką wiedzę techniczną z realnym zrozumieniem potrzeb operacyjnych. Bez pustych haseł i nadmiernej złożoności — tylko inteligentne narzędzia, które naprawdę działają.",
+    "founderCaption": "Krzysztof Kućmierz – Założyciel"
+  },
+  "process": {
+    "sectionTitle": "Jak wygląda współpraca",
+    "step1": {
+      "number": "1",
+      "icon": "🔍",
+      "title": "Analiza i konsultacja",
+      "description": "Zaczynamy od rozmowy, aby dokładnie zrozumieć Twój biznes, wyzwania i cele. Bez sprzedażowego tonu — po prostu słuchamy."
+    },
+    "step2": {
+      "number": "2",
+      "icon": "🎨",
+      "title": "Prototyp i projekt",
+      "description": "Szybkie prototypowanie rozwiązania. Otrzymasz działający model i możliwość przekazania opinii przed pełnym wdrożeniem."
+    },
+    "step3": {
+      "number": "3",
+      "icon": "🚀",
+      "title": "Budowa i wdrożenie",
+      "description": "Zwinny rozwój z regularnymi spotkaniami i testami. Uruchamiamy rozwiązanie produkcyjnie z pełną dokumentacją i wsparciem."
+    }
+  },
+  "finalCta": {
+    "title": "Gotowy, by zacząć?",
+    "description": "Porozmawiajmy o tym, jak AI może odmienić działanie Twojej firmy. Umów bezpłatną konsultację online — bez zobowiązań, po prostu konkretna rozmowa.",
+    "buttonPrimary": "Umów bezpłatną konsultację →",
+    "buttonSecondary": "Napisz do nas",
+    "linksText": "Lub sprawdź nasze",
+    "products": "Produkty",
+    "services": "Usługi",
+    "pricing": "Cennik",
+    "contact": "Kontakt",
+    "pages": "strony"
+  }
+}

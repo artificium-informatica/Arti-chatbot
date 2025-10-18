@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Header from './components/Header';
 import ChatArea from './components/ChatArea';
 import MessageInput from './components/MessageInput';
@@ -31,7 +32,33 @@ const ChatLayout = () => (
   </ModelSelectionProvider>
 );
 
-function App() {
+// Root redirect component for language detection
+function RootRedirect() {
+  const { i18n } = useTranslation();
+  const savedLocale = localStorage.getItem('user-locale');
+  const browserLang = navigator.language.toLowerCase();
+  
+  let targetLocale = 'en';
+  
+  if (savedLocale && ['en', 'pl'].includes(savedLocale)) {
+    targetLocale = savedLocale;
+  } else if (browserLang.startsWith('pl')) {
+    targetLocale = 'pl';
+  }
+  
+  localStorage.setItem('user-locale', targetLocale);
+  i18n.changeLanguage(targetLocale);
+  
+  return <Navigate to={`/${targetLocale}/`} replace />;
+}
+
+// Localized app wrapper
+interface LocalizedAppProps {
+  locale: string;
+}
+
+function LocalizedApp({ locale }: LocalizedAppProps) {
+  const { i18n } = useTranslation();
   const location = useLocation();
   
   // Check if static pages are enabled
@@ -40,12 +67,21 @@ function App() {
   // Get configurable chat route (defaults to '/')
   const chatRoute = import.meta.env.VITE_CHAT_ROUTE || '/';
 
+  // Update language and document attributes
+  useEffect(() => {
+    if (i18n.language !== locale) {
+      i18n.changeLanguage(locale);
+      localStorage.setItem('user-locale', locale);
+    }
+    document.documentElement.lang = locale;
+  }, [locale, i18n]);
+
   // Update SEO based on current route
   useEffect(() => {
     const path = location.pathname;
     
     // Update meta tags for home/landing page
-    if (path === '/' && chatRoute !== '/') {
+    if (path.endsWith('/') && chatRoute !== '/') {
       updatePageMeta({
         title: pageSEO.home.title,
         description: pageSEO.home.description,
@@ -64,7 +100,7 @@ function App() {
     return <ChatLayout />;
   }
 
-  // Render routes
+  // Render routes for this locale
   return (
     <Routes>
       {/* Chat route (configurable, defaults to '/') */}
@@ -82,6 +118,18 @@ function App() {
       
       {/* 404 Fallback - redirect to chat route */}
       <Route path="*" element={<Navigate to={chatRoute} replace />} />
+    </Routes>
+  );
+}
+
+function App() {
+  // Render locale-based routes
+  return (
+    <Routes>
+      <Route path="/en/*" element={<LocalizedApp locale="en" />} />
+      <Route path="/pl/*" element={<LocalizedApp locale="pl" />} />
+      <Route path="/" element={<RootRedirect />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -18,35 +18,46 @@
 
 ## Main Pages
 
-- [Home](https://artificiuminformatica.pl/): Interactive AI chatbot (Arti) for customer engagement and business inquiries
-- [About Us](https://artificiuminformatica.pl/about): Company background, AI expertise, team experience, and what makes us different
-- [Services](https://artificiuminformatica.pl/services): AI Solutions, Custom Development, SaaS Applications, Enterprise Systems, and Technical Consulting
-- [Products](https://artificiuminformatica.pl/products): Arti AI Virtual Assistant, Java Audit System, Network Infrastructure Audit
-- [Pricing](https://artificiuminformatica.pl/pricing): Transparent pricing models, consultation packages (free and paid), and development rates
-- [Contact](https://artificiuminformatica.pl/contact): Email contact and consultation booking via cal.com
+Available in English (EN) and Polish (PL):
+
+### English Pages
+- [Home](https://artificiuminformatica.pl/en/): Artificium Informatica - AI Solutions for Growing Businesses
+- [About Us](https://artificiuminformatica.pl/en/about): Company background, AI expertise, team experience, and what makes us different
+- [Services](https://artificiuminformatica.pl/en/services): AI Solutions, Custom Development, SaaS Applications, Enterprise Systems, and Technical Consulting
+- [Products](https://artificiuminformatica.pl/en/products): Arti AI Virtual Assistant, Java Audit System, Network Infrastructure Audit
+- [Pricing](https://artificiuminformatica.pl/en/pricing): Transparent pricing models, consultation packages (free and paid), and development rates
+- [Contact](https://artificiuminformatica.pl/en/contact): Email contact and consultation booking via cal.com
+
+### Polish Pages
+- [Strona główna](https://artificiuminformatica.pl/pl/): Artificium Informatica - Roziwązania AI które rozwiną twoją firmę
+- [O nas](https://artificiuminformatica.pl/pl/about): Historia firmy, ekspertyza AI, doświadczenie zespołu i co nas wyróżnia
+- [Usługi](https://artificiuminformatica.pl/pl/services): Rozwiązania AI, dedykowane rozwiązania, Aplikacje SaaS, Systemy korporacyjne i Konsulting
+- [Produkty](https://artificiuminformatica.pl/pl/products): Asystent AI Arti, System audytu Java, Audyt infrastruktury sieciowej
+- [Cennik](https://artificiuminformatica.pl/pl/pricing): Przejrzyste modele cenowe, pakiety konsultacyjne (bezpłatne i płatne) oraz stawki programistów
+- [Kontakt](https://artificiuminformatica.pl/pl/contact): Kontakt e-mail i rezerwacja konsultacji przez cal.com
 
 ## Products
 
-- [Arti AI-Powered Virtual Assistant](https://artificiuminformatica.pl/products): Fully customizable chatbot for small business with custom domain knowledge, RAG technology, multi-language support, and seamless website integration
-- [Java Audit System](https://artificiuminformatica.pl/products): Java licence auditing suite for mid-size and large IT environments (Joint partnership with ExpertsinIT)
-- [Network Audit System](https://artificiuminformatica.pl/products): Technical documentation and audit tool for mid-size/large computer networks (Joint partnership with ExpertsinIT)
+- [Arti AI-Powered Virtual Assistant](https://artificiuminformatica.pl/en/products): Fully customizable chatbot for small business with custom domain knowledge, RAG technology, multi-language support, and seamless website integration
+- [Java Audit System](https://artificiuminformatica.pl/en/products): Java licence auditing suite for mid-size and large IT environments (Joint partnership with ExpertsinIT)
+- [Network Audit System](https://artificiuminformatica.pl/en/products): Technical documentation and audit tool for mid-size/large computer networks (Joint partnership with ExpertsinIT)
 
 ## Services Offered
 
-- [AI Solutions & Custom Development](https://artificiuminformatica.pl/services): Virtual Assistants, automation workflows, predictive analytics, conversational AI for websites
-- [SaaS Applications](https://artificiuminformatica.pl/services): Scalable cloud solutions with integrated AI capabilities on Google Cloud Platform
-- [Enterprise Applications](https://artificiuminformatica.pl/services): Business-critical systems that grow with your company
-- [Technical Consulting](https://artificiuminformatica.pl/services): AI transformation strategy, cloud infrastructure, and IT audit solutions
+- [AI Solutions & Custom Development](https://artificiuminformatica.pl/en/services): Virtual Assistants, automation workflows, predictive analytics, conversational AI for websites
+- [SaaS Applications](https://artificiuminformatica.pl/en/services): Scalable cloud solutions with integrated AI capabilities on Google Cloud Platform
+- [Enterprise Applications](https://artificiuminformatica.pl/en/services): Business-critical systems that grow with your company
+- [Technical Consulting](https://artificiuminformatica.pl/en/services): AI transformation strategy, cloud infrastructure, and IT audit solutions
 
 ## Pricing Information
 
-- [Free Initial Consultation](https://artificiuminformatica.pl/pricing): 1-hour strategy session to understand challenges and discuss AI solutions
-- [Discovery Package](https://artificiuminformatica.pl/pricing): detailed technical analysis, architecture recommendations, and project roadmap (4-8 hours) - contact for quote
-- [Development Services](https://artificiuminformatica.pl/pricing): custom AI applications, with enterprise solutions requiring custom quotes - contact for quote
+- [Free Initial Consultation](https://artificiuminformatica.pl/en/pricing): 1-hour strategy session to understand challenges and discuss AI solutions
+- [Discovery Package](https://artificiuminformatica.pl/en/pricing): detailed technical analysis, architecture recommendations, and project roadmap (4-8 hours) - contact for quote
+- [Development Services](https://artificiuminformatica.pl/en/pricing): custom AI applications, with enterprise solutions requiring custom quotes - contact for quote
 
 ## Optional
 
-- [Company Information](https://artificiuminformatica.pl/about): Founded 2024, located at Sportowa 26, Banino, 80-297, Poland
+- [Company Information](https://artificiuminformatica.pl/en/about): Founded 2024, located at Sportowa 26, Banino, 80-297, Poland
 - [LinkedIn Company Page](https://www.linkedin.com/company/artificium-informatica): Official company profile and updates
-- [Founder LinkedIn](https://www.linkedin.com/in/krzysztofkucmierz/): Krzysztof Kućmierz - 18+ years of software development experience
+- [Founder LinkedIn](https://www.linkedin.com/in/krzysztofkucmierz/): Krzysztof Kućmierz - 20+ years of software development experience
 - [GitHub](https://github.com/krzysztofkucmierz): Open source projects and technical contributions

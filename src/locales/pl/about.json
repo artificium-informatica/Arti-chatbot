@@ -1,0 +1,113 @@
+{
+  "seo": {
+    "title": "O Artificium Informatica – Eksperci od rozwiązań AI",
+    "description": "Poznaj Artificium Informatica – nowoczesną polską firmę programistyczną, specjalizującą się w dedykowanych aplikacjach AI i oprogramowaniu tworzonym na miarę potrzeb biznesu.",
+    "keywords": "Artificium Informatica, eksperci AI, polska firma programistyczna, zespół AI, dedykowane rozwiązania AI",
+    "ogTitle": "O Artificium Informatica – Eksperci od rozwiązań AI",
+    "ogDescription": "Nowoczesna polska firma tworząca aplikacje AI i dopasowane rozwiązania programowe."
+  },
+  "hero": {
+    "title": "O Artificium Informatica – Eksperci od rozwiązań AI",
+    "subtitle": "Kim jesteśmy"
+  },
+  "intro": {
+    "paragraph1Part1": "Artificium Informatica to nowoczesna polska firma programistyczna, specjalizująca się w",
+    "paragraph1Part2": "dedykowanych aplikacjach opartych na sztucznej inteligencji",
+    "paragraph1Part3": "oraz rozwiązaniach programowych tworzonych na miarę. Założona w 2024 roku przez doświadczonego eksperta Krzysztofa Kućmierza, nie jesteśmy kolejną firmą IT – jesteśmy Twoim partnerem technologicznym, który stawia AI w centrum rozwiązań i rozumie zarówno nowoczesne technologie, jak i realne potrzeby biznesu.",
+    "paragraph2": "Pomagamy małym i średnim firmom przekuć technologię w prawdziwą przewagę konkurencyjną — przyspieszając codzienną pracę, automatyzując procesy i zwiększając efektywność działania."
+  },
+  "mission": {
+    "label": "Nasza misja:",
+    "text": "Wzmacniamy firmy inteligentnymi rozwiązaniami programowymi opartymi na AI, które realnie rozwiązują problemy i przynoszą mierzalną wartość."
+  },
+  "different": {
+    "title": "Co nas wyróżnia",
+    "aiFirst": {
+      "title": "🤖 Podejście AI-First",
+      "intro": "AI nie jest dla nas dodatkiem – projektujemy rozwiązania z myślą o sztucznej inteligencji jako fundamencie. Nasze doświadczenie obejmuje:",
+      "item1": "Zautomatyzowane procesy oparte na modelach LLM",
+      "item1Detail": "które usprawniają codzienną pracę",
+      "item2": "Analizę danych i modele predykcyjne",
+      "item2Detail": "umożliwiające lepsze decyzje biznesowe",
+      "item3": "Integracje z OpenAI API",
+      "item3Detail": "oraz tworzenie dedykowanych modeli",
+      "item4": "Wirtualnych Asystentów zasilanych AI",
+      "item4Detail": "które rozumieją kontekst Twojej firmy",
+      "item5": "Uczenie maszynowe i głębokie uczenie",
+      "item5Detail": "(Certyfikowany Inżynier ML Google)"
+    },
+    "businessFocused": {
+      "title": "🎯 Innowacje skupione na biznesie",
+      "intro": "Każde rozwiązanie AI, które tworzymy, powstaje po to, by rozwiązywać konkretne problemy biznesowe:",
+      "item1": "Zautomatyzowana dokumentacja audytowa",
+      "item1Detail": "która przekracza wymagania zgodności",
+      "item2": "Inteligentne wykrywanie ryzyka",
+      "item2Detail": "w środowiskach IT",
+      "item3": "Skalowalne aplikacje SaaS",
+      "item3Detail": "z wbudowanymi procesami AI",
+      "item4": "Oprogramowanie, które się uczy",
+      "item4Detail": "i dopasowuje do Twoich potrzeb biznesowych"
+    }
+  },
+  "whyChoose": {
+    "title": "Dlaczego klienci wybierają nas",
+    "uniqueValue": {
+      "title": "Nasze unikalne atuty",
+      "item1Label": "Jakość klasy enterprise:",
+      "item1": "Ponad 20 lat doświadczenia w projektach klasy korporacyjnej i sprawdzone metodyki pracy",
+      "item2Label": "Architektura AI-First:",
+      "item2": "Tworzymy rozwiązania oparte na AI od podstaw – nie dodajemy jej później",
+      "item3Label": "Szybkie wdrożenie:",
+      "item3": "Wsparcie AI przyspiesza czas realizacji projektów o 30–40%",
+      "item4Label": "Pełne bezpieczeństwo:",
+      "item4": "Na życzenie projekty działają w środowisku klienta – bez ujawniania danych",
+      "item5Label": "Polska przewaga:",
+      "item5": "Europejskie standardy ochrony danych, konkurencyjne ceny i zrozumienie lokalnego kontekstu",
+      "item6Label": "Certyfikowana ekspertyza Google:",
+      "item6": "Oficjalny certyfikat ML Engineer gwarantuje najnowsze podejście do AI"
+    },
+    "competitive": {
+      "title": "Nasze przewagi konkurencyjne",
+      "item1Label": "Doświadczenie enterprise:",
+      "item1": "Wiedza z projektów Fortune 500 połączona ze zwinnością startupu",
+      "item2Label": "Liderstwo open source:",
+      "item2": "Aktywny wkład w społeczność – ponad 14 publicznych projektów",
+      "item3Label": "Partnerstwa strategiczne:",
+      "item3": "Rozszerzone możliwości dzięki współpracy z EXPinIT i partnerami technologicznymi",
+      "item4Label": "Przejrzyste ceny:",
+      "item4": "Zero ukrytych kosztów, jasne założenia, uczciwe terminy"
+    }
+  },
+  "track": {
+    "title": "Nasze wyniki w liczbach",
+    "experience": {
+      "number": "20+",
+      "label": "Lat łącznego doświadczenia w projektach enterprise"
+    },
+    "delivery": {
+      "number": "100%",
+      "label": "Terminowość realizacji projektów"
+    },
+    "savings": {
+      "number": "€100K+",
+      "label": "Potencjalne oszczędności w pojedynczym projekcie audytowym"
+    }
+  },
+  "industries": {
+    "title": "Branże, z którymi współpracujemy",
+    "it": {
+      "title": "Technologie informatyczne",
+      "description": "Zaawansowane oprogramowanie, narzędzia automatyzacji i systemy oparte na AI dla firm IT, które chcą przyspieszyć innowacje i usprawnić procesy."
+    },
+    "publishing": {
+      "title": "Wydawnictwa i media",
+      "description": "Systemy zarządzania treścią, automatyczne przepływy pracy i narzędzia AI, które zmieniają sposób tworzenia, zarządzania i dystrybucji treści."
+    },
+    "insurance": {
+      "title": "Ubezpieczenia i farmacja",
+      "description": "Zautomatyzowane rozwiązania audytowe dla środowisk IT, które pomagają zachować zgodność i zwiększyć skuteczność zarządzania ryzykiem."
+    },
+    "readyExpandLabel": "Gotowi na nowe wyzwania:",
+    "readyExpand": "Z entuzjazmem podejmujemy się projektów w nowych branżach i wyjątkowych obszarach zastosowań AI."
+  }
+}

@@ -2,46 +2,67 @@
 
 ## Overview
 
-This document outlines the design for a single-page React + TypeScript AI-powered Virtual Assistant application that integrates with external LLM providers (starting with HuggingFace). The application provides a clean, responsive interface for real-time conversations with AI models.
+This document outlines the complete design for a React + TypeScript AI-powered Virtual Assistant application with multilingual support, static marketing pages, SEO optimization, and multi-provider LLM integration (HuggingFace, OpenAI, with Anthropic infrastructure ready). The application provides a responsive interface for real-time AI conversations, supplemented by informational pages and configurable contact options.
 
 ## Architecture
 
 ### High-Level Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Frontend (React)                     │
-├─────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐  │
-│  │   Header    │  │  Chat Area  │  │  Input Area     │  │
-│  │ Component   │  │ Component   │  │  + Model Select │  │
-│  └─────────────┘  └─────────────┘  └─────────────────┘  │
-│                                                         │
-│  ┌───────────────────┐  ┌─────────────────────────────┐  │
-│  │ Message Store     │  │ Model Selection Store       │  │
-│  │ (Context)         │  │ (Context)                   │  │
-│  └───────────────────┘  └─────────────────────────────┘  │
-│                                                         │
-│  ┌─────────────────────────────────────────────────────┐  │
-│  │   SessionStorage Service (Messages + Models)        │  │
-│  └─────────────────────────────────────────────────────┘  │
-├─────────────────────────────────────────────────────────┤
-│         HTTP Client → Netlify Functions (+ Model)       │
-└─────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│                    Frontend (React + i18n)                      │
+├─────────────────────────────────────────────────────────────────┤
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  React Router (Browser History)                          │   │
+│  │  ├── /{lang}/ (Landing or Chat)                          │   │
+│  │  ├── /{lang}/about, /services, /products, etc.           │   │
+│  │  └── Language detection & routing                        │   │
+│  └──────────────────────────────────────────────────────────┘   │
+│                                                                 │
+│  Chat Interface          │  Static Pages (i18n)                │
+│  ┌────────────────┐      │  ┌──────────────────────┐           │
+│  │ Header + Nav   │      │  │ PageLayout           │           │
+│  │ ChatArea       │      │  │ ├── DesktopNav       │           │
+│  │ MessageInput   │      │  │ ├── HamburgerMenu    │           │
+│  │ ModelSelector  │      │  │ ├── LanguageSwitcher │           │
+│  │ SocialBar      │      │  │ └── SEO Meta Tags    │           │
+│  │ Footer         │      │  └──────────────────────┘           │
+│  └────────────────┘      │                                     │
+│                                                                 │
+│  ┌──────────────────┐  ┌────────────────────────────────────┐  │
+│  │ Message Context  │  │ Model Selection Context            │  │
+│  │ (Chat State)     │  │ (LLM State)                        │  │
+│  └──────────────────┘  └────────────────────────────────────┘  │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │   SessionStorage (Messages + Models + i18n locale)      │   │
+│  └─────────────────────────────────────────────────────────┘   │
+├─────────────────────────────────────────────────────────────────┤
+│         HTTP Client → Netlify Functions (+ Model + Provider)    │
+└─────────────────────────────────────────────────────────────────┘
                               │
                               ▼
-                 ┌───────────────────────────┐
-                 │    Netlify Functions      │
-                 │  ┌─────────────────────┐  │
-                 │  │ @huggingface/       │  │
-                 │  │ inference Client    │  │
-                 │  └─────────────────────┘  │
-                 └───────────────────────────┘
+                 ┌───────────────────────────────┐
+                 │    Netlify Functions          │
+                 │  ┌─────────────────────────┐  │
+                 │  │ Provider Factory        │  │
+                 │  │ ├── HuggingFace         │  │
+                 │  │ ├── OpenAI              │  │
+                 │  │ └── Anthropic (planned) │  │
+                 │  └─────────────────────────┘  │
+                 │  ┌─────────────────────────┐  │
+                 │  │ API Throttler (FIFO)    │  │
+                 │  │ RAG Utils (optional)    │  │
+                 │  └─────────────────────────┘  │
+                 └───────────────────────────────┘
                               │
                               ▼
-                   ┌─────────────────────┐
-                   │   HuggingFace API   │
-                   └─────────────────────┘
+         ┌──────────────────────────────────────────┐
+         │   LLM Provider APIs                      │
+         │   ├── HuggingFace Inference API          │
+         │   ├── OpenAI API                         │
+         │   └── Anthropic API (Phase 3)            │
+         └──────────────────────────────────────────┘
 ```
 
 ### Technology Stack
@@ -51,9 +72,12 @@ This document outlines the design for a single-page React + TypeScript AI-powere
 - **Language**: TypeScript
 - **Build Tool**: Vite
 - **Styling**: CSS with responsive design
+- **Routing**: React Router DOM v7 (browser history mode)
+- **i18n**: react-i18next with namespace support
 - **State Management**: React Context API
-- **Storage**: Browser sessionStorage
+- **Storage**: Browser sessionStorage + localStorage (locale)
 - **Icons**: React Icons
+- **Markdown**: react-markdown (for messages and content)
 - **Linting**: ESLint
 
 #### Backend
@@ -159,6 +183,77 @@ This document outlines the design for a single-page React + TypeScript AI-powere
 - **Key Features**:
   - Error message display
   - User dismissal capability
+
+### 11. SocialBar Component (`src/components/SocialBar.tsx`)
+- **Responsibility**: Social media and contact icons bar
+- **Key Features**:
+  - Configurable icon selection via `VITE_SOCIAL_ICONS_ORDER` (max 4 icons)
+  - Supports: phone, email, video booking, Facebook, Instagram, LinkedIn
+  - Responsive design with hover effects
+  - Environment-driven contact information
+  - Automatic invalid icon filtering
+
+### 12. NavigationMenu Component (`src/components/NavigationMenu.tsx`)
+- **Responsibility**: Mobile hamburger navigation menu
+- **Key Features**:
+  - Slide-out menu for mobile devices
+  - Language switcher integration
+  - Links to static pages (About, Services, Products, Pricing, Contact)
+  - Configurable visibility via `VITE_ENABLE_NAVIGATION_MENU`
+
+### 13. DesktopNavigation Component (`src/components/DesktopNavigation.tsx`)
+- **Responsibility**: Desktop navigation bar
+- **Key Features**:
+  - Horizontal menu for desktop viewports
+  - Language switcher integration
+  - Links to all static pages
+  - Active route highlighting
+
+### 14. HamburgerButton Component (`src/components/HamburgerButton.tsx`)
+- **Responsibility**: Mobile menu toggle button
+- **Key Features**:
+  - Animated hamburger icon
+  - Open/close state transitions
+  - Accessible button with aria-label
+
+### 15. LanguageSwitcher Component (`src/components/LanguageSwitcher.tsx`)
+- **Responsibility**: Language selection for static pages
+- **Key Features**:
+  - Toggle between English and Polish
+  - Persists selection to localStorage
+  - Updates i18next language context
+  - Route redirection on language change
+
+### 16. LegalInfoModal Component (`src/components/LegalInfoModal.tsx`)
+- **Responsibility**: Display legal information modal
+- **Key Features**:
+  - Bilingual content loading from `public/legal_info_{lang}.md`
+  - Markdown rendering
+  - Modal overlay with close button
+  - Triggered from Footer
+
+### 17. CTAButton Component (`src/components/CTAButton.tsx`)
+- **Responsibility**: Call-to-action button for static pages
+- **Key Features**:
+  - Styled primary action button
+  - Configurable text and onClick handler
+  - Responsive design
+
+### 18. FooterStatic Component (`src/components/FooterStatic.tsx`)
+- **Responsibility**: Footer for static pages
+- **Key Features**:
+  - Company branding
+  - Legal information modal trigger
+  - Bilingual support
+
+### 19-24. Page Components (`src/pages/`)
+- **LandingPage.tsx**: Home landing page with hero section
+- **AboutPage.tsx**: Company about page
+- **ServicesPage.tsx**: Services listing page
+- **ProductsPage.tsx**: Products page
+- **PricingPage.tsx**: Pricing information page
+- **ContactPage.tsx**: Contact information page
+- **PageLayout.tsx**: Wrapper component providing consistent layout, SEO meta tags, and navigation for all static pages
 
 ## Data Models
 
@@ -300,7 +395,28 @@ interface ModelSelectionState {
   - Centralized translation strings for chat components
   - Used by MessageInput, WelcomeMessage, EndMessage components
 
-### 5. RAG Service (`netlify/functions/utils/ragUtils.ts`)
+### 6. SEO Service (`src/services/seoService.ts`)
+- **Responsibility**: Dynamic SEO meta tag and structured data management
+- **Key Methods**:
+  - `updatePageMeta(meta: PageMeta)` - Updates document meta tags
+  - `companyInfo` - Structured data for organization schema
+- **Features**:
+  - Dynamic title, description, keywords updates
+  - Open Graph and Twitter Card meta tags
+  - JSON-LD structured data for search engines
+  - Canonical URL management
+  - Integrates with i18n for localized SEO content
+
+### 7. i18n Configuration (`src/i18n/config.ts`)
+- **Responsibility**: Internationalization setup for static pages
+- **Key Features**:
+  - react-i18next integration
+  - Browser language detection
+  - Namespace-based translations (common, landing, about, services, products, pricing, contact)
+  - Locale persistence in localStorage
+  - Fallback to English for missing translations
+
+### 8. RAG Service (`netlify/functions/utils/ragUtils.ts`)
 - **Responsibility**: Retrieval-Augmented Generation for enhanced AI responses
 - **Control**: Enabled via `ENABLE_RAG` environment variable in chat.ts
 - **Key Methods**:
@@ -507,6 +623,20 @@ VITE_MAX_MESSAGE_SIZE=1000
 VITE_CHAT_LANGUAGE=en
 VITE_CHATBOT_NAME=Arti
 VITE_CHAT_ROUTE=/  # Optional: change chat route (default: /)
+
+# Navigation & Static Pages
+VITE_ENABLE_NAVIGATION_MENU=true  # Show/hide hamburger menu
+VITE_ENABLE_STATIC_PAGES=true  # Enable About, Services, etc. pages
+
+# SocialBar Configuration
+VITE_SOCIAL_ICONS_ORDER=phone,email,video,linkedin  # Max 4 icons
+VITE_SOCIAL_PHONE=+48123456789
+VITE_SOCIAL_EMAIL=contact@artificiuminformatica.pl
+VITE_SOCIAL_EMAIL_SUBJECT=Customer Inquiry routed by Virtual Assistant
+VITE_SOCIAL_BOOK_VIDEO_URL=https://cal.com/username
+VITE_SOCIAL_FACEBOOK=https://facebook.com/page
+VITE_SOCIAL_INSTAGRAM=https://instagram.com/profile
+VITE_SOCIAL_LINKEDIN=https://linkedin.com/in/username
 ```
 
 ### Backend Environment Variables
@@ -547,6 +677,23 @@ THROTTLING_QUEUE_LENGTH=15
   - Controls welcome/end message files loaded (`assistant_start_message_{lang}.md`)
   - Controls UI translation strings in MessageInput and other components
   - Bilingual support: English and Polish
+  - Note: Static pages use separate i18n system via react-i18next
+
+#### Navigation & Static Pages Configuration
+- **VITE_ENABLE_NAVIGATION_MENU** (boolean, default: `true`): Show/hide hamburger navigation menu
+- **VITE_ENABLE_STATIC_PAGES** (boolean, default: `true`): Enable static pages (About, Services, Products, Pricing, Contact)
+  - When disabled, only chat interface is available
+
+#### SocialBar Configuration
+- **VITE_SOCIAL_ICONS_ORDER** (comma-separated, default: `phone,email,facebook,instagram`): Icon selection and order (max 4)
+  - Available icons: `phone`, `email`, `video`, `facebook`, `instagram`, `linkedin`
+- **VITE_SOCIAL_PHONE**: Phone number with country code
+- **VITE_SOCIAL_EMAIL**: Contact email address
+- **VITE_SOCIAL_EMAIL_SUBJECT**: Default email subject line
+- **VITE_SOCIAL_BOOK_VIDEO_URL**: Video call booking link (e.g., Cal.com)
+- **VITE_SOCIAL_FACEBOOK**: Facebook page URL
+- **VITE_SOCIAL_INSTAGRAM**: Instagram profile URL
+- **VITE_SOCIAL_LINKEDIN**: LinkedIn profile URL
 
 #### Chat Behavior Configuration
 - **CUSTOM_SYSTEM_PROMPT** (boolean, default: `true`): Enable custom system prompts with domain expertise
@@ -624,6 +771,20 @@ VITE_HUGGINGFACE_AVAILABLE_MODELS=Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Ll
 
 ### User Interaction Flow
 
+### Routing & Navigation
+1. **Root Access**: User lands at `/` → redirected to `/{lang}/` based on browser language or saved preference
+2. **Language Detection**: Checks localStorage → browser language → defaults to English
+3. **Route Structure**:
+   - `/{lang}/` - Landing page (if chat route configured differently) or Chat interface (default)
+   - `/{lang}/about` - About page
+   - `/{lang}/services` - Services page
+   - `/{lang}/products` - Products page
+   - `/{lang}/pricing` - Pricing page
+   - `/{lang}/contact` - Contact page
+   - Configurable chat route via `VITE_CHAT_ROUTE` (default: `/`)
+4. **Navigation Menu**: Hamburger menu (mobile) or desktop navigation bar for static pages
+5. **Language Switching**: LanguageSwitcher component updates locale and redirects to corresponding route
+
 ### Model Selection Process
 1. **Initial Load**: Default model from `VITE_DEFAULT_MODEL` auto-selected (supports provider prefix)
 2. **Model Selection**: User clicks dropdown to choose preferred LLM from any provider
@@ -692,14 +853,28 @@ VITE_HUGGINGFACE_AVAILABLE_MODELS=Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Ll
 - Input length validation
 - Error message sanitization
 
+## Implemented Features ✅
+
+1. **Multi-Provider LLM Support**: HuggingFace ✅, OpenAI ✅ (Anthropic infrastructure ready)
+2. **Bilingual Chat Interface**: English/Polish via `VITE_CHAT_LANGUAGE`
+3. **Multilingual Static Pages**: i18n with react-i18next (en/pl)
+4. **SocialBar**: Configurable contact icons (phone, email, video, social media)
+5. **Navigation**: Hamburger menu (mobile) + desktop navigation bar
+6. **Static Pages**: Landing, About, Services, Products, Pricing, Contact
+7. **SEO**: Dynamic meta tags, Open Graph, structured data, canonical URLs
+8. **Legal Info Modal**: Bilingual legal information display
+9. **RAG**: Optional context injection from vector store
+10. **API Throttling**: Configurable rate limiting with queue management
+11. **Browser History Routing**: Clean URLs without hash fragments
+
 ## Future Enhancements
-1. **Anthropic Provider**: Complete Phase 3 by implementing AnthropicProvider.ts - infrastructure ready ✅
+1. **Anthropic Provider**: Complete Phase 3 by implementing AnthropicProvider.ts
 2. **Export/Import**: Chat history export functionality
 3. **Themes**: Dark/light mode toggle
 4. **Voice Input**: Speech-to-text functionality
 5. **Cloud Storage**: Persistent chat history across sessions
-6. **Advanced RAG**: Expand vector store with larger document collections, semantic chunking strategies
-7. **Additional Languages**: Extend beyond English/Polish to support more languages
+6. **Advanced RAG**: Expand vector store with larger document collections
+7. **Additional Languages**: Extend beyond English/Polish
 
 
 
