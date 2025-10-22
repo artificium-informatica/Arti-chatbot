@@ -27,19 +27,6 @@ const ContactPage: React.FC = () => {
 
         <div className="cta-options">
           <div className="cta-option">
-            <div className="cta-icon">{t('cta.email.icon')}</div>
-            <h3>{t('cta.email.title')}</h3>
-            <p>
-              <a href={`mailto:${t('cta.email.value')}`}>
-                {t('cta.email.value')}
-              </a>
-            </p>
-            <p className="cta-option-note">
-              {t('cta.email.note')}
-            </p>
-          </div>
-
-          <div className="cta-option">
             <div className="cta-icon">{t('cta.booking.icon')}</div>
             <h3>{t('cta.booking.title')}</h3>
             <p>
@@ -56,6 +43,20 @@ const ContactPage: React.FC = () => {
               {t('cta.booking.note')}
             </p>
           </div>
+
+          <div className="cta-option">
+            <div className="cta-icon">{t('cta.email.icon')}</div>
+            <h3>{t('cta.email.title')}</h3>
+            <p>
+              <a href={`mailto:${t('cta.email.value')}`}>
+                {t('cta.email.value')}
+              </a>
+            </p>
+            <p className="cta-option-note">
+              {t('cta.email.note')}
+            </p>
+          </div>
+
         </div>
       </section>
 

@@ -15,6 +15,7 @@ interface PageMeta {
   ogDescription?: string;
   ogImage?: string;
   canonicalUrl?: string;
+  locale?: string;
 }
 
 interface SEOConfig {
@@ -69,7 +70,11 @@ export const updatePageMeta = (pageMeta: PageMeta): void => {
     ogDescription,
     ogImage,
     canonicalUrl,
+    locale,
   } = pageMeta;
+
+  // Determine the locale to use (fallback to default if not provided)
+  const pageLocale = locale || seoConfig.locale;
 
   // Update title
   document.title = title;
@@ -94,7 +99,7 @@ export const updatePageMeta = (pageMeta: PageMeta): void => {
   updateMetaTag('property', 'og:url', canonical);
   updateMetaTag('property', 'og:type', 'website');
   updateMetaTag('property', 'og:site_name', seoConfig.siteName);
-  updateMetaTag('property', 'og:locale', seoConfig.locale);
+  updateMetaTag('property', 'og:locale', pageLocale);
 
   // Twitter Card tags
   updateMetaTag('name', 'twitter:card', 'summary_large_image');

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Header from '../components/Header';
 import SocialBar from '../components/SocialBar';
 import FooterStatic from '../components/FooterStatic';
@@ -24,9 +25,14 @@ const PageLayout: React.FC<PageLayoutProps> = ({
   ogTitle,
   ogDescription,
 }) => {
+  const { i18n } = useTranslation();
+  
   // Scroll to top and update SEO when component mounts
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    
+    // Map i18n language code to Open Graph locale format
+    const ogLocale = i18n.language === 'pl' ? 'pl_PL' : 'en_US';
     
     // Update page meta tags for SEO
     updatePageMeta({
@@ -35,8 +41,9 @@ const PageLayout: React.FC<PageLayoutProps> = ({
       keywords: seoKeywords,
       ogTitle,
       ogDescription,
+      locale: ogLocale,
     });
-  }, [seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription]);
+  }, [seoTitle, seoDescription, seoKeywords, ogTitle, ogDescription, i18n.language]);
 
   return (
     <div className={`page-layout ${className}`}>
