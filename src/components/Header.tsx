@@ -84,7 +84,7 @@ const Header: React.FC = () => {
             aria-label={t('nav.home')}
             title={t('nav.home')}
           >
-            <h1 className="header-title">{t('header.title')}</h1>
+            <div className="header-title">{t('header.title')}</div>
           </div>
         </div>
 

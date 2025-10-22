@@ -3,9 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    
+    <!-- Optimized font loading - non-blocking -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Load fonts asynchronously to prevent render blocking -->
+    <link 
+      rel="preload" 
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    >
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
+    
+    <!-- Inline critical font-face declaration with system font fallback -->
+    <style>
+      /* System font fallback while Inter loads */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      }
+      /* Inter will override when loaded */
+      body.fonts-loaded {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    </style>
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0" />
     <meta name="description" content="Artificium Informatica specializes in AI and software solutions. We help small and medium-sized companies turn AI technology into a real competitive advantage — making operations faster, smarter, and more efficient.">
     
@@ -31,6 +56,19 @@
     <meta name="twitter:image" content="https://artificiuminformatica.pl/og_image.jpg" />
     
     <title>Artificium Informatica - your AI-first development partner</title>
+    
+    <!-- Font loading detection script (tiny, inline for performance) -->
+    <script>
+      // Add fonts-loaded class when Inter font is ready
+      if ('fonts' in document) {
+        document.fonts.ready.then(function() {
+          document.body.classList.add('fonts-loaded');
+        });
+      } else {
+        // Fallback for browsers without Font Loading API
+        document.body.classList.add('fonts-loaded');
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

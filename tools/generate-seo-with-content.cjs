@@ -773,10 +773,18 @@ function generateHTML(config, fullData) {
   <meta name="twitter:description" content="${ogDescription}" />
   <meta name="twitter:image" content="${baseUrl}${defaultImage}" />
   
-  <!-- Fonts -->
+  <!-- Optimized font loading - non-blocking -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link 
+    rel="preload" 
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  >
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </noscript>
   
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -796,6 +804,7 @@ function generateHTML(config, fullData) {
   <!-- Basic inline styles for crawler-visible content -->
   <style>
     body { font-family: 'Inter', sans-serif; line-height: 1.6; max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .site-title { font-size: 1.8em; font-weight: 700; margin-bottom: 0.5em; }
     h1 { font-size: 2.5em; margin-bottom: 0.5em; }
     h2 { font-size: 2em; margin-top: 1.5em; margin-bottom: 0.5em; }
     h3 { font-size: 1.5em; margin-top: 1em; margin-bottom: 0.5em; }
@@ -822,7 +831,7 @@ function generateHTML(config, fullData) {
     <!-- FULL PAGE CONTENT FOR CRAWLERS -->
     <!-- This content is visible to search engines and helps with SEO ranking -->
     <header>
-      <h1>${siteName}</h1>
+      <div class="site-title">${siteName}</div>
       <nav>
         <a href="/${locale}/">Home</a> |
         <a href="/${locale}/about">About</a> |
@@ -838,7 +847,7 @@ function generateHTML(config, fullData) {
     </main>
     
     <footer>
-      <p>&copy; 2024 ${siteName}. All rights reserved.</p>
+      <p>&copy; 2025 ${siteName}. All rights reserved.</p>
       <p>
         <a href="https://www.linkedin.com/company/artificium-informatica">LinkedIn</a> |
         <a href="https://github.com/krzysztofkucmierz">GitHub</a>
