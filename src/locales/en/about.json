@@ -27,20 +27,18 @@
       "intro": "We don't just add AI as an afterthought – we architect solutions with artificial intelligence at their core. Our expertise includes:",
       "item1": "LLM-based automated workflows",
       "item1Detail": "that streamline operations",
-      "item2": "Data analysis and predictive analytics",
+      "item2": "Data analysis",
       "item2Detail": "for better decision-making",
       "item3": "OpenAI API integration",
       "item3Detail": "and custom model implementations",
       "item4": "Custom AI-powered Virtual Assistants",
-      "item4Detail": "that understand your business context",
-      "item5": "Machine Learning & Deep Learning",
-      "item5Detail": "(Google Certified ML Engineer)"
+      "item4Detail": "that understand your business context"
     },
     "businessFocused": {
       "title": "🎯 Business-Focused Innovation",
       "intro": "Every AI solution we build is designed to solve real business problems:",
       "item1": "Automated audit documentation",
-      "item1Detail": "that exceeds compliance standards",
+      "item1Detail": "that meets high compliance standards",
       "item2": "Intelligent risk detection",
       "item2Detail": "in IT environments",
       "item3": "Scalable SaaS Applications",
@@ -59,19 +57,17 @@
       "item2": "Not retrofitting AI, but building with artificial intelligence at the core",
       "item3Label": "Rapid Delivery:",
       "item3": "AI-assisted development accelerates time-to-market by 30-40%",
-      "item4Label": "Complete Security:",
-      "item4": "If required solutions operate within client environments with zero data exposure",
-      "item5Label": "Polish Advantage:",
-      "item5": "European data protection standards, competitive pricing, and cultural alignment",
-      "item6Label": "Google Certified Expertise:",
-      "item6": "Official ML Engineer certification ensures cutting-edge AI implementation"
+      "item4Label": "Polish Advantage:",
+      "item4": "European data protection standards, competitive pricing, and cultural alignment",
+      "item5Label": "Google Certified Expertise:",
+      "item5": "Official ML Engineer certification ensures cutting-edge AI implementation"
     },
     "competitive": {
       "title": "Competitive Differentiators",
       "item1Label": "Enterprise Heritage:",
       "item1": "Fortune 500 experience with startup agility",
       "item2Label": "Open Source Leadership:",
-      "item2": "Active community contributor with 14+ public projects",
+      "item2": "Active community contributor with 10+ public projects",
       "item3Label": "Strategic Partnerships:",
       "item3": "Extended capabilities through EXPinIT and technology alliances",
       "item4Label": "Transparent Pricing:",
@@ -109,5 +105,10 @@
     },
     "readyExpandLabel": "Ready to expand:",
     "readyExpand": "We're always excited to bring our AI expertise to new industries and unique challenges."
+  },
+  "cta": {
+    "title": "Ready to Get Started?",
+    "link": "Visit our Contact page",
+    "text": "to see how we can help transform your business with AI-powered software solutions."
   }
 }

@@ -320,6 +320,21 @@
   margin: 1rem auto 0;
 }
 
+.pricing-page .cta-link {
+  margin-top: 1.5rem;
+}
+
+.pricing-page .cta-link a {
+  color: white;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.pricing-page .cta-link a:hover {
+  opacity: 0.85;
+}
+
 @media (max-width: 768px) {
   .pricing-page .hero-section {
     padding: 1.5rem 1rem;

@@ -4,7 +4,8 @@ import PageLayout from './PageLayout';
 import './AboutPage.css';
 
 const AboutPage: React.FC = () => {
-  const { t } = useTranslation('about');
+  const { t, i18n } = useTranslation('about');
+  const locale = i18n.language;
 
   return (
     <PageLayout
@@ -46,7 +47,6 @@ const AboutPage: React.FC = () => {
             <li><strong>{t('different.aiFirst.item2')}</strong> {t('different.aiFirst.item2Detail')}</li>
             <li><strong>{t('different.aiFirst.item3')}</strong> {t('different.aiFirst.item3Detail')}</li>
             <li><strong>{t('different.aiFirst.item4')}</strong> {t('different.aiFirst.item4Detail')}</li>
-            <li><strong>{t('different.aiFirst.item5')}</strong> {t('different.aiFirst.item5Detail')}</li>
           </ul>
         </div>
 
@@ -73,7 +73,6 @@ const AboutPage: React.FC = () => {
             <li><strong>{t('whyChoose.uniqueValue.item3Label')}</strong> {t('whyChoose.uniqueValue.item3')}</li>
             <li><strong>{t('whyChoose.uniqueValue.item4Label')}</strong> {t('whyChoose.uniqueValue.item4')}</li>
             <li><strong>{t('whyChoose.uniqueValue.item5Label')}</strong> {t('whyChoose.uniqueValue.item5')}</li>
-            <li><strong>{t('whyChoose.uniqueValue.item6Label')}</strong> {t('whyChoose.uniqueValue.item6')}</li>
           </ul>
         </div>
 
@@ -134,6 +133,12 @@ const AboutPage: React.FC = () => {
           <strong>{t('industries.readyExpandLabel')}</strong> {t('industries.readyExpand')}
         </p>
       </section>
+      <section className="cta-section">
+        <h2>{t('cta.title')}</h2>
+        <p className="cta-link">
+          <a href={`/${locale}/contact`}>{t('cta.link')}</a> {t('cta.text')}
+        </p>
+      </section>      
     </PageLayout>
   );
 };

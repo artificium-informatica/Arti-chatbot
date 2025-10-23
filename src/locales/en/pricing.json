@@ -129,19 +129,9 @@
       "description": "Bug fixes and issue resolution at no additional cost"
     },
     "item4": {
-      "icon": "🚀",
-      "title": "Deployment Support",
-      "description": "Production deployment and initial monitoring"
-    },
-    "item5": {
       "icon": "🎓",
       "title": "Knowledge Transfer",
       "description": "Team training and handover documentation"
-    },
-    "item6": {
-      "icon": "🔒",
-      "title": "Security Review",
-      "description": "Code security audit and vulnerability assessment"
     }
   },
   "value": {
@@ -165,7 +155,8 @@
   },
   "cta": {
     "title": "Ready to Discuss Your Project?",
-    "paragraph1": "Schedule your free consultation to get a custom quote tailored to your specific needs.",
-    "paragraph2": "We'll provide a detailed proposal with timeline, deliverables, and transparent pricing within 48 hours of our initial discussion."
+    "link": "Schedule your free consultation",
+    "text": " to get a custom quote tailored to your specific needs. We'll provide a detailed proposal with timeline, deliverables, and transparent pricing within 48 hours of our initial discussion."
+
   }
 }

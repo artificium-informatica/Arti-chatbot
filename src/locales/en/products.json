@@ -12,9 +12,9 @@
     "intro": "Ready-to-deploy AI-powered solutions designed to solve real business challenges. Each product combines cutting-edge technology with practical usability."
   },
   "arti": {
-    "title": "🤖 Arti AI-Powered Virtual Assistant",
+    "title": "🤖 Arti AI-Powered Chatbot",
     "badge": "Most Popular",
-    "tagline": "Fully customizable online AI-powered Virtual Assistant that interacts with your customers exactly as you need it.",
+    "tagline": "Fully customizable online AI-powered Online Chatbot that interacts with your customers exactly as you need it. Click 'Chat with Arti' button below to see him in action!",
     "featuresTitle": "Key Features",
     "features": [
       {
@@ -26,8 +26,8 @@
         "description": "Configure tone, language style, and response patterns to match your brand"
       },
       {
-        "label": "Multi-Channel Support:",
-        "description": "Deploy on web, mobile, or integrate with existing platforms"
+        "label": "Web deployment options:",
+        "description": "Deploy as widget on your website, a separate page on your website. Or use Arti instead of creating a traditional company web page."
       },
       {
         "label": "Intelligent Context Management:",
@@ -44,11 +44,9 @@
     ],
     "perfectForTitle": "Perfect For",
     "perfectFor": [
-      "Customer support automation",
       "Product information and guidance",
-      "Lead qualification and engagement",
       "FAQ handling and knowledge base access",
-      "Appointment scheduling and routing"
+      "Customer support automation and more..."
     ],
     "techTitle": "Technology Stack",
     "tech": "Built with state-of-the-art LLM technology, React frontend, and scalable cloud infrastructure. Supports both OpenAI models and custom implementations."
@@ -78,19 +76,13 @@
       {
         "label": "Cost Optimization:",
         "description": "Identifies unused licenses and optimization opportunities"
-      },
-      {
-        "label": "Continuous Monitoring:",
-        "description": "Real-time tracking of Java deployment changes"
       }
     ],
     "benefitsTitle": "Benefits",
     "benefits": [
       "Avoid costly compliance violations and penalties",
       "Optimize license spending and reduce waste",
-      "Maintain audit-ready documentation at all times",
-      "Save hundreds of hours on manual audit processes",
-      "Enterprise-grade security and data protection"
+      "Maintain audit-ready documentation at all times"
     ],
     "savingsTitle": "Potential Savings",
     "savings": "€100,000+ potential cost savings per audit project through optimization and risk prevention."
@@ -107,7 +99,7 @@
       },
       {
         "label": "Documentation Generation:",
-        "description": "Creates comprehensive technical documentation with network diagrams"
+        "description": "Creates comprehensive technical documentation with network diagrams (both hardcopy and digital format)"
       },
       {
         "label": "Asset Inventory:",
@@ -130,8 +122,6 @@
     "perfectFor": [
       "IT infrastructure audits and compliance",
       "Network documentation and asset management",
-      "Security assessments and vulnerability management",
-      "Change management and configuration tracking",
       "Disaster recovery planning and documentation"
     ],
     "timeSavingsTitle": "Time Savings",

@@ -267,20 +267,26 @@
   }
   
   .header-content.with-nav {
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    flex-wrap: nowrap;
+    justify-content: space-between;
   }
   
   .hamburger-button-container {
     order: 1;
+    flex-shrink: 0;
   }
   
   .header-logo-text-wrapper {
     order: 2;
-    width: 100%;
-    flex-direction: column;
+    flex: 1;
     gap: 0.5rem;
-    padding: 0.25rem 0;
+    justify-content: center;
+  }
+  
+  /* Language switcher should be last */
+  .header-content.with-nav > :last-child {
+    order: 3;
+    flex-shrink: 0;
   }
   
   /* When nav menu is disabled, keep original column layout */

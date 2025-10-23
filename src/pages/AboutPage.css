@@ -109,6 +109,46 @@
   font-style: italic;
 }
 
+.about-page .cta-section {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+  color: white;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.about-page .cta-section h2 {
+  color: white;
+  margin-top: 0;
+}
+
+.about-page .cta-section p {
+  font-size: 1.1rem;
+  margin: 1rem 0;
+}
+
+.about-page .cta-note {
+  font-style: italic;
+  opacity: 0.95;
+}
+
+.about-page .cta-link {
+  margin-top: 1.5rem;
+}
+
+.about-page .cta-link a {
+  color: white;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.about-page .cta-link a:hover {
+  opacity: 0.85;
+}
+
+
 @media (max-width: 768px) {
   .about-page .hero-section {
     padding: 1.5rem 1rem;

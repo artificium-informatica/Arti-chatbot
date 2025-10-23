@@ -4,7 +4,8 @@ import PageLayout from './PageLayout';
 import './PricingPage.css';
 
 const PricingPage: React.FC = () => {
-  const { t } = useTranslation('pricing');
+  const { t, i18n } = useTranslation('pricing');
+  const locale = i18n.language;
   
   return (
     <PageLayout 
@@ -183,16 +184,6 @@ const PricingPage: React.FC = () => {
             <h3>{t('warranty.item4.title')}</h3>
             <p>{t('warranty.item4.description')}</p>
           </div>
-          <div className="included-item">
-            <div className="included-icon">{t('warranty.item5.icon')}</div>
-            <h3>{t('warranty.item5.title')}</h3>
-            <p>{t('warranty.item5.description')}</p>
-          </div>
-          <div className="included-item">
-            <div className="included-icon">{t('warranty.item6.icon')}</div>
-            <h3>{t('warranty.item6.title')}</h3>
-            <p>{t('warranty.item6.description')}</p>
-          </div>
         </div>
       </section>
 
@@ -228,11 +219,8 @@ const PricingPage: React.FC = () => {
 
       <section className="cta-section">
         <h2>{t('cta.title')}</h2>
-        <p>
-          {t('cta.paragraph1')}
-        </p>
-        <p className="cta-details">
-          {t('cta.paragraph2')}
+        <p className="cta-link">
+          <a href={`/${locale}/contact`}>{t('cta.link')}</a> {t('cta.text')}
         </p>
       </section>
     </PageLayout>

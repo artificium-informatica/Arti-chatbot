@@ -53,6 +53,10 @@
   transition: all 0.3s ease;
 }
 
+.products-page .product-card .center-button {
+  text-align: center;
+}
+
 .products-page .product-card:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   transform: translateY(-2px);
@@ -188,6 +192,8 @@
   color: white;
   margin-top: 0;
 }
+
+
 
 .products-page .cta-section p {
   font-size: 1.1rem;
