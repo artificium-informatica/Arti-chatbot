@@ -109,5 +109,10 @@
     },
     "readyExpandLabel": "Gotowi na nowe wyzwania:",
     "readyExpand": "Z entuzjazmem podejmujemy się projektów w nowych branżach i wyjątkowych obszarach zastosowań AI."
+  },
+  "cta": {
+    "title": "Porozmawiajmy!",
+    "link": "Odwiedź stronę Kontakt",
+    "text": "i sprawdź, jak możemy pomóc Ci przekształcić biznes dzięki rozwiązaniom opartym na sztucznej inteligencji."
   }
 }

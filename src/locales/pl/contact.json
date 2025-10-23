@@ -8,7 +8,7 @@
   },
   "hero": {
     "title": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
-    "subtitle": "Gotowy, by zacząć?"
+    "subtitle": "Chcesz zacząć?"
   },
   "intro": {
     "paragraph1": "Chcesz odmienić swój biznes dzięki rozwiązaniom opartym na sztucznej inteligencji?",
@@ -19,7 +19,7 @@
       "icon": "📧",
       "title": "Napisz do nas",
       "value": "contact@artificiuminformatica.pl",
-      "note": "W wiadomości opisz krótko swój projekt"
+      "note": "W wiadomości opisz krótko czego potrzebujesz"
     },
     "booking": {
       "icon": "📅",

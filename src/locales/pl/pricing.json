@@ -165,7 +165,7 @@
   },
   "cta": {
     "title": "Chcesz porozmawiać o swoim projekcie?",
-    "paragraph1": "Umów się na bezpłatną konsultację, aby otrzymać indywidualną wycenę dopasowaną do Twoich potrzeb.",
-    "paragraph2": "W ciągu 48 godzin od rozmowy przedstawimy szczegółową propozycję obejmującą harmonogram, zakres prac i przejrzystą wycenę."
+    "link": "Umów się na bezpłatną konsultację",
+    "text": ", aby otrzymać indywidualną wycenę dopasowaną do Twoich potrzeb."
   }
 }

@@ -445,7 +445,7 @@ Zarejestrowana w kompleksowych polskich kodach PKD obejmujących:
 
 ## Artificium Informatica - Następne kroki - Zbudujmy razem coś niesamowitego
 
-Gotowy do transformacji swojego biznesu za pomocą AI, które naprawdę dostarcza?
+Myślisz o ulepszeniu swojej firmy za pomocą AI, która naprawdę działa?
 
 Umów krótką 30-minutową konsultację online z naszym ekspertem, aby poznać najlepsze rozwiązania dla Twoich potrzeb.
 
@@ -477,7 +477,7 @@ Oto przykład typowego zaangażowania niestandardowego (harmonogramy różnią s
 
 ## Wezwanie do działania
 
-**Gotowy, aby rozpocząć swoją podróż transformacji AI? Omówmy, jak możemy rozwiązać Twoje konkretne wyzwania i posunąć Twój biznes do przodu.**
+**Chcesz rozpocząć swoją transformację AI? Omówmy, jak możemy rozwiązać Twoje konkretne wyzwania i rozwinąć twoją firmę.**
 
 Ostatnia aktualizacja: 14 października 2025
 

@@ -169,15 +169,11 @@ function generateLandingContent(data) {
  * Generate content HTML for About page
  */
 function generateAboutContent(data) {
-  const { hero, intro, mission, different, whyChoose, track, industries } = data;
+  const { hero, intro, mission, different, whyChoose, track, industries, cta } = data;
   
-  return `
+  let html = `
     <section>
       <h1>${escapeHtml(hero.title)}</h1>
-      <p class="subtitle">${escapeHtml(hero.subtitle)}</p>
-    </section>
-
-    <section>
       <h2>${escapeHtml(hero.subtitle)}</h2>
       <p>${escapeHtml(intro.paragraph1Part1)} <strong>${escapeHtml(intro.paragraph1Part2)}</strong> ${escapeHtml(intro.paragraph1Part3)}</p>
       <p>${escapeHtml(intro.paragraph2)}</p>
@@ -197,7 +193,6 @@ function generateAboutContent(data) {
           <li><strong>${escapeHtml(different.aiFirst.item2)}</strong> ${escapeHtml(different.aiFirst.item2Detail)}</li>
           <li><strong>${escapeHtml(different.aiFirst.item3)}</strong> ${escapeHtml(different.aiFirst.item3Detail)}</li>
           <li><strong>${escapeHtml(different.aiFirst.item4)}</strong> ${escapeHtml(different.aiFirst.item4Detail)}</li>
-          <li><strong>${escapeHtml(different.aiFirst.item5)}</strong> ${escapeHtml(different.aiFirst.item5Detail)}</li>
         </ul>
       </div>
       <div>
@@ -222,7 +217,6 @@ function generateAboutContent(data) {
           <li><strong>${escapeHtml(whyChoose.uniqueValue.item3Label)}</strong> ${escapeHtml(whyChoose.uniqueValue.item3)}</li>
           <li><strong>${escapeHtml(whyChoose.uniqueValue.item4Label)}</strong> ${escapeHtml(whyChoose.uniqueValue.item4)}</li>
           <li><strong>${escapeHtml(whyChoose.uniqueValue.item5Label)}</strong> ${escapeHtml(whyChoose.uniqueValue.item5)}</li>
-          <li><strong>${escapeHtml(whyChoose.uniqueValue.item6Label)}</strong> ${escapeHtml(whyChoose.uniqueValue.item6)}</li>
         </ul>
       </div>
       <div>
@@ -262,6 +256,18 @@ function generateAboutContent(data) {
       <p><strong>${escapeHtml(industries.readyExpandLabel)}</strong> ${escapeHtml(industries.readyExpand)}</p>
     </section>
   `;
+  
+  // Add CTA section only if available
+  if (cta && cta.title) {
+    html += `
+    <section>
+      <h2>${escapeHtml(cta.title)}</h2>
+      <p><a href="/en/contact">${escapeHtml(cta.link)}</a> ${escapeHtml(cta.text)}</p>
+    </section>
+  `;
+  }
+  
+  return html;
 }
 
 /**
@@ -273,7 +279,7 @@ function generateServicesContent(data) {
   return `
     <section>
       <h1>${escapeHtml(hero.title)}</h1>
-      <p class="subtitle">${escapeHtml(hero.subtitle)}</p>
+      <h2>${escapeHtml(hero.subtitle)}</h2>
       <p>${escapeHtml(hero.intro)}</p>
     </section>
 
@@ -456,7 +462,7 @@ function generatePricingContent(data) {
   return `
     <section>
       <h1>${escapeHtml(hero.title)}</h1>
-      <p class="subtitle">${escapeHtml(hero.subtitle)}</p>
+      <h2>${escapeHtml(hero.subtitle)}</h2>
       <p>${escapeHtml(hero.intro)}</p>
     </section>
 
@@ -544,8 +550,6 @@ function generatePricingContent(data) {
         <div><h3>${warranty.item2.icon} ${escapeHtml(warranty.item2.title)}</h3><p>${escapeHtml(warranty.item2.description)}</p></div>
         <div><h3>${warranty.item3.icon} ${escapeHtml(warranty.item3.title)}</h3><p>${escapeHtml(warranty.item3.description)}</p></div>
         <div><h3>${warranty.item4.icon} ${escapeHtml(warranty.item4.title)}</h3><p>${escapeHtml(warranty.item4.description)}</p></div>
-        <div><h3>${warranty.item5.icon} ${escapeHtml(warranty.item5.title)}</h3><p>${escapeHtml(warranty.item5.description)}</p></div>
-        <div><h3>${warranty.item6.icon} ${escapeHtml(warranty.item6.title)}</h3><p>${escapeHtml(warranty.item6.description)}</p></div>
       </div>
     </section>
 
@@ -571,9 +575,7 @@ function generatePricingContent(data) {
 
     <section>
       <h2>${escapeHtml(cta.title)}</h2>
-      <p>${escapeHtml(cta.paragraph1)}</p>
-      <p>${escapeHtml(cta.paragraph2)}</p>
-      <p><a href="/en/contact">Get in touch</a></p>
+      <p><a href="/en/contact">${escapeHtml(cta.link)}</a> ${escapeHtml(cta.text)}</p>
     </section>
   `;
 }
@@ -587,24 +589,19 @@ function generateContactContent(data) {
   return `
     <section>
       <h1>${escapeHtml(hero.title)}</h1>
-      <p class="subtitle">${escapeHtml(hero.subtitle)}</p>
-    </section>
-
-    <section>
-      <p>${escapeHtml(intro.paragraph1)}</p>
-      <p>${escapeHtml(intro.paragraph2)}</p>
-    </section>
-
-    <section>
+      <h2>${escapeHtml(hero.subtitle)}</h2>
+      <p class="cta-intro">${escapeHtml(intro.paragraph1)}</p>
+      <p class="cta-intro">${escapeHtml(intro.paragraph2)}</p>
+      
       <div>
-        <h2>${cta.email.icon} ${escapeHtml(cta.email.title)}</h2>
-        <p><a href="mailto:${cta.email.value}">${escapeHtml(cta.email.value)}</a></p>
-        <p>${escapeHtml(cta.email.note)}</p>
+        <h3>${cta.booking.icon} ${escapeHtml(cta.booking.title)}</h3>
+        <p><a href="https://cal.com/krzysztof-kucmierz">${escapeHtml(cta.booking.link)}</a></p>
+        <p>${escapeHtml(cta.booking.note)}</p>
       </div>
       <div>
-        <h2>${cta.booking.icon} ${escapeHtml(cta.booking.title)}</h2>
-        <p>${escapeHtml(cta.booking.link)}</p>
-        <p>${escapeHtml(cta.booking.note)}</p>
+        <h3>${cta.email.icon} ${escapeHtml(cta.email.title)}</h3>
+        <p><a href="mailto:${cta.email.value}">${escapeHtml(cta.email.value)}</a></p>
+        <p>${escapeHtml(cta.email.note)}</p>
       </div>
     </section>
 
@@ -654,11 +651,6 @@ function generateContactContent(data) {
         <h3>${escapeHtml(faq.q5.question)}</h3>
         <p>${escapeHtml(faq.q5.answer)}</p>
       </div>
-    </section>
-
-    <section>
-      <h2>Get Started Today</h2>
-      <p><a href="mailto:${contactInfo.email.value}">Email us</a> or <a href="/en/pricing">view our pricing</a></p>
     </section>
   `;
 }
@@ -854,19 +846,7 @@ function generateHTML(config, fullData) {
       </p>
     </footer>
   </div>
-  
-  <!-- 
-    NOTE: We do NOT load the SPA (/src/main.tsx) here!
-    
-    Why? Because crawlers need to see this pure HTML content without React taking over.
-    
-    Regular users are redirected to the SPA via the JavaScript redirect in <head>:
-      window.location.href = '${pagePath}';
-    
-    This ensures:
-    - Crawlers see static HTML with full content (optimal SEO)
-    - Users get redirected to React SPA (optimal UX)
-  -->
+
 </body>
 </html>`;
 }
