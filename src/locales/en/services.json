@@ -9,13 +9,13 @@
   "hero": {
     "title": "Smart Workflow Automation and AI-Driven Software Solutions",
     "subtitle": "Our Services",
-    "intro": "We offer comprehensive AI-driven software solutions tailored to your business needs. From custom development to strategic consulting, we're your partner in digital transformation."
+    "intro": "We offer AI-driven software solutions tailored to your business needs. From custom development to strategic consulting, we're your partner in digital transformation."
   },
   "aiSolutions": {
     "title": "AI Solutions & Custom Development",
     "customAI": {
       "title": "Custom AI Applications",
-      "description": "Build intelligent applications that leverage the power of artificial intelligence. We create Virtual Assistants, automation workflows, and predictive analytics solutions that transform how your business operates.",
+      "description": "Build intelligent applications that leverage the power of artificial intelligence. We create Virtual Assistants, automation workflows, and agentic solutions that transform how your business operates.",
       "features": [
         "LLM-based Virtual Assistants customized to your domain",
         "Intelligent workflow automation and process optimization",
@@ -33,7 +33,7 @@
     },
     "enterprise": {
       "title": "Enterprise Applications",
-      "description": "Business-critical systems that handle complex requirements and scale with your organization. From auditing platforms to compliance tools, we build software that delivers value.",
+      "description": "Business-critical systems: from auditing platforms to compliance tools, we build software that delivers value.",
       "features": [
         "Automated audit and compliance systems",
         "IT infrastructure documentation tools",

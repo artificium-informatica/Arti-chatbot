@@ -9,17 +9,16 @@
   "hero": {
     "title": "Usługi i rozwiązania AI – Dedykowane rozwiązania i konsulting",
     "subtitle": "Nasze usługi",
-    "intro": "Oferujemy kompleksowe rozwiązania programowe oparte na sztucznej inteligencji, dopasowane do potrzeb Twojej firmy. Od dedykowanego rozwoju oprogramowania po doradztwo strategiczne — jesteśmy Twoim partnerem w cyfrowej transformacji."
+    "intro": "Oferujemy rozwiązania oparte na sztucznej inteligencji, które są dopasowane do potrzeb Twojej firmy."
   },
   "aiSolutions": {
     "title": "Rozwiązania AI i oprogramowanie na zamówienie",
     "customAI": {
       "title": "Dedykowane aplikacje AI",
-      "description": "Tworzymy inteligentne aplikacje wykorzystujące potencjał sztucznej inteligencji. Budujemy Wirtualnych Asystentów, procesy automatyzacji i rozwiązania analityczne, które zmieniają sposób działania firm.",
+      "description": "Tworzymy inteligentne aplikacje wykorzystujące potencjał sztucznej inteligencji. Budujemy automatyzacje, systemy agentowe i rozwiązania analityczne, które zmieniają sposób działania firm.",
       "features": [
-        "Wirtualni Asystenci oparte na LLM dopasowani do Twojej branży",
+        "Chatboty wykorzystujące LLM dopasowane do Twojej branży/firmy",
         "Inteligentna automatyzacja procesów i ich optymalizacja",
-        "Analityka predykcyjna i podejmowanie decyzji w oparciu o dane",
         "Integracja z OpenAI API i implementacja własnych modeli AI"
       ]
     },
@@ -27,47 +26,44 @@
       "title": "Aplikacje SaaS",
       "description": "Skalowalne rozwiązania chmurowe z wbudowanymi funkcjami AI, które rosną razem z Twoją firmą. Budujemy bezpieczne, wydajne i nowoczesne platformy webowe.",
       "features": [
-        "Architektura multi-tenant z zabezpieczeniami klasy enterprise",
-        "Wbudowane procesy automatyzacji oparte na AI",
+        "automatyzacje wykorzystujące AI",
         "Skalowalna infrastruktura na Google Cloud Platform",
         "Nowoczesne interfejsy użytkownika oparte na React"
       ]
     },
     "enterprise": {
       "title": "Aplikacje dla przedsiębiorstw",
-      "description": "Krytyczne dla biznesu systemy, które obsługują złożone wymagania i skalują się wraz z organizacją. Tworzymy m.in. platformy audytowe i narzędzia zgodności, które realnie wspierają rozwój firm.",
+      "description": "Tworzymy platformy audytowe i narzędzia zgodności, które realnie wspierają rozwój firm.",
       "features": [
         "Zautomatyzowane systemy audytu i zgodności IT",
         "Narzędzia do dokumentacji infrastruktury IT",
-        "Platformy do wykrywania i zarządzania ryzykiem",
-        "Modernizacja istniejących systemów legacy"
+        "Platformy do wykrywania i zarządzania ryzykiem"
       ]
     },
     "dataAnalytics": {
-      "title": "Analityka danych",
-      "description": "Przekształć dane w praktyczne wnioski biznesowe. Tworzymy rozwiązania analityczne, które pomagają zrozumieć działanie firmy, klientów i możliwości rozwoju.",
+      "title": "Analiza danych",
+      "description": "Przekształć dane w praktyczne wskazówki biznesowe. Tworzymy rozwiązania analityczne, które pomagają zrozumieć działanie firmy, klientów i zoptymalizować działania.",
       "features": [
-        "Panele BI i raportowanie w czasie rzeczywistym",
-        "Modelowanie predykcyjne i prognozowanie trendów",
+        "PowerBI i raportowanie w czasie rzeczywistym",
         "Projektowanie i wdrażanie przepływów danych",
         "Wdrażanie modeli uczenia maszynowego"
       ]
     }
   },
   "expertise": {
-    "title": "Nasze obszary specjalizacji",
+    "title": "Nasze specjalizacje",
     "cloud": {
       "title": "Chmura i infrastruktura",
       "description": "Wykorzystaj nowoczesne technologie chmurowe, by budować skalowalne, niezawodne i opłacalne rozwiązania.",
       "features": [
-        "Projektowanie i wdrażanie architektury Google Cloud Platform",
+        "Projektowanie i wdrażanie architektury w Google Cloud",
         "Automatyzacja infrastruktury jako kodu (IaC)",
-        "Orkiestracja kontenerów i rozwiązania serverless"
+        "Konteneryzacja i rozwiązania serverless"
       ]
     },
     "itAuditing": {
       "title": "Rozwiązania audytowe IT",
-      "description": "Zautomatyzowane systemy zgodności i zarządzania ryzykiem, które zapewniają spełnienie wymogów regulacyjnych w środowiskach IT.",
+      "description": "Zautomatyzowane systemy zgodności i zarządzania ryzykiem w środowiskach IT.",
       "features": [
         "Automatyczne generowanie dokumentacji audytowej",
         "Śledzenie zgodności licencyjnej i raportowanie",
@@ -76,11 +72,10 @@
     },
     "fullStack": {
       "title": "Technologie Full-Stack",
-      "description": "Kompleksowe rozwiązania – od frontendowego doświadczenia użytkownika po backend i infrastrukturę.",
+      "description": "Kompleksowe rozwiązania – frontend + backend + infrastruktura.",
       "features": [
-        "Nowoczesne frontend’y w React i TypeScript",
+        "Nowoczesne rozwiązania frontend w React i TypeScript",
         "Skalowalne backendy i interfejsy API",
-        "Projektowanie i optymalizacja baz danych",
         "Testowanie, wdrażanie i praktyki DevOps"
       ]
     }
@@ -89,16 +84,16 @@
     "title": "Modele współpracy",
     "description": "Oferujemy elastyczne formy współpracy dopasowane do Twoich potrzeb:",
     "projectBased": {
-      "title": "Projekty o stałym zakresie",
+      "title": "Projekty ze dobrze zdefiniowanym zakresem",
       "description": "Jasno zdefiniowany zakres i harmonogram działań. Idealne rozwiązanie dla projektów o ustalonych wymaganiach."
     },
     "ongoing": {
       "title": "Stała współpraca",
-      "description": "Ciągły rozwój i wsparcie w długiej perspektywie. Idealne dla firm potrzebujących dedykowanych zasobów i partnerstwa technologicznego."
+      "description": "Ciągły rozwój i wsparcie w dłuższej perspektywie. Idealne dla firm potrzebujących dedykowanych zasobów i partnerstwa technologicznego."
     },
     "consulting": {
       "title": "Doradztwo i strategia",
-      "description": "Zaplanuj swoją transformację AI z pomocą ekspertów. Pomagamy identyfikować możliwości i tworzyć plan działania prowadzący do sukcesu."
+      "description": "Zaplanuj swoją transformację AI. Pomagamy identyfikować możliwości i tworzyć plan działania prowadzący do sukcesu."
     },
     "coInnovation": {
       "title": "Partnerstwa innowacyjne",
@@ -106,8 +101,8 @@
     }
   },
   "cta": {
-    "title": "Chcesz zacząć?",
-    "link": "Odwiedź stronę Kontakt",
-    "text": "i sprawdź, jak możemy pomóc Ci przekształcić biznes dzięki rozwiązaniom opartym na sztucznej inteligencji."
+    "title": "Potrzebujesz wsparcia?",
+    "link": "Skontaktuj się z nami",
+    "text": "i sprawdź, jak możemy pomóc Ci dzięki rozwiązaniom opartym na sztucznej inteligencji."
   }
 }

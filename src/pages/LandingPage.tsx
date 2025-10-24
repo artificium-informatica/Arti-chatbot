@@ -209,11 +209,10 @@ const LandingPage: React.FC = () => {
             <div className="final-cta-links">
               <p>
                 {t('finalCta.linksText')}{' '}
+                <Link to={`${localePrefix}/about`}>{t('finalCta.about')}</Link> |{' '}                
                 <Link to={`${localePrefix}/products`}>{t('finalCta.products')}</Link> |{' '}
                 <Link to={`${localePrefix}/services`}>{t('finalCta.services')}</Link> |{' '}
-                <Link to={`${localePrefix}/pricing`}>{t('finalCta.pricing')}</Link> |{' '}
-                <Link to={`${localePrefix}/contact`}>{t('finalCta.contact')}</Link>{' '}
-                {t('finalCta.pages')}
+                <Link to={`${localePrefix}/pricing`}>{t('finalCta.pricing')}</Link>
               </p>
             </div>
           </div>

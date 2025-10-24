@@ -151,15 +151,15 @@ function generateLandingContent(data) {
       <h2>${escapeHtml(finalCta.title)}</h2>
       <p>${escapeHtml(finalCta.description)}</p>
       <p>
-        <a href="/en/contact">${escapeHtml(finalCta.buttonPrimary)}</a>
+        <a href="/en/contact">${escapeHtml(finalCta.buttonPrimary)}</a> | 
+        <a href="mailto:contact@artificiuminformatica.pl">${escapeHtml(finalCta.buttonSecondary)}</a>
       </p>
       <p>
         ${escapeHtml(finalCta.linksText)} 
+        <a href="/en/about">${escapeHtml(finalCta.about)}</a> | 
         <a href="/en/products">${escapeHtml(finalCta.products)}</a> | 
         <a href="/en/services">${escapeHtml(finalCta.services)}</a> | 
-        <a href="/en/pricing">${escapeHtml(finalCta.pricing)}</a> | 
-        <a href="/en/contact">${escapeHtml(finalCta.contact)}</a>
-        ${escapeHtml(finalCta.pages)}
+        <a href="/en/pricing">${escapeHtml(finalCta.pricing)}</a>
       </p>
     </section>
   `;

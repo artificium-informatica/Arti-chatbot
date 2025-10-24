@@ -110,10 +110,6 @@
         "description": "Monitors and documents network changes over time"
       },
       {
-        "label": "Compliance Reporting:",
-        "description": "Generate reports for ISO, SOC2, and other compliance frameworks"
-      },
-      {
         "label": "Security Assessment:",
         "description": "Identifies potential security vulnerabilities and misconfigurations"
       }

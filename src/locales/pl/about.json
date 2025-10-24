@@ -12,13 +12,14 @@
   },
   "intro": {
     "paragraph1Part1": "Artificium Informatica to nowoczesna polska firma programistyczna, specjalizująca się w",
-    "paragraph1Part2": "dedykowanych aplikacjach opartych na sztucznej inteligencji",
-    "paragraph1Part3": "oraz rozwiązaniach programowych tworzonych na miarę. Założona w 2024 roku przez doświadczonego eksperta Krzysztofa Kućmierza, nie jesteśmy kolejną firmą IT – jesteśmy Twoim partnerem technologicznym, który stawia AI w centrum rozwiązań i rozumie zarówno nowoczesne technologie, jak i realne potrzeby biznesu.",
-    "paragraph2": "Pomagamy małym i średnim firmom przekuć technologię w prawdziwą przewagę konkurencyjną — przyspieszając codzienną pracę, automatyzując procesy i zwiększając efektywność działania."
+    "paragraph1Part2": "budowaniu aplikacji opartych na sztucznej inteligencji.",
+    "paragraph1Part3": "Założona w 2024 roku przez Krzysztofa Kućmierza, który od ponad dwóch dekad tworzy software i technologie używane przez klientów na całym świecie.",
+    "paragraph2": "Pomagamy małym i średnim firmom wdrażać nowoczesne technologie — przyspieszając codzienną pracę, automatyzując procesy i zwiększając efektywność działania."
   },
   "mission": {
     "label": "Nasza misja:",
-    "text": "Wzmacniamy firmy inteligentnymi rozwiązaniami programowymi opartymi na AI, które realnie rozwiązują problemy i przynoszą mierzalną wartość."
+    
+    "text": "Wspieramy rozwój małych i średnich firm zapewniając im innowacyjne rozwiązania AI"
   },
   "different": {
     "title": "Co nas wyróżnia",
@@ -27,7 +28,7 @@
       "intro": "AI nie jest dla nas dodatkiem – projektujemy rozwiązania z myślą o sztucznej inteligencji jako fundamencie. Nasze doświadczenie obejmuje:",
       "item1": "Zautomatyzowane procesy oparte na modelach LLM",
       "item1Detail": "które usprawniają codzienną pracę",
-      "item2": "Analizę danych i modele predykcyjne",
+      "item2": "Analizę i wizalizację danych",
       "item2Detail": "umożliwiające lepsze decyzje biznesowe",
       "item3": "Integracje z OpenAI API",
       "item3Detail": "oraz tworzenie dedykowanych modeli",
@@ -40,7 +41,7 @@
       "title": "🎯 Innowacje skupione na biznesie",
       "intro": "Każde rozwiązanie AI, które tworzymy, powstaje po to, by rozwiązywać konkretne problemy biznesowe:",
       "item1": "Zautomatyzowana dokumentacja audytowa",
-      "item1Detail": "która przekracza wymagania zgodności",
+      "item1Detail": "która oszczędza setki godzin pracy",
       "item2": "Inteligentne wykrywanie ryzyka",
       "item2Detail": "w środowiskach IT",
       "item3": "Skalowalne aplikacje SaaS",
@@ -53,25 +54,23 @@
     "title": "Dlaczego klienci wybierają nas",
     "uniqueValue": {
       "title": "Nasze unikalne atuty",
-      "item1Label": "Jakość klasy enterprise:",
-      "item1": "Ponad 20 lat doświadczenia w projektach klasy korporacyjnej i sprawdzone metodyki pracy",
+      "item1Label": "Wysoka jakość:",
+      "item1": "Ponad 20 lat doświadczenia w projektach realizowanych dla dużych, miedzynarodowych firm i sprawdzone metodyki pracy",
       "item2Label": "Architektura AI-First:",
       "item2": "Tworzymy rozwiązania oparte na AI od podstaw – nie dodajemy jej później",
       "item3Label": "Szybkie wdrożenie:",
       "item3": "Wsparcie AI przyspiesza czas realizacji projektów o 30–40%",
-      "item4Label": "Pełne bezpieczeństwo:",
-      "item4": "Na życzenie projekty działają w środowisku klienta – bez ujawniania danych",
-      "item5Label": "Polska przewaga:",
-      "item5": "Europejskie standardy ochrony danych, konkurencyjne ceny i zrozumienie lokalnego kontekstu",
-      "item6Label": "Certyfikowana ekspertyza Google:",
-      "item6": "Oficjalny certyfikat ML Engineer gwarantuje najnowsze podejście do AI"
+      "item4Label": "Polska przewaga:",
+      "item4": "Europejskie standardy ochrony danych, konkurencyjne ceny i zrozumienie lokalnego kontekstu biznesowego",
+      "item5Label": "Certyfikacja z technologii Google:",
+      "item5": "Oficjalny certyfikat Machine Learning Engineer gwarantuje stosowanie najlepszych prakty AI"
     },
     "competitive": {
       "title": "Nasze przewagi konkurencyjne",
       "item1Label": "Doświadczenie enterprise:",
-      "item1": "Wiedza z projektów Fortune 500 połączona ze zwinnością startupu",
-      "item2Label": "Liderstwo open source:",
-      "item2": "Aktywny wkład w społeczność – ponad 14 publicznych projektów",
+      "item1": "Wiedza z projektów dla firm Fortune 500 połączona ze zwinnością startupu",
+      "item2Label": "Projekty open source:",
+      "item2": "Aktywny wkład w społeczność – ponad 10 publicznych projektów na GitHub",
       "item3Label": "Partnerstwa strategiczne:",
       "item3": "Rozszerzone możliwości dzięki współpracy z EXPinIT i partnerami technologicznymi",
       "item4Label": "Przejrzyste ceny:",
@@ -82,7 +81,7 @@
     "title": "Nasze wyniki w liczbach",
     "experience": {
       "number": "20+",
-      "label": "Lat łącznego doświadczenia w projektach enterprise"
+      "label": "Lat łącznego doświadczenia w dużych projektach komercyjnych"
     },
     "delivery": {
       "number": "100%",
@@ -105,14 +104,14 @@
     },
     "insurance": {
       "title": "Ubezpieczenia i farmacja",
-      "description": "Zautomatyzowane rozwiązania audytowe dla środowisk IT, które pomagają zachować zgodność i zwiększyć skuteczność zarządzania ryzykiem."
+      "description": "Zautomatyzowane rozwiązania audytowe dla środowisk IT, dostarczają niezbędne dane do utrzymania zgodności i zarządzania ryzykiem."
     },
-    "readyExpandLabel": "Gotowi na nowe wyzwania:",
-    "readyExpand": "Z entuzjazmem podejmujemy się projektów w nowych branżach i wyjątkowych obszarach zastosowań AI."
+    "readyExpandLabel": "Otwarci na nowe wyzwania:",
+    "readyExpand": "Chętnie podejmujemy się projektów w nowych branżach i w nowych obszarach zastosowań AI."
   },
   "cta": {
     "title": "Porozmawiajmy!",
-    "link": "Odwiedź stronę Kontakt",
-    "text": "i sprawdź, jak możemy pomóc Ci przekształcić biznes dzięki rozwiązaniom opartym na sztucznej inteligencji."
+    "link": "Skontaktuj się z nami",
+    "text": "i sprawdź, jak możemy pomóc Ci dzięki rozwiązaniom opartym na sztucznej inteligencji."
   }
 }

@@ -9,25 +9,25 @@
   "hero": {
     "title": "Produkty AI – Wirtualny Asystent i Narzędzia Audytowe",
     "subtitle": "Nasze produkty",
-    "intro": "Gotowe do wdrożenia rozwiązania oparte na sztucznej inteligencji, stworzone, by rozwiązywać rzeczywiste wyzwania biznesowe. Każdy produkt łączy nowoczesną technologię z praktycznym zastosowaniem."
+    "intro": "Gotowe rozwiązania oparte na sztucznej inteligencji, stworzone, by rozwiązywać rzeczywiste wyzwania biznesowe. Łączą nowoczesną technologię z praktycznym zastosowaniem."
   },
   "arti": {
-    "title": "🤖 Arti – Wirtualny Asystent zasilany AI",
-    "badge": "Najpopularniejszy produkt",
-    "tagline": "W pełni konfigurowalny wirtualny asystent online oparty na sztucznej inteligencji, który komunikuje się z Twoimi klientami dokładnie tak, jak tego potrzebujesz.",
+    "title": "🤖 Arti – Czatbot zasilany AI",
+    "badge": "Popularny",
+    "tagline": "W pełni konfigurowalny Czatbot Internetowy oparty na sztucznej inteligencji, który komunikuje się z Twoimi klientami dokładnie tak, jak chcesz.",
     "featuresTitle": "Kluczowe funkcje",
     "features": [
       {
         "label": "Wiedza o Twojej firmie:",
-        "description": "Szkol asystenta na podstawie dokumentacji firmowej, opisów produktów i usług"
+        "description": "Asystent pozyskuje wiedzę z dokumentacji firmowej, opisów produktów i usług"
       },
       {
         "label": "Osobowość marki:",
         "description": "Dopasuj ton, styl języka i sposób odpowiedzi do charakteru swojej marki"
       },
       {
-        "label": "Obsługa wielu kanałów:",
-        "description": "Wdrożenie na stronie WWW, w aplikacjach mobilnych lub integracja z istniejącymi platformami"
+        "label": "Różnorodne opcje wdrożenia:",
+        "description": "Chatbot jako widget na stronie firmowej lub jako osobna strona w twoim serwisie. Możesz też użyć Artiego zamiast tradycyjnej wizytówki firmowej."
       },
       {
         "label": "Inteligentne zarządzanie kontekstem:",
@@ -39,16 +39,15 @@
       },
       {
         "label": "Ochrona danych w Europie:",
-        "description": "Zgodność z RODO, dane przechowywane na serwerach w UE"
+        "description": "Zgodność z RODO, na życzenie dane przechowywane na serwerach w UE"
       }
     ],
     "perfectForTitle": "Idealny dla",
     "perfectFor": [
-      "Automatyzacji obsługi klienta",
+  
       "Udzielania informacji o produktach i usługach",
-      "Kwalifikacji i angażowania leadów",
       "Obsługi FAQ i dostępu do bazy wiedzy",
-      "Umawiania spotkań i przekierowywania zapytań"
+      "Automatyzacji obsługi klienta i nie tylko..."
     ],
     "techTitle": "Technologie",
     "tech": "Zbudowany w oparciu o nowoczesne modele LLM, frontend React i skalowalną infrastrukturę chmurową. Obsługuje zarówno modele OpenAI, jak i rozwiązania niestandardowe."
@@ -56,12 +55,12 @@
   "javaAudit": {
     "title": "☕ System Audytu Java",
     "badge": "Partnerstwo z ExpertsinIT",
-    "tagline": "Kompletny system audytu licencji Java dla średnich i dużych środowisk IT. Pełna kontrola zgodności i raportowanie.",
+    "tagline": "Kompletny system audytu licencji Java dla średnich i dużych środowisk IT. Pełna kontrola zgodności oraz zaawansowane raportowanie.",
     "featuresTitle": "Kluczowe funkcje",
     "features": [
       {
         "label": "Automatyczne wykrywanie:",
-        "description": "Skanuje środowisko w poszukiwaniu wszystkich instalacji i użycia Javy"
+        "description": "Skanuje środowisko w poszukiwaniu wszystkich instalacji i wywołań Javy"
       },
       {
         "label": "Zgodność licencyjna:",
@@ -73,24 +72,18 @@
       },
       {
         "label": "Szczegółowe raporty:",
-        "description": "Generuje dokumentację gotową do audytu wraz z pełną historią użycia"
+        "description": "Generuje dokumentację gotową do audytu"
       },
       {
         "label": "Optymalizacja kosztów:",
         "description": "Wykrywa nieużywane licencje i wskazuje możliwości oszczędności"
-      },
-      {
-        "label": "Stały monitoring:",
-        "description": "Monitoruje w czasie rzeczywistym zmiany w środowisku Java"
       }
     ],
     "benefitsTitle": "Korzyści",
     "benefits": [
       "Unikaj kosztownych kar za niezgodność licencyjną",
       "Optymalizuj wydatki na licencje i redukuj marnotrawstwo",
-      "Utrzymuj dokumentację audytową zawsze gotową do kontroli",
-      "Oszczędzaj setki godzin pracy nad ręcznym audytem",
-      "Bezpieczeństwo i ochrona danych na poziomie enterprise"
+      "Utrzymuj dokumentację audytową zawsze gotową do kontroli"
     ],
     "savingsTitle": "Potencjalne oszczędności",
     "savings": "Ponad 100 000 € oszczędności w jednym projekcie audytowym dzięki optymalizacji i zapobieganiu ryzyku."
@@ -98,7 +91,7 @@
   "networkAudit": {
     "title": "🌐 System Audytu Sieci",
     "badge": "Partnerstwo z ExpertsinIT",
-    "tagline": "Ułatwia audyty i tworzenie dokumentacji technicznej sieci komputerowych średnich i dużych przedsiębiorstw.",
+    "tagline": "Ułatwia audyty i tworzenie dokumentacji technicznej sieci komputerowych w średnich i dużych przedsiębiorstwach.",
     "featuresTitle": "Kluczowe funkcje",
     "features": [
       {
@@ -118,10 +111,6 @@
         "description": "Monitoruje i dokumentuje zmiany w sieci w czasie"
       },
       {
-        "label": "Raportowanie zgodności:",
-        "description": "Generuje raporty dla standardów ISO, SOC2 i innych systemów zgodności"
-      },
-      {
         "label": "Ocena bezpieczeństwa:",
         "description": "Wykrywa potencjalne luki i błędne konfiguracje w sieci"
       }
@@ -130,16 +119,14 @@
     "perfectFor": [
       "Audytów infrastruktury IT i zgodności",
       "Dokumentowania sieci i zarządzania zasobami",
-      "Analizy bezpieczeństwa i zarządzania lukami",
-      "Zarządzania zmianami i konfiguracją",
       "Planowania odtwarzania po awarii"
     ],
     "timeSavingsTitle": "Oszczędność czasu",
-    "timeSavings": "Skróć czas tworzenia dokumentacji z tygodni do godzin. Utrzymuj zawsze aktualną dokumentację sieci bez ręcznej pracy."
+    "timeSavings": "Skróć czas tworzenia dokumentacji z tygodni do godzin. Utrzymuj zawsze aktualną dokumentację sieci."
   },
   "cta": {
     "title": "Interesują cię nasze produkty?",
-    "link": "Odwiedź stronę Kontakt",
-    "text": " Porozmawiajmy, jak nasze rozwiązania mogą usprawnić działanie Twojej firmy."
+    "link": "Skontaktuj się z nami",
+    "text": " i dowiedz się o nich więcej."
   }
 }

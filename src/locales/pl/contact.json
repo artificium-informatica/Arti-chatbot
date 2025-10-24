@@ -8,10 +8,10 @@
   },
   "hero": {
     "title": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
-    "subtitle": "Chcesz zacząć?"
+    "subtitle": "Zaczynamy!"
   },
   "intro": {
-    "paragraph1": "Chcesz odmienić swój biznes dzięki rozwiązaniom opartym na sztucznej inteligencji?",
+    "paragraph1": "Chcesz unowocześnić swoją firmę dzięki rozwiązaniom opartym na sztucznej inteligencji?",
     "paragraph2": "Wybierz najwygodniejszy sposób kontaktu:"
   },
   "cta": {
@@ -25,7 +25,7 @@
       "icon": "📅",
       "title": "Umów rozmowę",
       "link": "Zarezerwuj spotkanie online",
-      "note": "Bezpłatna konsultacja trwająca 1 godzinę"
+      "note": "Bezpłatna konsultacja 1h"
     }
   },
   "contactInfo": {
@@ -34,21 +34,21 @@
       "icon": "📧",
       "title": "E-mail",
       "value": "contact@artificiuminformatica.pl",
-      "note": "Odpowiadamy zazwyczaj w ciągu 24 godzin"
+      "note": "Odpowiadamy zazwyczaj w ciągu 24h"
     },
     "linkedin": {
       "icon": "💼",
       "title": "LinkedIn",
       "value": "Krzysztof Kućmierz",
       "link": "https://www.linkedin.com/in/krzysztofkucmierz/",
-      "note": "Połącz się z naszym założycielem"
+      "note": "Profil założyciela na linkedin"
     },
     "github": {
       "icon": "🐙",
       "title": "GitHub",
       "value": "@krzysztofkucmierz",
       "link": "https://github.com/krzysztofkucmierz",
-      "note": "Zobacz nasze projekty open source"
+      "note": "Nasze projekty open source"
     },
     "location": {
       "icon": "🌍",
@@ -61,11 +61,11 @@
     "title": "Najczęstsze pytania",
     "q1": {
       "question": "Jakie projekty realizujecie?",
-      "answer": "Specjalizujemy się w tworzeniu dedykowanych aplikacji AI, rozwiązań SaaS i oprogramowania klasy enterprise. Chętnie podejmujemy się również mniejszych projektów – pomagamy małym firmom rosnąć, wykorzystując potencjał sztucznej inteligencji do tworzenia realnej wartości."
+      "answer": "Specjalizujemy się w tworzeniu dedykowanych aplikacji AI i rozwiązań SaaS dla małych i średnich firm. Chętnie podejmujemy się mniejszych projektów – pomagamy małym firmom rosnąć, wykorzystując potencjał sztucznej inteligencji do tworzenia realnej wartości."
     },
     "q2": {
       "question": "Czy współpracujecie ze startupami?",
-      "answer": "Tak! Uwielbiamy współpracować z innowacyjnymi startupami. Oferujemy elastyczne warunki płatności i możemy rozmawiać o udziale kapitałowym w przypadku wartościowego partnerstwa."
+      "answer": "Tak! Uwielbiamy współpracować z innowacyjnymi startupami. Oferujemy elastyczne warunki płatności i możliwość partnerstwa."
     },
     "q3": {
       "question": "Jaka jest Wasza dostępność?",
@@ -77,7 +77,7 @@
     },
     "q5": {
       "question": "Czy możecie pracować z naszym zespołem?",
-      "answer": "Oczywiście! Możemy dołączyć do Twojego zespołu, procesów i narzędzi. Możemy prowadzić cały projekt lub wspierać wybrane obszary projektu."
+      "answer": "Oczywiście! Możemy dołączyć do Twojego zespołu, dostosowując się do twoich procesów i narzędzi. Możemy prowadzić cały projekt lub wspierać wybrane obszary projektu."
     }
   }
 }

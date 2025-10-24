@@ -113,11 +113,11 @@
     "description": "Let's discuss how AI can transform your business operations. Book a free online consultation — no commitment, just honest advice.",
     "buttonPrimary": "Schedule Free Consultation →",
     "buttonSecondary": "Email Us",
-    "linksText": "Or explore our",
+    "linksText": "Or explore our pages:",
+    "about": "About us",
     "products": "Products",
     "services": "Services",
     "pricing": "Pricing",
-    "contact": "Contact",
     "pages": "pages"
   }
 }
