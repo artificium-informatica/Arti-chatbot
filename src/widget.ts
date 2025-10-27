@@ -1,0 +1,428 @@
+/**
+ * AI Chat Widget Launcher
+ * Embeddable chat widget that loads in an iframe
+ * Usage: <script src="https://your-domain.netlify.app/widget.js"></script>
+ */
+
+(function() {
+  'use strict';
+  
+  // Default configuration from environment variables (injected at build time)
+  const defaultConfig = {
+    position: import.meta.env.VITE_WIDGET_POSITION || 'bottom-right',
+    buttonColor: import.meta.env.VITE_WIDGET_BUTTON_COLOR || '#2c3e50',
+    buttonText: import.meta.env.VITE_WIDGET_BUTTON_TEXT || '💬',
+    buttonPhoto: import.meta.env.VITE_WIDGET_BUTTON_PHOTO || 'Arti_icon.png',
+    buttonName: import.meta.env.VITE_WIDGET_BUTTON_NAME || 'Ask Arti',
+    buttonSubtitle: import.meta.env.VITE_WIDGET_BUTTON_SUBTITLE || 'Ask our AI virtual assistant about us, our products and services!',
+    buttonCta: import.meta.env.VITE_WIDGET_BUTTON_CTA || 'Ask Arti',
+    widgetUrl: '', // Will be set to current origin
+    startOpen: false,
+    zIndex: 999999,
+    width: parseInt(import.meta.env.VITE_WIDGET_WIDTH || '400'),
+    height: parseInt(import.meta.env.VITE_WIDGET_HEIGHT || '600'),
+  };
+  
+  // Merge with user config if provided
+  const config = Object.assign({}, defaultConfig, (window as Window & { AIChatWidgetConfig?: Record<string, unknown> }).AIChatWidgetConfig || {});
+  
+  // Set widget URL to current script's origin
+  if (!config.widgetUrl) {
+    const scriptTag = document.currentScript as HTMLScriptElement;
+    if (scriptTag) {
+      const url = new URL(scriptTag.src);
+      config.widgetUrl = url.origin + '/widget';
+    }
+  }
+  
+  // Widget state
+  let isOpen = config.startOpen;
+  let iframe: HTMLIFrameElement | null = null;
+  let container: HTMLDivElement | null = null;
+  let button: HTMLDivElement | null = null;
+  
+  /**
+   * Create floating chat button
+   */
+  function createButton() {
+    // Use configuration (from env or user override)
+    const photoName = config.buttonPhoto;
+    const displayName = config.buttonName;
+    const subtitle = config.buttonSubtitle;
+    const cta = config.buttonCta;
+    
+    // Construct full image URL using the widget origin
+    let photoUrl = photoName;
+    if (!photoName.startsWith('http://') && !photoName.startsWith('https://') && !photoName.startsWith('data:')) {
+      // Try to get script tag more reliably
+      let scriptTag = document.currentScript as HTMLScriptElement | null;
+      
+      // Fallback: Find script with exact match to widget.js (with trailing slash check)
+      if (!scriptTag) {
+        const scripts = document.querySelectorAll('script[src]');
+        for (let i = 0; i < scripts.length; i++) {
+          const src = (scripts[i] as HTMLScriptElement).src;
+          // Match only if ends with /widget.js or is exactly widget.js
+          if (src.endsWith('/widget.js') || src.endsWith('/widget.js?') || src === 'widget.js') {
+            scriptTag = scripts[i] as HTMLScriptElement;
+            break;
+          }
+        }
+      }
+      
+      if (scriptTag && scriptTag.src) {
+        const url = new URL(scriptTag.src);
+        photoUrl = url.origin + '/' + photoName.replace(/^\//, '');
+      }
+    }
+
+    // Card container
+    button = document.createElement('div');
+    button.id = 'ai-chat-widget-button';
+    button.setAttribute('tabindex', '0');
+    button.setAttribute('role', 'button');
+    button.setAttribute('aria-label', 'Open chat');
+    button.style.cssText = `
+      position: fixed;
+      ${config.position.includes('bottom') ? 'bottom: 32px;' : 'top: 32px;'}
+      ${config.position.includes('right') ? 'right: 32px;' : 'left: 32px;'}
+      width: 192px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(44,62,80,0.18);
+      z-index: ${config.zIndex};
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 12px 12px;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      border: none;
+      outline: none;
+      user-select: none;
+    `;
+
+    button.addEventListener('mouseenter', function() {
+      // Only apply hover effect if widget is closed
+      if (!isOpen) {
+        button!.style.boxShadow = '0 8px 32px rgba(44,62,80,0.22)';
+        button!.style.transform = 'translateY(-2px) scale(1.03)';
+      }
+    });
+    button.addEventListener('mouseleave', function() {
+      button!.style.transform = 'none';
+      // Restore appropriate shadow based on state
+      if (isOpen) {
+        button!.style.boxShadow = '0 4px 24px rgba(124,77,255,0.35)';
+      } else {
+        button!.style.boxShadow = '0 4px 24px rgba(44,62,80,0.18)';
+      }
+    });
+    button.addEventListener('click', toggleWidget);
+    button.addEventListener('keydown', function(e: KeyboardEvent) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleWidget();
+      }
+    });
+
+    // Profile image
+    const img = document.createElement('img');
+    img.src = photoUrl;
+    img.alt = displayName;
+    img.style.cssText = `
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+      margin-bottom: 8px;
+      background: #eee;
+      display: block;
+    `;
+    
+    // Error handling: Replace with fallback icon if image fails to load
+    img.onerror = function() {
+      console.warn('AI Chat Widget: Failed to load profile image from', photoUrl);
+      // Create fallback: circular div with emoji or initials
+      const fallback = document.createElement('div');
+      fallback.style.cssText = `
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: bold;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+        margin-bottom: 8px;
+      `;
+      // Use first letter of display name or default emoji
+      fallback.textContent = displayName ? displayName.charAt(0).toUpperCase() : '💬';
+      // Replace image with fallback
+      img.parentNode!.replaceChild(fallback, img);
+    };
+    
+    button.appendChild(img);
+
+    // Name
+    const nameEl = document.createElement('div');
+    nameEl.textContent = displayName;
+    nameEl.style.cssText = `
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 3px;
+      text-align: center;
+    `;
+    button.appendChild(nameEl);
+
+    // Subtitle
+    const subtitleEl = document.createElement('div');
+    subtitleEl.textContent = subtitle;
+    subtitleEl.style.cssText = `
+      font-size: 0.78rem;
+      color: #555;
+      margin-bottom: 12px;
+      text-align: center;
+      line-height: 1.3;
+    `;
+    button.appendChild(subtitleEl);
+
+    // CTA button (visual element only - card handles all clicks)
+    const ctaBtn = document.createElement('div');
+    ctaBtn.textContent = cta;
+    ctaBtn.style.cssText = `
+      background: #7c4dff;
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 8px 0;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(124,77,255,0.10);
+      margin-top: 2px;
+      transition: background 0.2s;
+      user-select: none;
+      pointer-events: none;
+    `;
+    button.appendChild(ctaBtn);
+
+    document.body.appendChild(button);
+  }
+  
+  /**
+   * Create widget container and iframe
+   */
+  function createWidget() {
+    container = document.createElement('div');
+    container.id = 'ai-chat-widget-container';
+    container.style.cssText = `
+      position: fixed;
+      ${config.position.includes('bottom') ? 'bottom: 32px;' : 'top: 32px;'}
+      ${config.position.includes('right') ? 'right: 32px;' : 'left: 32px;'}
+      width: ${config.width}px;
+      height: ${config.height}px;
+      max-width: calc(100vw - 40px);
+      max-height: calc(100vh - 120px);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      z-index: ${config.zIndex};
+      display: ${isOpen ? 'block' : 'none'};
+      overflow: hidden;
+      background: white;
+    `;
+    
+    iframe = document.createElement('iframe');
+    iframe.id = 'ai-chat-widget-iframe';
+    iframe.src = config.widgetUrl;
+    iframe.title = 'AI Chat Widget';
+    
+    // Log the URL being loaded for debugging
+    console.log('AI Chat Widget: Loading iframe from', config.widgetUrl);
+    
+    iframe.style.cssText = `
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    `;
+    
+    // Security: Allow only necessary features
+    // Note: Removed sandbox to avoid blocking issues in development
+    // iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
+    iframe.setAttribute('allow', 'accelerometer; camera; microphone');
+    
+    // Add error handler
+    iframe.onerror = function() {
+      console.error('AI Chat Widget: Failed to load iframe from', config.widgetUrl);
+    };
+    
+    iframe.onload = function() {
+      console.log('AI Chat Widget: Iframe loaded successfully');
+    };
+    
+    container.appendChild(iframe);
+    document.body.appendChild(container);
+    
+    // Listen for messages from iframe
+    window.addEventListener('message', handleMessage);
+  }
+  
+  /**
+   * Toggle widget visibility
+   */
+  function toggleWidget() {
+    isOpen = !isOpen;
+    
+    if (container) {
+      container.style.display = isOpen ? 'block' : 'none';
+    }
+    
+    // Update button visual state to reflect widget state
+    if (button) {
+      button.setAttribute('aria-label', isOpen ? 'Close chat' : 'Open chat');
+      
+      // Visual state indicator: change opacity and shadow when active
+      if (isOpen) {
+        button.style.opacity = '0.7';
+        button.style.boxShadow = '0 4px 24px rgba(124,77,255,0.35)';
+      } else {
+        button.style.opacity = '1';
+        button.style.boxShadow = '0 4px 24px rgba(44,62,80,0.18)';
+      }
+    }
+    
+    // Notify iframe of state change
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage({
+        type: 'widget-state-change',
+        isOpen: isOpen
+      }, config.widgetUrl);
+    }
+  }
+  
+  /**
+   * Handle messages from iframe
+   */
+  function handleMessage(event: MessageEvent) {
+    // Security: Verify origin
+    const widgetOrigin = new URL(config.widgetUrl).origin;
+    if (event.origin !== widgetOrigin) {
+      return;
+    }
+    
+    const data = event.data;
+    if (!data || typeof data !== 'object') {
+      return;
+    }
+    
+    const type = data.type;
+    
+    switch (type) {
+      case 'widget-minimize':
+        if (isOpen) {
+          toggleWidget();
+        }
+        break;
+        
+      case 'widget-resize':
+        if (container && data.height) {
+          container.style.height = data.height + 'px';
+        }
+        break;
+        
+      case 'widget-ready':
+        console.log('AI Chat Widget loaded successfully');
+        break;
+    }
+  }
+  
+  /**
+   * Responsive handling
+   */
+  function handleResize() {
+    if (!container) return;
+    
+    const isMobile = window.innerWidth < 768;
+    
+    if (isMobile) {
+      container.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        z-index: ${config.zIndex};
+        display: ${isOpen ? 'block' : 'none'};
+        background: white;
+      `;
+    } else {
+      container.style.cssText = `
+        position: fixed;
+        ${config.position.includes('bottom') ? 'bottom: 32px;' : 'top: 32px;'}
+        ${config.position.includes('right') ? 'right: 32px;' : 'left: 32px;'}
+        width: ${config.width}px;
+        height: ${config.height}px;
+        max-width: calc(100vw - 40px);
+        max-height: calc(100vh - 120px);
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        z-index: ${config.zIndex};
+        display: ${isOpen ? 'block' : 'none'};
+        background: white;
+      `;
+    }
+  }
+  
+  /**
+   * Initialize widget on DOM ready
+   */
+  function init() {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+      return;
+    }
+    
+    createButton();
+    createWidget();
+    window.addEventListener('resize', handleResize);
+    handleResize();
+  }
+  
+  // Auto-initialize
+  init();
+  
+  // Public API
+  interface AIChatWidgetAPI {
+    open: () => void;
+    close: () => void;
+    toggle: () => void;
+    isOpen: () => boolean;
+  }
+  
+  (window as Window & { AIChatWidget?: AIChatWidgetAPI }).AIChatWidget = {
+    open: function() { 
+      if (!isOpen) toggleWidget(); 
+    },
+    close: function() { 
+      if (isOpen) toggleWidget(); 
+    },
+    toggle: toggleWidget,
+    isOpen: function() { 
+      return isOpen; 
+    },
+  };
+  
+})();

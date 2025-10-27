@@ -6,6 +6,43 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Widget route - allow cross-origin embedding (no X-Frame-Options header)
+# This enables the widget to be embedded on any external customer website
+[[headers]]
+  for = "/widget*"
+  [headers.values]
+    # X-Frame-Options intentionally omitted to allow cross-origin embedding
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Static pages - allow same-origin iframes for widget
+[[headers]]
+  for = "/en/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/pl/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Root pages
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# All other routes - deny iframe embedding for security
 [[headers]]
   for = "/*"
   [headers.values]

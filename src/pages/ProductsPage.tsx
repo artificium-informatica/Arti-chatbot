@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import PageLayout from './PageLayout';
+import WidgetScript from '../components/WidgetScript';
 import './ProductsPage.css';
 import CTAButton from '../components/CTAButton';
 
@@ -137,6 +138,7 @@ const ProductsPage: React.FC = () => {
           <a href={`/${locale}/contact`}>{t('cta.link')}</a> {t('cta.text')}
         </p>
       </section>
+      <WidgetScript />
     </PageLayout>
   );
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import PageLayout from './PageLayout';
+import WidgetScript from '../components/WidgetScript';
 import './AboutPage.css';
 
 const AboutPage: React.FC = () => {
@@ -161,6 +162,7 @@ const AboutPage: React.FC = () => {
           <a href={`/${locale}/contact`}>{t('cta.link')}</a> {t('cta.text')}
         </p>
       </section>      
+      <WidgetScript />
     </PageLayout>
   );
 };

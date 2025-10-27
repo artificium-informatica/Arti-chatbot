@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import PageLayout from './PageLayout';
+import WidgetScript from '../components/WidgetScript';
 import './ContactPage.css';
 
 const ContactPage: React.FC = () => {
@@ -162,6 +163,7 @@ const ContactPage: React.FC = () => {
           </p>
         </div>
       </section>
+      <WidgetScript />
     </PageLayout>
   );
 };
