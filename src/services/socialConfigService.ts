@@ -1,4 +1,4 @@
-import { FaPhone, FaEnvelope, FaCalendar, FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaPhone, FaEnvelope, FaCalendar, FaFacebook, FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
 
 // Maximum number of visible icons in the SocialBar
@@ -109,6 +109,18 @@ const ICON_REGISTRY: Record<string, IconDefinition> = {
       return import.meta.env.VITE_SOCIAL_LINKEDIN || 'https://www.linkedin.com/company/artificium-informatica';
     },
     getAriaLabel: () => 'Visit our LinkedIn page',
+  },
+  github: {
+    id: 'github',
+    icon: FaGithub,
+    label: 'GitHub',
+    tooltip: 'Visit our GitHub',
+    hoverColor: '#333',
+    external: true,
+    getHref: () => {
+      return import.meta.env.VITE_SOCIAL_GITHUB || 'https://github.com/';
+    },
+    getAriaLabel: () => 'Visit our GitHub profile',
   },
 };
 

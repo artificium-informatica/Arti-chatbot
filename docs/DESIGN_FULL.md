@@ -188,7 +188,7 @@ This document outlines the complete design for a React + TypeScript AI-powered V
 - **Responsibility**: Social media and contact icons bar
 - **Key Features**:
   - Configurable icon selection via `VITE_SOCIAL_ICONS_ORDER` (max 4 icons)
-  - Supports: phone, email, video booking, Facebook, Instagram, LinkedIn
+  - Supports: phone, email, video booking, Facebook, Instagram, LinkedIn, GitHub
   - Responsive design with hover effects
   - Environment-driven contact information
   - Automatic invalid icon filtering
@@ -637,6 +637,7 @@ VITE_SOCIAL_BOOK_VIDEO_URL=https://cal.com/username
 VITE_SOCIAL_FACEBOOK=https://facebook.com/page
 VITE_SOCIAL_INSTAGRAM=https://instagram.com/profile
 VITE_SOCIAL_LINKEDIN=https://linkedin.com/in/username
+VITE_SOCIAL_GITHUB=https://github.com/username
 ```
 
 ### Backend Environment Variables
@@ -686,7 +687,7 @@ THROTTLING_QUEUE_LENGTH=15
 
 #### SocialBar Configuration
 - **VITE_SOCIAL_ICONS_ORDER** (comma-separated, default: `phone,email,facebook,instagram`): Icon selection and order (max 4)
-  - Available icons: `phone`, `email`, `video`, `facebook`, `instagram`, `linkedin`
+  - Available icons: `phone`, `email`, `video`, `facebook`, `instagram`, `linkedin`, `github`
 - **VITE_SOCIAL_PHONE**: Phone number with country code
 - **VITE_SOCIAL_EMAIL**: Contact email address
 - **VITE_SOCIAL_EMAIL_SUBJECT**: Default email subject line
@@ -694,6 +695,7 @@ THROTTLING_QUEUE_LENGTH=15
 - **VITE_SOCIAL_FACEBOOK**: Facebook page URL
 - **VITE_SOCIAL_INSTAGRAM**: Instagram profile URL
 - **VITE_SOCIAL_LINKEDIN**: LinkedIn profile URL
+- **VITE_SOCIAL_GITHUB**: GitHub profile URL
 
 #### Chat Behavior Configuration
 - **CUSTOM_SYSTEM_PROMPT** (boolean, default: `true`): Enable custom system prompts with domain expertise
