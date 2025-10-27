@@ -31,26 +31,26 @@
 }
 
 /* Mobile: Full width in menu */
-@media (max-width: 767px) {
+@media (max-width: 1249px) {
   .cta-button-mobile {
     width: 100%;
     margin-top: 1rem;
   }
 }
 
-/* Tablet optimization (768px - 1024px) - compact button */
-@media (min-width: 768px) and (max-width: 1024px) {
+/* Desktop (≥1250px) - Standard button in navigation */
+@media (min-width: 1250px) {
   .cta-button {
-    padding: 10px 16px; /* Reduced from 12px 24px */
-    font-size: 0.9375rem; /* Slightly smaller */
+    padding: 12px 24px;
+    font-size: 1rem;
   }
 }
 
-/* Small tablet (768px - 900px) - more compact */
-@media (min-width: 768px) and (max-width: 900px) {
+/* Large desktop (≥1400px) - More comfortable sizing */
+@media (min-width: 1400px) {
   .cta-button {
-    padding: 10px 12px;
-    font-size: 0.875rem; /* 14px */
+    padding: 12px 28px;
+    font-size: 1.0625rem;
   }
 }
 

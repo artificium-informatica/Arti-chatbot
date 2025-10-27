@@ -55,42 +55,41 @@
   outline-offset: 2px;
 }
 
-/* Hide on mobile */
-@media (max-width: 767px) {
+/* Hide on screens below 1250px - use hamburger menu instead */
+@media (max-width: 1249px) {
   .desktop-nav {
     display: none;
   }
 }
 
-/* Tablet optimization (768px - 1024px) - reduce spacing to prevent overflow */
-@media (min-width: 768px) and (max-width: 1024px) {
+/* Desktop optimization (≥1250px) - Full spacing for comfortable navigation */
+@media (min-width: 1250px) {
   .desktop-nav {
-    gap: 1rem; /* Reduced from 2rem */
+    gap: 2rem;
   }
   
   .desktop-nav-items {
-    gap: 0.75rem; /* Reduced from 1.5rem */
+    gap: 1.5rem;
   }
   
   .desktop-nav-link {
-    padding: 0.5rem 0.75rem; /* Reduced horizontal padding */
-    font-size: 0.9375rem; /* Slightly smaller font */
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
   }
 }
 
-/* Small tablet (768px - 900px) - even tighter spacing */
-@media (min-width: 768px) and (max-width: 900px) {
+/* Large desktop (≥1400px) - Extra comfortable spacing */
+@media (min-width: 1400px) {
   .desktop-nav {
-    gap: 0.75rem;
+    gap: 2.5rem;
   }
   
   .desktop-nav-items {
-    gap: 0.5rem;
+    gap: 2rem;
   }
   
   .desktop-nav-link {
-    padding: 0.5rem 0.5rem;
-    font-size: 0.875rem; /* 14px */
+    padding: 0.5rem 1.25rem;
   }
 }
 

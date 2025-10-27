@@ -31,7 +31,7 @@ export function LanguageSwitcher({ variant = 'header' }: LanguageSwitcherProps) 
   
   return (
     <div className={`language-switcher language-switcher--${variant}`}>
-      <span className="language-switcher__label">{t('footer.language')}</span>
+      {/* <span className="language-switcher__label">{t('footer.language')}</span> */}
       <button
         className={`language-switcher__button ${currentLocale === 'en' ? 'active' : ''}`}
         onClick={() => switchLanguage('en')}

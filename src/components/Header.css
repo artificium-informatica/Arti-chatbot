@@ -53,7 +53,7 @@
 }
 
 .header-content {
-  max-width: 1200px;  /* Expanded from 800px for navigation */
+  max-width: 1250px;  /* Expanded from 800px for navigation */
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -108,7 +108,7 @@
 }
 
 .logo-image {
-  height: 2.5rem; /* 40px - standard header logo size */
+  height: 3rem; /* 40px - standard header logo size */
   width: auto;
   filter: brightness(1.1);
 }
@@ -154,8 +154,8 @@
   margin-left: auto;
 }
 
-/* Desktop Layout (≥768px) */
-@media (min-width: 768px) {
+/* Desktop Layout (≥1250px) - Show full desktop navigation */
+@media (min-width: 1250px) {
   .header-content.with-nav {
     justify-content: space-between;
   }
@@ -175,7 +175,6 @@
     align-items: center;
   }
   
-  /* Optional: Hide subtitle on desktop to save space */
   .header-text {
     align-items: flex-start;
   }
@@ -185,49 +184,77 @@
   }
 }
 
-/* Tablet optimization (768px - 1024px) - reduce padding to save space */
-@media (min-width: 768px) and (max-width: 1024px) {
+/* Tablet optimization (768px - 1249px) - Use hamburger menu, optimize logo/title */
+@media (min-width: 768px) and (max-width: 1249px) {
   .header {
-    padding: 0.625rem 1rem; /* Reduced from 2rem */
+    padding: 0.625rem 1.5rem;
   }
   
   .header-content {
-    gap: 0.75rem; /* Reduced gap */
+    gap: 1rem;
   }
   
   .header-logo-text-wrapper {
-    gap: 1rem; /* Reduced from 30px */
+    gap: 1.25rem;
   }
   
   .header-title {
-    font-size: 1.25rem; /* Slightly smaller */
+    font-size: 1.35rem;
   }
   
   .logo-image {
-    height: 2rem; /* Slightly smaller */
+    height: 2.75rem;
   }
 }
 
-/* Small tablet (768px - 900px) - tighter spacing */
-@media (min-width: 768px) and (max-width: 900px) {
+/* Medium tablet (900px - 1249px) - More comfortable spacing */
+@media (min-width: 900px) and (max-width: 1249px) {
   .header {
-    padding: 0.5rem 0.75rem;
+    padding: 0.625rem 2rem;
   }
   
   .header-content {
-    gap: 0.5rem;
+    gap: 1.25rem;
   }
   
   .header-logo-text-wrapper {
-    gap: 0.75rem;
+    gap: 1.5rem;
   }
   
   .header-title {
-    font-size: 1.125rem;
+    font-size: 1.4rem;
+  }
+  
+  .logo-image {
+    height: 2.85rem;
   }
 }
 
-@media (max-width: 768px) {
+/* Small tablet (768px - 899px) - Tighter spacing */
+@media (min-width: 768px) and (max-width: 899px) {
+  .header {
+    padding: 0.5rem 1rem;
+  }
+  
+  .header-content {
+    gap: 0.75rem;
+  }
+  
+  .header-logo-text-wrapper {
+    gap: 1rem;
+  }
+  
+  .header-title {
+    font-size: 1.25rem;
+  }
+  
+  .logo-image {
+    height: 2.5rem;
+  }
+}
+
+/* Mobile (< 768px) - Hamburger menu visible */
+@media (max-width: 767px) {
   .header {
     padding: 0.5rem 1rem;
   }
@@ -245,7 +272,7 @@
   }
   
   .logo-image {
-    height: 2rem;
+    height: 2.5rem;
   }
   
   .header-title {

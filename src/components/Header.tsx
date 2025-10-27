@@ -68,7 +68,7 @@ const Header: React.FC = () => {
             aria-label={t('nav.home')}
             title={t('nav.home')}
           >
-            <img src="/AI_logo_blue.svg" alt="AI Logo" className="logo-image" />
+            <img src="/AI_logo_blue.svg" alt="Aritficium Informatica Logo" className="logo-image" />
           </div>
           <div 
             className="header-text clickable-title" 

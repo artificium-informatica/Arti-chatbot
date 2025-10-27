@@ -43,8 +43,8 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
-/* Hide on desktop */
-@media (min-width: 768px) {
+/* Hide on desktop (≥1250px) - visible on tablets and mobile */
+@media (min-width: 1250px) {
   .hamburger-button {
     display: none;
   }

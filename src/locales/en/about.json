@@ -60,7 +60,9 @@
       "item4Label": "Polish Advantage:",
       "item4": "European data protection standards, competitive pricing, and cultural alignment",
       "item5Label": "Google Certified Expertise:",
-      "item5": "Official ML Engineer certification ensures cutting-edge AI implementation"
+      "item5": "Official ML Engineer certification ensures cutting-edge AI implementation",
+      "item5Image": "/google_ml_certificate.png",
+      "item5ImageAlt": "Google Machine Learning Engineer Certificate"
     },
     "competitive": {
       "title": "Competitive Differentiators",
@@ -68,10 +70,12 @@
       "item1": "Fortune 500 experience with startup agility",
       "item2Label": "Open Source Leadership:",
       "item2": "Active community contributor with 10+ public projects",
-      "item3Label": "Strategic Partnerships:",
-      "item3": "Extended capabilities through EXPinIT and technology alliances",
-      "item4Label": "Transparent Pricing:",
-      "item4": "No hidden costs, clear deliverables, honest timelines"
+      "item3Label": "Transparent Pricing:",
+      "item3": "No hidden costs, clear deliverables, honest timelines",
+      "item4Label": "Strategic Partnerships:",
+      "item4": "Extended capabilities through EXPinIT and technology alliances",
+      "item4Image": "/expinit_small.png",
+      "item4ImageAlt": "EXPinIT Partner Logo"
     }
   },
   "track": {

@@ -63,7 +63,9 @@
       "item4Label": "Polska przewaga:",
       "item4": "Europejskie standardy ochrony danych, konkurencyjne ceny i zrozumienie lokalnego kontekstu biznesowego",
       "item5Label": "Certyfikacja z technologii Google:",
-      "item5": "Oficjalny certyfikat Machine Learning Engineer gwarantuje stosowanie najlepszych prakty AI"
+      "item5": "Oficjalny certyfikat Machine Learning Engineer gwarantuje stosowanie najlepszych prakty AI",
+      "item5Image": "/google_ml_certificate.png",
+      "item5ImageAlt": "Certyfikat Google Machine Learning Engineer"
     },
     "competitive": {
       "title": "Nasze przewagi konkurencyjne",
@@ -71,10 +73,12 @@
       "item1": "Wiedza z projektów dla firm Fortune 500 połączona ze zwinnością startupu",
       "item2Label": "Projekty open source:",
       "item2": "Aktywny wkład w społeczność – ponad 10 publicznych projektów na GitHub",
-      "item3Label": "Partnerstwa strategiczne:",
-      "item3": "Rozszerzone możliwości dzięki współpracy z EXPinIT i partnerami technologicznymi",
-      "item4Label": "Przejrzyste ceny:",
-      "item4": "Zero ukrytych kosztów, jasne założenia, uczciwe terminy"
+      "item3Label": "Przejrzyste ceny:",
+      "item3": "Zero ukrytych kosztów, jasne założenia, uczciwe terminy",
+      "item4Label": "Partnerstwa strategiczne:",
+      "item4": "Rozszerzone możliwości dzięki współpracy z EXPinIT i partnerami technologicznymi",
+      "item4Image": "/expinit_small.png",
+      "item4ImageAlt": "Logo partnera EXPinIT"
     }
   },
   "track": {

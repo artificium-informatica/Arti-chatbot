@@ -72,7 +72,18 @@ const AboutPage: React.FC = () => {
             <li><strong>{t('whyChoose.uniqueValue.item2Label')}</strong> {t('whyChoose.uniqueValue.item2')}</li>
             <li><strong>{t('whyChoose.uniqueValue.item3Label')}</strong> {t('whyChoose.uniqueValue.item3')}</li>
             <li><strong>{t('whyChoose.uniqueValue.item4Label')}</strong> {t('whyChoose.uniqueValue.item4')}</li>
-            <li><strong>{t('whyChoose.uniqueValue.item5Label')}</strong> {t('whyChoose.uniqueValue.item5')}</li>
+            <li>
+              <strong>{t('whyChoose.uniqueValue.item5Label')}</strong> {t('whyChoose.uniqueValue.item5')}
+              <div className="certificate-image-container">
+                <img 
+                  src={t('whyChoose.uniqueValue.item5Image')} 
+                  alt={t('whyChoose.uniqueValue.item5ImageAlt')}
+                  className="certificate-image"
+                  width="240"
+                  height="240"
+                />
+              </div>
+            </li>
           </ul>
         </div>
 
@@ -82,7 +93,18 @@ const AboutPage: React.FC = () => {
             <li><strong>{t('whyChoose.competitive.item1Label')}</strong> {t('whyChoose.competitive.item1')}</li>
             <li><strong>{t('whyChoose.competitive.item2Label')}</strong> {t('whyChoose.competitive.item2')}</li>
             <li><strong>{t('whyChoose.competitive.item3Label')}</strong> {t('whyChoose.competitive.item3')}</li>
-            <li><strong>{t('whyChoose.competitive.item4Label')}</strong> {t('whyChoose.competitive.item4')}</li>
+            <li>
+              <strong>{t('whyChoose.competitive.item4Label')}</strong> {t('whyChoose.competitive.item4')}
+              <div className="partner-logo-container">
+                <img 
+                  src={t('whyChoose.competitive.item4Image')} 
+                  alt={t('whyChoose.competitive.item4ImageAlt')}
+                  className="partner-logo"
+                  width="619"
+                  height="242"
+                />
+              </div>
+            </li>
           </ul>
         </div>
       </section>
