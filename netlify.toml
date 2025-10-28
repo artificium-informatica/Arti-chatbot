@@ -6,6 +6,46 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Widget route - allow cross-origin embedding (no X-Frame-Options header)
+# This enables the widget to be embedded on any external customer website
+[[headers]]
+  for = "/widget*"
+  [headers.values]
+    # X-Frame-Options intentionally omitted to allow cross-origin embedding  
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Static pages - allow same-origin iframes for widget
+# X-Frame-Options = "SAMEORIGIN" means your page can only be displayed in an iframe or frame if the parent page is from the same origin (domain, protocol, and port). Any attempt to embed your page from a different site will be blocked by the browser.
+[[headers]]
+  for = "/en/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/pl/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Root pages
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# All other routes - deny iframe embedding for security
+# Using Content-Security-Policy to allow my own site ('self') and https://artificiuminformatica.pl to embed my pages in an iframe. All other sites are blocked from embedding.
+# X-Frame-Options = "DENY" means that browsers will block your page from being displayed inside any iframe or frame, regardless of the parent site's origin. This is a security measure to prevent clickjacking and unauthorized embedding. No site (including your own) can embed the page in an iframe when this header is set to DENY
 [[headers]]
   for = "/*"
   [headers.values]
@@ -13,6 +53,8 @@
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "frame-ancestors 'self' https://artificiuminformatica.pl"
+
 
 [[headers]]
   for = "/api/*"

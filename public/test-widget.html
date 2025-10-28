@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Widget - Integration Test</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .dev-notice {
+      background: #ff6b6b;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .dev-notice a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 20px 40px 20px;
+    }
+
+    .header {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 1.2em;
+    }
+
+    .content {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+    }
+
+    h3 {
+      color: #764ba2;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      font-size: 1.4em;
+    }
+
+    p {
+      margin-bottom: 1.2em;
+      color: #555;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .feature-card {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+    }
+
+    .feature-card h4 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 0.95em;
+      margin-bottom: 0;
+    }
+
+    .code-block {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    .code-block code {
+      color: #f8f8f2;
+    }
+
+    .controls {
+      background: #f0f4ff;
+      padding: 25px;
+      border-radius: 8px;
+      margin: 30px 0;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #764ba2;
+      box-shadow: 0 2px 8px rgba(118, 75, 162, 0.3);
+    }
+
+    .btn-secondary:hover {
+      background: #643e8b;
+      box-shadow: 0 4px 12px rgba(118, 75, 162, 0.4);
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 15px;
+      background: white;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    .footer {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .content {
+        padding: 25px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Development Notice -->
+  <div class="dev-notice">
+    ⚠️ DEVELOPMENT NOTE: This test page should be served from a DIFFERENT origin than the widget (e.g., Live Server on port 5500). 
+    Do NOT load from http://localhost:8888 - use Live Server or another local server instead.
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>🤖 AI Chat Widget Test</h1>
+      <p class="subtitle">Testing the embeddable chat widget integration</p>
+    </div>
+
+    <div class="content">
+      <h2>Welcome to the Widget Test Page</h2>
+      <p>
+        This page demonstrates the AI Chat Widget embedded on a customer website. 
+        The widget appears as a floating button in the bottom-right corner of the page.
+      </p>
+
+      <h3>How It Works</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>🚀 Easy Integration</h4>
+          <p>Just one line of code to add the widget to any website</p>
+        </div>
+        <div class="feature-card">
+          <h4>💬 Floating Button</h4>
+          <p>Non-intrusive button that opens the chat when clicked</p>
+        </div>
+        <div class="feature-card">
+          <h4>📱 Responsive</h4>
+          <p>Adapts to desktop and mobile devices automatically</p>
+        </div>
+        <div class="feature-card">
+          <h4>🔒 Secure</h4>
+          <p>Runs in isolated iframe with proper security measures</p>
+        </div>
+      </div>
+
+      <h3>Integration Code</h3>
+      <p>The widget is loaded with a single script tag:</p>
+      <div class="code-block">
+        <code>&lt;script src="http://localhost:8888/widget.js"&gt;&lt;/script&gt;</code>
+      </div>
+
+      <h3>Interactive Controls</h3>
+      <div class="controls">
+        <p><strong>Test the widget JavaScript API:</strong></p>
+        <div class="button-group">
+          <button class="btn" onclick="openWidget()">Open Widget</button>
+          <button class="btn" onclick="closeWidget()">Close Widget</button>
+          <button class="btn" onclick="toggleWidget()">Toggle Widget</button>
+          <button class="btn btn-secondary" onclick="checkStatus()">Check Status</button>
+        </div>
+        <div class="status" id="status">
+          Click "Check Status" to see if the widget is open or closed.
+        </div>
+      </div>
+
+      <h3>Optional Configuration</h3>
+      <p>You can customize the widget appearance by setting configuration before loading the script:</p>
+      <div class="code-block">
+<code>&lt;script&gt;
+  window.AIChatWidgetConfig = {
+    position: 'bottom-right',
+    buttonColor: '#667eea',
+    buttonText: '💬',
+    width: 400,
+    height: 600,
+    startOpen: false
+  };
+&lt;/script&gt;
+&lt;script src="http://localhost:8888/widget.js"&gt;&lt;/script&gt;</code>
+      </div>
+
+      <h3>Features</h3>
+      <ul style="margin-left: 20px; color: #555;">
+        <li style="margin-bottom: 10px;">Full chat functionality in an iframe</li>
+        <li style="margin-bottom: 10px;">Click the floating button to open/close the chat</li>
+        <li style="margin-bottom: 10px;">Click the minimize button inside the chat to close it</li>
+        <li style="margin-bottom: 10px;">Automatically switches to fullscreen on mobile devices</li>
+        <li style="margin-bottom: 10px;">No CSS/JavaScript conflicts with your website</li>
+        <li style="margin-bottom: 10px;">Customizable colors, position, and size</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <p>AI Chat Widget Demo • Powered by Netlify Functions • <a href="/">Back to Main Site</a></p>
+    </div>
+  </div>
+
+  <!-- Widget Integration - SINGLE LINE -->
+  <script src="http://localhost:8888/widget.js"></script>
+
+  <!-- Optional: Custom Configuration (commented out - uncomment to test) -->
+  <!--
+  <script>
+    window.AIChatWidgetConfig = {
+      position: 'bottom-right',
+      buttonColor: '#667eea',
+      buttonText: '💬',
+      startOpen: false,
+    };
+  </script>
+  -->
+
+  <!-- JavaScript API Demo -->
+  <script>
+    function openWidget() {
+      if (window.AIChatWidget) {
+        window.AIChatWidget.open();
+        updateStatus('Widget opened via API');
+      } else {
+        updateStatus('Error: Widget API not available');
+      }
+    }
+
+    function closeWidget() {
+      if (window.AIChatWidget) {
+        window.AIChatWidget.close();
+        updateStatus('Widget closed via API');
+      } else {
+        updateStatus('Error: Widget API not available');
+      }
+    }
+
+    function toggleWidget() {
+      if (window.AIChatWidget) {
+        window.AIChatWidget.toggle();
+        updateStatus('Widget toggled via API');
+      } else {
+        updateStatus('Error: Widget API not available');
+      }
+    }
+
+    function checkStatus() {
+      if (window.AIChatWidget) {
+        const isOpen = window.AIChatWidget.isOpen();
+        updateStatus(`Widget is currently: ${isOpen ? 'OPEN' : 'CLOSED'}`);
+      } else {
+        updateStatus('Error: Widget API not available');
+      }
+    }
+
+    function updateStatus(message) {
+      const statusEl = document.getElementById('status');
+      const timestamp = new Date().toLocaleTimeString();
+      statusEl.textContent = `[${timestamp}] ${message}`;
+    }
+
+    // Listen for messages from widget
+    window.addEventListener('message', function(event) {
+      // In production, verify event.origin
+      if (event.data && event.data.type) {
+        console.log('Received message from widget:', event.data);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -144,8 +144,8 @@
   margin-top: auto; /* Push to bottom if space allows */
 }
 
-/* Hide menu on desktop (≥1250px) - use desktop navigation instead */
-@media (min-width: 1250px) {
+/* Hide menu on desktop (≥1150px) - use desktop navigation instead */
+@media (min-width: 1150px) {
   .nav-menu,
   .nav-backdrop {
     display: none !important;

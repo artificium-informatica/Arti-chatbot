@@ -53,7 +53,7 @@
 }
 
 .header-content {
-  max-width: 1250px;  /* Expanded from 800px for navigation */
+  max-width: 1150px;  /* Expanded from 800px for navigation */
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -154,8 +154,8 @@
   margin-left: auto;
 }
 
-/* Desktop Layout (≥1250px) - Show full desktop navigation */
-@media (min-width: 1250px) {
+/* Desktop Layout (≥1150px) - Show full desktop navigation */
+@media (min-width: 1150px) {
   .header-content.with-nav {
     justify-content: space-between;
   }
@@ -184,8 +184,8 @@
   }
 }
 
-/* Tablet optimization (768px - 1249px) - Use hamburger menu, optimize logo/title */
-@media (min-width: 768px) and (max-width: 1249px) {
+/* Tablet optimization (768px - 1149px) - Use hamburger menu, optimize logo/title */
+@media (min-width: 768px) and (max-width: 1149px) {
   .header {
     padding: 0.625rem 1.5rem;
   }
@@ -207,8 +207,8 @@
   }
 }
 
-/* Medium tablet (900px - 1249px) - More comfortable spacing */
-@media (min-width: 900px) and (max-width: 1249px) {
+/* Medium tablet (900px - 1149px) - More comfortable spacing */
+@media (min-width: 900px) and (max-width: 1149px) {
   .header {
     padding: 0.625rem 2rem;
   }

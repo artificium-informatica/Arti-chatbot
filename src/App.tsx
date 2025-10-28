@@ -1,13 +1,7 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Header from './components/Header';
-import ChatArea from './components/ChatArea';
-import MessageInput from './components/MessageInput';
-import SocialBar from './components/SocialBar';
-import Footer from './components/Footer';
-import ChatProvider from './contexts/ChatContext';
-import ModelSelectionProvider from './contexts/ModelSelectionContext';
+import WidgetLayout from './components/WidgetLayout';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ProductsPage from './pages/ProductsPage';
@@ -16,21 +10,6 @@ import ContactPage from './pages/ContactPage';
 import LandingPage from './pages/LandingPage';
 import { updatePageMeta, pageSEO } from './services/seoService';
 import './App.css';
-
-// Chat Layout Component
-const ChatLayout = () => (
-  <ModelSelectionProvider>
-    <ChatProvider>
-      <div className="app">
-        <Header />
-        <ChatArea />
-        <MessageInput />
-        <SocialBar />
-        <Footer />
-      </div>
-    </ChatProvider>
-  </ModelSelectionProvider>
-);
 
 // Root redirect component for language detection
 function RootRedirect() {
@@ -63,9 +42,6 @@ function LocalizedApp({ locale }: LocalizedAppProps) {
   
   // Check if static pages are enabled
   const staticPagesEnabled = import.meta.env.VITE_ENABLE_STATIC_PAGES !== 'false';
-  
-  // Get configurable chat route (defaults to '/')
-  const chatRoute = import.meta.env.VITE_CHAT_ROUTE || '/';
 
   // Update language and document attributes
   useEffect(() => {
@@ -81,7 +57,7 @@ function LocalizedApp({ locale }: LocalizedAppProps) {
     const path = location.pathname;
     
     // Update meta tags for home/landing page
-    if (path.endsWith('/') && chatRoute !== '/') {
+    if (path.endsWith('/')) {
       updatePageMeta({
         title: pageSEO.home.title,
         description: pageSEO.home.description,
@@ -93,21 +69,18 @@ function LocalizedApp({ locale }: LocalizedAppProps) {
 
     // Scroll to top on route change
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location, chatRoute]);
+  }, [location]);
 
-  // If static pages are disabled, always show chat
+  // If static pages are disabled, redirect to home
   if (!staticPagesEnabled) {
-    return <ChatLayout />;
+    return <Navigate to="/" replace />;
   }
 
   // Render routes for this locale
   return (
     <Routes>
-      {/* Chat route (configurable, defaults to '/') */}
-      <Route path={chatRoute} element={<ChatLayout />} />
-      
-      {/* Landing page - only show if chat is NOT at root */}
-      {chatRoute !== '/' && <Route path="/" element={<LandingPage />} />}
+      {/* Landing page at root */}
+      <Route path="/" element={<LandingPage />} />
       
       {/* Static pages */}
       <Route path="/about" element={<AboutPage />} />
@@ -116,8 +89,8 @@ function LocalizedApp({ locale }: LocalizedAppProps) {
       <Route path="/pricing" element={<PricingPage />} />
       <Route path="/contact" element={<ContactPage />} />
       
-      {/* 404 Fallback - redirect to chat route */}
-      <Route path="*" element={<Navigate to={chatRoute} replace />} />
+      {/* 404 Fallback - redirect to home */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
@@ -126,6 +99,13 @@ function App() {
   // Render locale-based routes
   return (
     <Routes>
+      {/*
+        Widget route: serves the iframe content for the embeddable widget.
+        This route is accessed via the widget.js launcher script and is not locale-prefixed.
+        Do not remove or restrict this route unless you are deprecating the widget integration.
+      */}
+      <Route path="/widget" element={<WidgetLayout />} />
+      
       <Route path="/en/*" element={<LocalizedApp locale="en" />} />
       <Route path="/pl/*" element={<LocalizedApp locale="pl" />} />
       <Route path="/" element={<RootRedirect />} />

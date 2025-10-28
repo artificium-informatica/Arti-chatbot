@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PageLayout from './PageLayout';
+import WidgetScript from '../components/WidgetScript';
 import './LandingPage.css';
 
 const LandingPage: React.FC = () => {
@@ -218,6 +219,7 @@ const LandingPage: React.FC = () => {
           </div>
         </section>
       </main>
+      <WidgetScript />
     </PageLayout>
   );
 };

@@ -55,15 +55,15 @@
   outline-offset: 2px;
 }
 
-/* Hide on screens below 1250px - use hamburger menu instead */
-@media (max-width: 1249px) {
+/* Hide on screens below 1150px - use hamburger menu instead */
+@media (max-width: 1149px) {
   .desktop-nav {
     display: none;
   }
 }
 
-/* Desktop optimization (≥1250px) - Full spacing for comfortable navigation */
-@media (min-width: 1250px) {
+/* Desktop optimization (≥1150px) - Full spacing for comfortable navigation */
+@media (min-width: 1150px) {
   .desktop-nav {
     gap: 2rem;
   }
