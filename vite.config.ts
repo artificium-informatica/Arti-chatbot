@@ -14,16 +14,20 @@ export default defineConfig({
         server.middlewares.use('/widget.js', (_req, res) => {
           const widgetPath = resolve(__dirname, 'dist/widget.js')
           
-          // Check if widget.js exists in dist
-          if (fs.existsSync(widgetPath)) {
-            res.setHeader('Content-Type', 'application/javascript')
-            res.setHeader('Cache-Control', 'no-cache')
-            const content = fs.readFileSync(widgetPath, 'utf-8')
-            res.end(content)
-          } else {
-            res.statusCode = 404
-            res.end('Widget not built yet. Run: npm run build')
-          }
+          // Check if widget.js exists in dist asynchronously
+          fs.promises.stat(widgetPath)
+            .then(() => {
+              res.setHeader('Content-Type', 'application/javascript')
+              res.setHeader('Cache-Control', 'no-cache')
+              return fs.promises.readFile(widgetPath, 'utf-8')
+            })
+            .then((content) => {
+              res.end(content)
+            })
+            .catch((err) => {
+              res.statusCode = 404
+              res.end('Widget not built yet. Run: npm run build\nError: ' + err.message)
+            })
         })
       }
     }

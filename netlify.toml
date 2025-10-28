@@ -9,7 +9,7 @@
 # Widget route - allow cross-origin embedding (no X-Frame-Options header)
 # This enables the widget to be embedded on any external customer website
 [[headers]]
-  for = "/widget*"
+  for = "/widget.js"
   [headers.values]
     # X-Frame-Options intentionally omitted to allow cross-origin embedding
     X-XSS-Protection = "1; mode=block"

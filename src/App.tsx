@@ -99,7 +99,11 @@ function App() {
   // Render locale-based routes
   return (
     <Routes>
-      {/* Widget route - no locale prefix, always available */}
+      {/*
+        Widget route: serves the iframe content for the embeddable widget.
+        This route is accessed via the widget.js launcher script and is not locale-prefixed.
+        Do not remove or restrict this route unless you are deprecating the widget integration.
+      */}
       <Route path="/widget" element={<WidgetLayout />} />
       
       <Route path="/en/*" element={<LocalizedApp locale="en" />} />

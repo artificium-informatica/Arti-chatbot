@@ -7,18 +7,31 @@ const WidgetHeader = () => {
   const handleMinimize = () => {
     // Notify parent window to close widget
     if (window.parent !== window) {
-      // Get the origin from the referrer or use wildcard only if unavoidable
-      // In production, this should be configured via environment variable
-      const targetOrigin = document.referrer 
-        ? new URL(document.referrer).origin 
-        : '*'; // Fallback to wildcard if referrer not available
-      
-      window.parent.postMessage(
-        {
-          type: 'widget-minimize'
-        },
-        targetOrigin
-      );
+      // Prefer explicit origin from env, then referrer, otherwise log and skip
+      const envOrigin = import.meta.env.VITE_PARENT_ORIGIN;
+      let targetOrigin: string | undefined;
+      if (envOrigin) {
+        targetOrigin = envOrigin;
+      } else if (document.referrer) {
+        try {
+          targetOrigin = new URL(document.referrer).origin;
+        } catch (e) {
+          console.warn('WidgetHeader: Unable to parse document.referrer for postMessage origin.', e);
+        }
+      }
+      if (targetOrigin) {
+        window.parent.postMessage(
+          {
+            type: 'widget-minimize'
+          },
+          targetOrigin
+        );
+      } else {
+        console.warn(
+          'WidgetHeader: Unable to determine parent window origin for postMessage. Message not sent. ' +
+          'Set VITE_PARENT_ORIGIN in environment for secure communication.'
+        );
+      }
     }
   };
 

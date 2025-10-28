@@ -24,7 +24,8 @@
   };
   
   // Merge with user config if provided
-  const config = Object.assign({}, defaultConfig, (window as Window & { AIChatWidgetConfig?: Record<string, unknown> }).AIChatWidgetConfig || {});
+  type AIChatWidgetWindow = Window & { AIChatWidgetConfig?: Record<string, unknown>, AIChatWidget?: AIChatWidgetAPI };
+  const config = Object.assign({}, defaultConfig, (window as AIChatWidgetWindow).AIChatWidgetConfig || {});
   
   // Set widget URL to current script's origin
   if (!config.widgetUrl) {
@@ -51,7 +52,7 @@
     const subtitle = config.buttonSubtitle;
     const cta = config.buttonCta;
     
-    // Construct full image URL using the widget origin
+    // Construct full image URL using the widget origin (it loads from the netlify project hosting the widget)
     let photoUrl = photoName;
     if (!photoName.startsWith('http://') && !photoName.startsWith('https://') && !photoName.startsWith('data:')) {
       // Try to get script tag more reliably
@@ -60,11 +61,11 @@
       // Fallback: Find script with exact match to widget.js (with trailing slash check)
       if (!scriptTag) {
         const scripts = document.querySelectorAll('script[src]');
-        for (let i = 0; i < scripts.length; i++) {
-          const src = (scripts[i] as HTMLScriptElement).src;
+        for (const script of scripts) {
+          const src = (script as HTMLScriptElement).src;
           // Match only if ends with /widget.js or is exactly widget.js
           if (src.endsWith('/widget.js') || src.endsWith('/widget.js?') || src === 'widget.js') {
-            scriptTag = scripts[i] as HTMLScriptElement;
+            scriptTag = script as HTMLScriptElement;
             break;
           }
         }
@@ -412,7 +413,11 @@
     isOpen: () => boolean;
   }
   
-  (window as Window & { AIChatWidget?: AIChatWidgetAPI }).AIChatWidget = {
+  interface WindowWithAIChatWidget extends Window {  
+    AIChatWidget?: AIChatWidgetAPI;  
+  }  
+
+  (window as WindowWithAIChatWidget).AIChatWidget = { 
     open: function() { 
       if (!isOpen) toggleWidget(); 
     },

@@ -16,15 +16,19 @@ export function useWidgetCommunication() {
     // Get the parent origin from referrer
     const targetOrigin = document.referrer 
       ? new URL(document.referrer).origin 
-      : '*'; // Fallback to wildcard if referrer not available
+      : null; // Do not fallback to wildcard; require explicit origin
 
     // Notify parent that widget is ready
-    window.parent.postMessage(
-      {
-        type: 'widget-ready'
-      },
-      targetOrigin
-    );
+    if (targetOrigin) {
+      window.parent.postMessage(
+        {
+          type: 'widget-ready'
+        },
+        targetOrigin
+      );
+    } else {
+      console.warn('Widget: Unable to determine parent origin, not sending widget-ready message.');
+    }
 
     // Listen for messages from parent
     const handleMessage = (event: MessageEvent) => {
