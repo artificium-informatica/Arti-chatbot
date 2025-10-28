@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import CTAButton from './CTAButton';
+// import CTAButton from './CTAButton';
 import './DesktopNavigation.css';
 
 interface NavigationItem {
@@ -51,7 +51,7 @@ const DesktopNavigation: React.FC<DesktopNavigationProps> = ({ items = defaultNa
           </li>
         ))}
       </ul>
-      <CTAButton />
+      {/* <CTAButton /> */}
     </nav>
   );
 };

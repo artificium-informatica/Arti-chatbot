@@ -46,8 +46,8 @@
   margin-top: 1rem;
 }
 
-/* Screens below 1250px - Center alignment when used with hamburger menu */
-@media (max-width: 1249px) {
+/* Screens below 1150px - Center alignment when used with hamburger menu */
+@media (max-width: 1149px) {
   .language-switcher--header {
     margin-left: 0;
   }

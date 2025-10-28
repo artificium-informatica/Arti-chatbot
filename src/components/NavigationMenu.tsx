@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import CTAButton from './CTAButton';
+// import CTAButton from './CTAButton';
 import './NavigationMenu.css';
 
 interface NavigationMenuItem {
@@ -162,10 +162,11 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose, trigge
             </NavLink>
           ))}
           
-          {/* CTA Button for mobile users to access chat */}
+          {/* CTA Button for mobile users to access chat 
           <div className="nav-menu-cta">
             <CTAButton className="cta-button-mobile" />
           </div>
+          */}
         </div>
       </nav>
     </>

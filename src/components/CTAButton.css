@@ -31,15 +31,15 @@
 }
 
 /* Mobile: Full width in menu */
-@media (max-width: 1249px) {
+@media (max-width: 1149px) {
   .cta-button-mobile {
     width: 100%;
     margin-top: 1rem;
   }
 }
 
-/* Desktop (≥1250px) - Standard button in navigation */
-@media (min-width: 1250px) {
+/* Desktop (≥1150px) - Standard button in navigation */
+@media (min-width: 1150px) {
   .cta-button {
     padding: 12px 24px;
     font-size: 1rem;

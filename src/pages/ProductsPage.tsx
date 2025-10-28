@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import PageLayout from './PageLayout';
 import WidgetScript from '../components/WidgetScript';
 import './ProductsPage.css';
-import CTAButton from '../components/CTAButton';
+// import CTAButton from '../components/CTAButton';
 
 interface Feature {
   label: string;
@@ -39,9 +39,9 @@ const ProductsPage: React.FC = () => {
         <p className="product-tagline">
           {t('arti.tagline')}
         </p>
-        <p className="center-button">
+        {/* <p className="center-button">
           <CTAButton/>
-        </p>
+        </p> */}
         <div className="product-details">
           <h3>{t('arti.featuresTitle')}</h3>
           <ul className="feature-list">
