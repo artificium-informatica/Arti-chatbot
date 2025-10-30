@@ -5,7 +5,6 @@
 // is now stored in locale-specific JSON files under src/locales/{lang}/*.json
 // Each page accesses localized SEO data using t('seo.title'), t('seo.description'), etc.
 // 
-// The pageSEO object below is kept for backwards compatibility but is no longer used.
 
 interface PageMeta {
   title: string;
@@ -158,57 +157,10 @@ export const addStructuredData = (data: object): void => {
   document.head.appendChild(script);
 };
 
-/**
- * Page-specific SEO configurations
- */
-export const pageSEO = {
-  home: {
-    title: 'Artificium Informatica - AI-First Development Partner | Custom AI Solutions',
-    description: 'Artificium Informatica specializes in AI and software solutions. We help small and medium-sized companies turn AI technology into a real competitive advantage — making operations faster, smarter, and more efficient.',
-    keywords: 'AI solutions, artificial intelligence, custom AI development, conversational AI for websites, OpenAI integration, AI consulting Poland, chatbot for small business',
-    ogTitle: 'Artificium Informatica - Your AI-First Development Partner',
-    ogDescription: 'Transform your business with custom AI solutions. Expert AI development, conversational AI consulting, and intelligent automation.',
-  },
-  about: {
-    title: 'About Us - AI Solutions Company | Artificium Informatica',
-    description: 'Learn about Artificium Informatica - a modern Polish software company specializing in custom AI applications. Founded in 2024 by industry veteran Krzysztof Kućmierz, we\'re your AI-first development partner.',
-    keywords: 'AI company Poland, AI development team, conversational AI experts, Google Certified ML Engineer, AI consulting',
-    ogTitle: 'About Artificium Informatica - AI Development Experts',
-    ogDescription: 'Meet the team behind innovative AI solutions. Over 18 years of software expertise combined with cutting-edge AI technology.',
-  },
-  services: {
-    title: 'AI Development Services | Custom Solutions | Artificium Informatica',
-    description: 'Comprehensive AI-driven software solutions: Custom AI applications, SaaS platforms, enterprise systems, and technical consulting. From discovery to deployment with expert guidance.',
-    keywords: 'AI development services, custom AI applications, SaaS development, enterprise AI, OpenAI integration, conversational AI for websites, chatbot for small business',
-    ogTitle: 'AI Development Services - Custom Solutions & Consulting',
-    ogDescription: 'Transform your business with our AI services: Custom applications, intelligent automation, and strategic consulting.',
-  },
-  products: {
-    title: 'AI Products - Virtual Assistant & Audit Tools | Artificium Informatica',
-    description: 'Ready-to-deploy AI-powered products: Arti Virtual Assistant for customer engagement, Java Code Audit for security, and Network Infrastructure Audit for optimization.',
-    keywords: 'chatbot for small business, Arti chatbot, Java code audit, network audit, AI products, business automation, RAG technology',
-    ogTitle: 'AI-Powered Products - Virtual Assistant & Audit Solutions',
-    ogDescription: 'Deploy powerful AI solutions today: Customizable virtual assistants, automated code audits, and network analysis tools.',
-  },
-  pricing: {
-    title: 'Transparent Pricing - AI Development Costs | Artificium Informatica',
-    description: 'Clear, transparent pricing for AI development projects. Free consultation, flexible engagement models, and comprehensive support. Every project includes testing, documentation, and 90-day warranty.',
-    keywords: 'AI development pricing, software development costs, AI consulting rates, transparent pricing, project estimates',
-    ogTitle: 'AI Development Pricing - Transparent & Flexible',
-    ogDescription: 'Get clear pricing for your AI project. Free consultation, flexible models, and comprehensive warranties included.',
-  },
-  contact: {
-    title: 'Contact Us - Get Started with AI Solutions | Artificium Informatica',
-    description: 'Ready to transform your business with AI? Contact Artificium Informatica for a free consultation. Email us or book a call to discuss your project requirements.',
-    keywords: 'contact AI company, AI consultation, book consultation, AI project inquiry, get in touch',
-    ogTitle: 'Contact Artificium Informatica - Start Your AI Project',
-    ogDescription: 'Get in touch for a free AI consultation. Let\'s discuss how we can transform your business with intelligent solutions.',
-  },
-};
+
 
 export default {
   updatePageMeta,
   addStructuredData,
-  pageSEO,
   seoConfig,
 };

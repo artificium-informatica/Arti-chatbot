@@ -13,8 +13,7 @@
     buttonColor: import.meta.env.VITE_WIDGET_BUTTON_COLOR || '#2c3e50',
     buttonText: import.meta.env.VITE_WIDGET_BUTTON_TEXT || '💬',
     buttonPhoto: import.meta.env.VITE_WIDGET_BUTTON_PHOTO || 'Arti_icon.png',
-    buttonName: import.meta.env.VITE_WIDGET_BUTTON_NAME || 'Ask Arti',
-    buttonSubtitle: import.meta.env.VITE_WIDGET_BUTTON_SUBTITLE || 'Ask our AI virtual assistant about us, our products and services!',
+    buttonSubtitle: import.meta.env.VITE_WIDGET_BUTTON_SUBTITLE || 'Our Intelligent Assistant is ready to help you!',
     buttonCta: import.meta.env.VITE_WIDGET_BUTTON_CTA || 'Ask Arti',
     widgetUrl: '', // Will be set to current origin
     startOpen: false,
@@ -90,7 +89,7 @@
       width: 192px;
       background: #fff;
       border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(44,62,80,0.18);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
       z-index: ${config.zIndex};
       display: flex;
       flex-direction: column;
@@ -106,7 +105,7 @@
     button.addEventListener('mouseenter', function() {
       // Only apply hover effect if widget is closed
       if (!isOpen) {
-        button!.style.boxShadow = '0 8px 32px rgba(44,62,80,0.22)';
+        button!.style.boxShadow = '0 8px 32px rgba(0,0,0,0.12)';
         button!.style.transform = 'translateY(-2px) scale(1.03)';
       }
     });
@@ -114,9 +113,9 @@
       button!.style.transform = 'none';
       // Restore appropriate shadow based on state
       if (isOpen) {
-        button!.style.boxShadow = '0 4px 24px rgba(124,77,255,0.35)';
+        button!.style.boxShadow = '0 8px 32px rgba(0,0,0,0.12)';
       } else {
-        button!.style.boxShadow = '0 4px 24px rgba(44,62,80,0.18)';
+        button!.style.boxShadow = '0 8px 32px rgba(0,0,0,0.12)';
       }
     });
     button.addEventListener('click', toggleWidget);
@@ -130,14 +129,14 @@
     // Profile image
     const img = document.createElement('img');
     img.src = photoUrl;
-    img.alt = displayName;
+    img.alt = cta;
     img.style.cssText = `
       width: 58px;
       height: 58px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid #fff;
-      box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+      box-shadow: 0 8px 32px rgba(44,62,80,0.10);
       margin-bottom: 8px;
       background: #eee;
       display: block;
@@ -160,28 +159,16 @@
         font-size: 24px;
         font-weight: bold;
         border: 3px solid #fff;
-        box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+        box-shadow: 0 8px 32px rgba(44,62,80,0.10);
         margin-bottom: 8px;
       `;
       // Use first letter of display name or default emoji
-      fallback.textContent = displayName ? displayName.charAt(0).toUpperCase() : '💬';
+      fallback.textContent = displayName ? cta.charAt(0).toUpperCase() : '💬';
       // Replace image with fallback
       img.parentNode!.replaceChild(fallback, img);
     };
     
     button.appendChild(img);
-
-    // Name
-    const nameEl = document.createElement('div');
-    nameEl.textContent = displayName;
-    nameEl.style.cssText = `
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #2c3e50;
-      margin-bottom: 3px;
-      text-align: center;
-    `;
-    button.appendChild(nameEl);
 
     // Subtitle
     const subtitleEl = document.createElement('div');
@@ -207,7 +194,7 @@
       padding: 8px 0;
       width: 100%;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(124,77,255,0.10);
+      box-shadow: 0 8px 32px rgba(124,77,255,0.10);
       margin-top: 2px;
       transition: background 0.2s;
       user-select: none;
@@ -293,10 +280,10 @@
       // Visual state indicator: change opacity and shadow when active
       if (isOpen) {
         button.style.opacity = '0.7';
-        button.style.boxShadow = '0 4px 24px rgba(124,77,255,0.35)';
+        button.style.boxShadow = '0 8px 32px rgba(0,0,0,0.12)';
       } else {
         button.style.opacity = '1';
-        button.style.boxShadow = '0 4px 24px rgba(44,62,80,0.18)';
+        button.style.boxShadow = '0 8px 32px rgba(0,0,0,0.12)';
       }
     }
     

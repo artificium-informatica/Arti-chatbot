@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import WidgetLayout from './components/WidgetLayout';
 import AboutPage from './pages/AboutPage';
@@ -8,7 +8,6 @@ import ProductsPage from './pages/ProductsPage';
 import PricingPage from './pages/PricingPage';
 import ContactPage from './pages/ContactPage';
 import LandingPage from './pages/LandingPage';
-import { updatePageMeta, pageSEO } from './services/seoService';
 import './App.css';
 
 // Root redirect component for language detection
@@ -38,7 +37,6 @@ interface LocalizedAppProps {
 
 function LocalizedApp({ locale }: LocalizedAppProps) {
   const { i18n } = useTranslation();
-  const location = useLocation();
   
   // Check if static pages are enabled
   const staticPagesEnabled = import.meta.env.VITE_ENABLE_STATIC_PAGES !== 'false';
@@ -52,24 +50,6 @@ function LocalizedApp({ locale }: LocalizedAppProps) {
     document.documentElement.lang = locale;
   }, [locale, i18n]);
 
-  // Update SEO based on current route
-  useEffect(() => {
-    const path = location.pathname;
-    
-    // Update meta tags for home/landing page
-    if (path.endsWith('/')) {
-      updatePageMeta({
-        title: pageSEO.home.title,
-        description: pageSEO.home.description,
-        keywords: pageSEO.home.keywords,
-        ogTitle: pageSEO.home.ogTitle,
-        ogDescription: pageSEO.home.ogDescription,
-      });
-    }
-
-    // Scroll to top on route change
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location]);
 
   // If static pages are disabled, redirect to home
   if (!staticPagesEnabled) {

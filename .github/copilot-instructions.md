@@ -18,7 +18,7 @@ IMPORTANT! IF YOU NEED MORE DETAILS TO COMPLETE A TASK, ASK FIRST!
 8. Domain expertise augmentation: Only modify the latest user message; preserve earlier history. Follow existing extraction of bolded short label if present.
 9. Environment variable conventions:
 	- Frontend-exposed must start with `VITE_` (e.g. `VITE_DEFAULT_HUGGINGFACE_MODEL`, `VITE_WIDGET_BUTTON_PHOTO`).
-	- Widget configuration: `VITE_WIDGET_BUTTON_PHOTO`, `VITE_WIDGET_BUTTON_NAME`, `VITE_WIDGET_BUTTON_SUBTITLE`, `VITE_WIDGET_BUTTON_CTA`, `VITE_WIDGET_POSITION`, `VITE_WIDGET_WIDTH`, `VITE_WIDGET_HEIGHT`. These are injected into `src/widget.ts` at build time.
+	- Widget configuration: `VITE_WIDGET_BUTTON_PHOTO`, `VITE_WIDGET_BUTTON_SUBTITLE`, `VITE_WIDGET_BUTTON_CTA`, `VITE_WIDGET_POSITION`, `VITE_WIDGET_WIDTH`, `VITE_WIDGET_HEIGHT`. These are injected into `src/widget.ts` at build time.
 	- Server-only: `HUGGINGFACE_API_KEY`, flags (`ENABLE_RAG`, `CUSTOM_SYSTEM_PROMPT`), limits (`MAX_USER_MESSAGES`, `OUTPUT_TOKENS_LIMIT`, throttling vars).
 	- When adding new toggles, reflect them in all three design docs + README table.
 10. Conversation end logic: `conversationEnded: true` when `(messages.length >= (maxUserInteractions-1)*2)` BEFORE sending assistant reply. Keep formula consistent unless requirement changes.
