@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
-    "description": "Chcesz wykorzystać sztuczną inteligencję w swoim biznesie? Skontaktuj się z nami i umów na bezpłatną konsultację. Napisz lub zarezerwuj rozmowę, by porozmawiać o swoim projekcie.",
-    "keywords": "kontakt firma AI, konsultacje AI Polska, tworzenie oprogramowania Gdańsk",
-    "ogTitle": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
-    "ogDescription": "Skontaktuj się z nami, aby umówić bezpłatną konsultację. Porozmawiajmy o Twoim projekcie AI."
+    "title": "Sztuczna inteligencja w biznesie - kontakt | Artificium Informatica",
+    "description": "Porozmawiaj z nami o tym, jak wykorzystać sztuczną inteligencję w biznesie. Oferujemy bezpłatną konsultację i rozwiązania AI dopasowane do Twojej firmy.",
+    "keywords": "sztuczna inteligencja w biznesie",
+    "ogTitle": "Sztuczna inteligencja w biznesie - kontakt | Artificium Informatica",
+    "ogDescription": "Porozmawiaj z nami o tym, jak wykorzystać sztuczną inteligencję w biznesie. Oferujemy bezpłatną konsultację i rozwiązania AI dopasowane do Twojej firmy."
   },
   "hero": {
-    "title": "Skontaktuj się z Artificium Informatica – Rozpocznij swój projekt AI",
+    "title": "Skontaktuj się z nami – pomożemy wdrożyć sztuczną inteligencję w Twoim biznesie",
     "subtitle": "Zaczynamy!"
   },
   "intro": {
@@ -53,7 +53,7 @@
     "location": {
       "icon": "🌍",
       "title": "Lokalizacja",
-      "value": "Banino, okolice Gdańska, Polska",
+      "value": "Banino (koło Gdańska), Polska",
       "note": "Strefa czasowa: Europa (CET/CEST)"
     }
   },
@@ -61,11 +61,11 @@
     "title": "Najczęstsze pytania",
     "q1": {
       "question": "Jakie projekty realizujecie?",
-      "answer": "Specjalizujemy się w tworzeniu dedykowanych aplikacji AI i rozwiązań SaaS dla małych i średnich firm. Chętnie podejmujemy się mniejszych projektów – pomagamy małym firmom rosnąć, wykorzystując potencjał sztucznej inteligencji do tworzenia realnej wartości."
+      "answer": "Specjalizujemy się w tworzeniu dedykowanych aplikacji AI i rozwiązań SaaS dla małych i średnich firm. Chętnie podejmujemy się mniejszych projektów – pomagamy małym firmom rosnąć poprzez mądre wykorzystanie sztucznej inteligencji."
     },
     "q2": {
       "question": "Czy współpracujecie ze startupami?",
-      "answer": "Tak! Uwielbiamy współpracować z innowacyjnymi startupami. Oferujemy elastyczne warunki płatności i możliwość partnerstwa."
+      "answer": "Tak! Chętnie współpracujemy z innowacyjnymi startupami. Oferujemy elastyczne warunki płatności i możliwość partnerstwa."
     },
     "q3": {
       "question": "Jaka jest Wasza dostępność?",
