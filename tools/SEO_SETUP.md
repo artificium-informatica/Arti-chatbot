@@ -199,7 +199,7 @@ To add SEO support for a new page with full content (recommended):
    <!-- English Page -->
    <url>
      <loc>https://artificiuminformatica.pl/en/newpage</loc>
-     <lastmod>2025-10-18</lastmod>
+     <lastmod>2025-10-30</lastmod>
      <changefreq>monthly</changefreq>
      <priority>0.9</priority>
      <xhtml:link rel="alternate" hreflang="en" href="https://artificiuminformatica.pl/en/newpage" />
@@ -210,7 +210,7 @@ To add SEO support for a new page with full content (recommended):
    <!-- Polish Page -->
    <url>
      <loc>https://artificiuminformatica.pl/pl/newpage</loc>
-     <lastmod>2025-10-18</lastmod>
+     <lastmod>2025-10-30</lastmod>
      <changefreq>monthly</changefreq>
      <priority>0.9</priority>
      <xhtml:link rel="alternate" hreflang="en" href="https://artificiuminformatica.pl/en/newpage" />
