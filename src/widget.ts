@@ -333,12 +333,118 @@
   }
   
   /**
+   * Update button appearance based on screen size
+   */
+  function updateButtonAppearance(isMobile: boolean) {
+    if (!button) return;
+    
+    // Get child elements
+    const img = button.querySelector('img, div[style*="border-radius: 50%"]') as HTMLElement;
+    const subtitle = button.children[1] as HTMLElement;
+    const ctaBtn = button.children[2] as HTMLElement;
+    
+    if (isMobile) {
+      // Reduced version: transparent background, only image and CTA
+      button.style.cssText = `
+        position: fixed;
+        ${config.position.includes('bottom') ? 'bottom: 32px;' : 'top: 32px;'}
+        ${config.position.includes('right') ? 'right: 32px;' : 'left: 32px;'}
+        width: 80px;
+        background: transparent;
+        border-radius: 16px;
+        box-shadow: none;
+        z-index: ${config.zIndex};
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+        cursor: pointer;
+        transition: transform 0.2s;
+        border: none;
+        outline: none;
+        user-select: none;
+      `;
+      
+      // Hide subtitle on mobile
+      if (subtitle) {
+        subtitle.style.display = 'none';
+      }
+      
+      // Adjust image size for mobile
+      if (img) {
+        img.style.width = '58px';
+        img.style.height = '58px';
+        img.style.marginBottom = '8px';
+      }
+      
+      // Adjust CTA button for mobile
+      if (ctaBtn) {
+        ctaBtn.style.fontSize = '0.75rem';
+        ctaBtn.style.padding = '6px 12px';
+        ctaBtn.style.width = 'auto';
+        ctaBtn.style.whiteSpace = 'nowrap';
+      }
+    } else {
+      // Full version: white background with shadow, image, subtitle, and CTA
+      button.style.cssText = `
+        position: fixed;
+        ${config.position.includes('bottom') ? 'bottom: 32px;' : 'top: 32px;'}
+        ${config.position.includes('right') ? 'right: 32px;' : 'left: 32px;'}
+        width: 192px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        z-index: ${config.zIndex};
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px 12px 12px 12px;
+        cursor: pointer;
+        transition: box-shadow 0.2s, transform 0.2s;
+        border: none;
+        outline: none;
+        user-select: none;
+        opacity: ${isOpen ? '0.7' : '1'};
+      `;
+      
+      // Show subtitle on desktop
+      if (subtitle) {
+        subtitle.style.display = 'block';
+        subtitle.style.fontSize = '0.78rem';
+        subtitle.style.color = '#555';
+        subtitle.style.marginBottom = '12px';
+        subtitle.style.textAlign = 'center';
+        subtitle.style.lineHeight = '1.3';
+      }
+      
+      // Reset image size for desktop
+      if (img) {
+        img.style.width = '58px';
+        img.style.height = '58px';
+        img.style.marginBottom = '8px';
+      }
+      
+      // Reset CTA button for desktop
+      if (ctaBtn) {
+        ctaBtn.style.fontSize = '0.86rem';
+        ctaBtn.style.padding = '8px 0';
+        ctaBtn.style.width = '100%';
+        ctaBtn.style.whiteSpace = 'normal';
+      }
+    }
+  }
+  
+  /**
    * Responsive handling
    */
   function handleResize() {
-    if (!container) return;
-    
     const isMobile = window.innerWidth < 768;
+    
+    // Update button appearance based on screen size
+    updateButtonAppearance(isMobile);
+    
+    // Handle container responsive behavior
+    if (!container) return;
     
     if (isMobile) {
       container.style.cssText = `
