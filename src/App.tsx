@@ -8,6 +8,7 @@ import ProductsPage from './pages/ProductsPage';
 import PricingPage from './pages/PricingPage';
 import ContactPage from './pages/ContactPage';
 import LandingPage from './pages/LandingPage';
+import ArtiPage from './pages/ArtiPage';
 import './App.css';
 
 // Root redirect component for language detection
@@ -85,6 +86,9 @@ function App() {
         Do not remove or restrict this route unless you are deprecating the widget integration.
       */}
       <Route path="/widget" element={<WidgetLayout />} />
+      
+      {/* Arti landing page - standalone, no locale prefix */}
+      <Route path="/arti" element={<ArtiPage />} />
       
       <Route path="/en/*" element={<LocalizedApp locale="en" />} />
       <Route path="/pl/*" element={<LocalizedApp locale="pl" />} />
