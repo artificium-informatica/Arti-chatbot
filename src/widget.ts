@@ -10,9 +10,7 @@
   // Default configuration from environment variables (injected at build time)
   const defaultConfig = {
     position: import.meta.env.VITE_WIDGET_POSITION || 'bottom-right',
-    buttonColor: import.meta.env.VITE_WIDGET_BUTTON_COLOR || '#2c3e50',
-    buttonText: import.meta.env.VITE_WIDGET_BUTTON_TEXT || '💬',
-    buttonPhoto: import.meta.env.VITE_WIDGET_BUTTON_PHOTO || 'Arti_icon.png',
+    buttonPhoto: import.meta.env.VITE_CHATBOT_ICON || 'Arti_icon.png',
     buttonSubtitle: import.meta.env.VITE_WIDGET_BUTTON_SUBTITLE || 'Our Intelligent Assistant is ready to help you!',
     buttonCta: import.meta.env.VITE_WIDGET_BUTTON_CTA || 'Ask Arti',
     widgetUrl: '', // Will be set to current origin

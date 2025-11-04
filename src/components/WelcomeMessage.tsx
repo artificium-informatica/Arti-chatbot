@@ -5,6 +5,7 @@ import { getChatTranslations } from '../services/languageService';
 import './WelcomeMessage.css';
 
 const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
+const chatbotIcon = import.meta.env.VITE_CHATBOT_ICON || '';
 
 /**
  * WelcomeMessage component displays a static welcome message at the start of a conversation.
@@ -42,7 +43,17 @@ const WelcomeMessage: React.FC = () => {
 
   return (
     <div className="welcome-message">
-      <div className="welcome-avatar">{chatbotName}</div>
+      <div className="welcome-avatar">
+        {chatbotIcon ? (
+          <img 
+            src={chatbotIcon} 
+            alt={chatbotName}
+            className="welcome-avatar-image"
+          />
+        ) : (
+          chatbotName
+        )}
+      </div>
       <div className="welcome-content">
         <div className="welcome-bubble">
           <ReactMarkdown>{welcomeContent}</ReactMarkdown>

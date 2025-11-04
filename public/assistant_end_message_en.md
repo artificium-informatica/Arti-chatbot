@@ -5,7 +5,4 @@ If you'd like to learn more or continue the conversation, feel free to connect w
 📧  [Send email](mailto:contact@artificiuminformatica.pl)
 🔗  [Follow us on LinkedIn](https://www.linkedin.com/company/artificium-informatica)
 
-🔎 or use Social Bar icons below
-
-We look forward to exploring how Artificium Informatica can support your company growth.
 Have a great day! 🌿

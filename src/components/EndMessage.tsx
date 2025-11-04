@@ -5,6 +5,7 @@ import { getChatTranslations } from '../services/languageService';
 import './EndMessage.css';
 
 const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
+const chatbotIcon = import.meta.env.VITE_CHATBOT_ICON || '';
 
 /**
  * EndMessage component displays a static end message when the conversation limit is reached.
@@ -42,7 +43,17 @@ const EndMessage: React.FC = () => {
 
   return (
     <div className="end-message">
-      <div className="end-avatar">{chatbotName}</div>
+      <div className="end-avatar">
+        {chatbotIcon ? (
+          <img 
+            src={chatbotIcon} 
+            alt={chatbotName}
+            className="end-avatar-image"
+          />
+        ) : (
+          chatbotName
+        )}
+      </div>
       <div className="end-content">
         <div className="end-bubble">
           <ReactMarkdown>{endContent}</ReactMarkdown>

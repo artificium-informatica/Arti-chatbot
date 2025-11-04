@@ -29,10 +29,11 @@
   background: var(--widget-primary-color);
   color: white;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
+  position: relative;
 }
 
 .widget-header-title {
@@ -48,7 +49,7 @@
 .widget-header-name {
   font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.02em; 
 }
 
 .widget-minimize-btn {
@@ -63,6 +64,8 @@
   justify-content: center;
   border-radius: 4px;
   transition: background-color 0.2s ease;
+  position: absolute;
+  right: 16px;
 }
 
 .widget-minimize-btn:hover {

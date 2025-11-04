@@ -4,6 +4,7 @@ import type { Message as MessageType } from '../types';
 import './Message.css';
 
 const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
+const chatbotIcon = import.meta.env.VITE_CHATBOT_ICON || '';
 
 interface MessageProps {
   message: MessageType;
@@ -16,7 +17,17 @@ const Message: React.FC<MessageProps> = ({ message }) => {
   return (
     <div className={`message ${isUser ? 'message-user' : 'message-assistant'} ${hasError ? 'message-error' : ''}`}>
       <div className="message-avatar">
-        {isUser ? 'You' : chatbotName}
+        {isUser ? (
+          'You'
+        ) : chatbotIcon ? (
+          <img 
+            src={chatbotIcon} 
+            alt={chatbotName}
+            className="message-avatar-image"
+          />
+        ) : (
+          chatbotName
+        )}
       </div>
       <div className="message-content">
         <div className="message-bubble">

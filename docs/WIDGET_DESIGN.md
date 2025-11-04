@@ -462,7 +462,7 @@ VITE_WIDGET_WIDTH=400                   # Width in pixels
 VITE_WIDGET_HEIGHT=600                  # Height in pixels
 
 # Card-Style Button Configuration (current implementation)
-VITE_WIDGET_BUTTON_PHOTO=Arti_icon.png         # Profile image filename (file in public/ folder)
+VITE_CHATBOT_ICON=Arti_icon.png         # Profile image filename (file in public/ folder)
 VITE_WIDGET_BUTTON_SUBTITLE="Ask our AI virtual assistant about us, our products and services!"
 VITE_WIDGET_BUTTON_CTA="Ask Arti"              # CTA button text
 
@@ -1150,7 +1150,7 @@ This approach provides the best balance of simplicity, security, and functionali
      - Moved widget launcher from `public/widget.js` to `src/widget.ts` (TypeScript source)
      - Updated `vite.config.ts` to build widget.ts as separate entry point → `dist/widget.js`
      - Environment variables now injected at build time via `import.meta.env`
-     - Widget configuration from `.env.local`: VITE_WIDGET_BUTTON_PHOTO, VITE_WIDGET_BUTTON_SUBTITLE, VITE_WIDGET_BUTTON_CTA
+     - Widget configuration from `.env.local`: VITE_CHATBOT_ICON, VITE_WIDGET_BUTTON_SUBTITLE, VITE_WIDGET_BUTTON_CTA
      - Maintains backward compatibility with `window.AIChatWidgetConfig` for customer overrides
    - **Impact**: 
      - Widget button appearance (photo, name, subtitle, CTA) now configurable via environment variables

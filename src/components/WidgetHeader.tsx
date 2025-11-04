@@ -1,8 +1,8 @@
 import { IoRemove } from 'react-icons/io5';
 import '../styles/widget.css';
 
-const chatbotName = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
-
+const name = import.meta.env.VITE_CHATBOT_NAME || 'Arti';
+const chatbotName = name + " Virtual Assistant"
 const WidgetHeader = () => {
   const handleMinimize = () => {
     // Notify parent window to close widget
@@ -38,7 +38,7 @@ const WidgetHeader = () => {
   return (
     <div className="widget-header">
       <div className="widget-header-title">
-        <span className="widget-header-icon">💬</span>
+        {/* <span className="widget-header-icon">💬</span> */}
         <span className="widget-header-name">{chatbotName}</span>
       </div>
       <button
