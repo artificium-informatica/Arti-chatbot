@@ -26,7 +26,7 @@ const ArtiPage: React.FC = () => {
     try {
       // Create mailto link with pre-filled subject and body
       const subject = encodeURIComponent('Arti Product - Early Access Request');
-      const body = encodeURIComponent(`I would like to be notified when Arti launches.\n\nEmail: ${email}\n\nThank you!`);
+      const body = encodeURIComponent(`I want to join Arti mailing list and receive news and updates about Arti.\n\nEmail: ${email}\n\nThank you!`);
       const mailtoLink = `mailto:contact@artificiuminformatica.pl?subject=${subject}&body=${body}`;
       
       // Open mailto link
@@ -139,7 +139,7 @@ const ArtiPage: React.FC = () => {
         {/* FINAL CTA SECTION */}
         <section className="arti-final-cta" id="notify-section">
           <h2 className="arti-final-headline">
-            Stay in the loop — be first to hear about Arti updates and news.
+            Stay in the loop — be first to hear news and updates about Arti.
           </h2>
           
           <form onSubmit={handleEmailSubmit} className="arti-email-form">
@@ -163,7 +163,7 @@ const ArtiPage: React.FC = () => {
 
           {submitStatus === 'success' && (
             <p className="arti-submit-message arti-submit-success">
-              ✓ Thank you! We'll notify you when Arti launches.
+              ✓ Thank you! You subscribed to receive e-mail news and updates about Arti.
             </p>
           )}
 
