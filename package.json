@@ -1,18 +1,16 @@
 {
-  "name": "ai-chatbot",
+  "name": "ai-chatbot-widget",
+  "version": "1.0.0",
+  "description": "Embeddable AI chatbot widget for customer websites",
   "private": true,
-  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "dev:netlify": "netlify dev",
     "build": "tsc -b && vite build",
-    "build:seo": "npm run build && node tools/generate-seo-with-content.cjs && node tools/copy-seo-files.cjs",
-    "generate:seo": "node tools/generate-seo-with-content.cjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "functions:serve": "netlify functions:serve",
-    "deploy": "netlify deploy --prod"
+    "functions:serve": "netlify functions:serve"
   },
   "dependencies": {
     "@huggingface/inference": "^4.8.0",

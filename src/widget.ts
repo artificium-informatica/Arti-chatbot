@@ -27,10 +27,28 @@
   // Set widget URL to current script's origin
   if (!config.widgetUrl) {
     const scriptTag = document.currentScript as HTMLScriptElement;
-    if (scriptTag) {
+    if (scriptTag && scriptTag.src) {
+      // Classic script tag - use currentScript
       const url = new URL(scriptTag.src);
       config.widgetUrl = url.origin + '/widget';
+    } else if (typeof import.meta !== 'undefined' && import.meta.url) {
+      // ES module - use import.meta.url
+      const url = new URL(import.meta.url);
+      config.widgetUrl = url.origin + '/widget';
+      console.log('AI Chat Widget: Using import.meta.url origin', config.widgetUrl);
+    } else {
+      // Last resort fallback
+      config.widgetUrl = window.location.origin + '/widget';
+      console.log('AI Chat Widget: Using window.location fallback origin', config.widgetUrl);
     }
+  }
+  
+  // Also ensure we have the origin for postMessage
+  let widgetOrigin = '';
+  try {
+    widgetOrigin = new URL(config.widgetUrl).origin;
+  } catch {
+    widgetOrigin = window.location.origin;
   }
   
   // Widget state
@@ -290,7 +308,7 @@
       iframe.contentWindow.postMessage({
         type: 'widget-state-change',
         isOpen: isOpen
-      }, config.widgetUrl);
+      }, widgetOrigin);
     }
   }
   
