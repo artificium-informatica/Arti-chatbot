@@ -28,16 +28,10 @@
   if (!config.widgetUrl) {
     const scriptTag = document.currentScript as HTMLScriptElement;
     if (scriptTag && scriptTag.src) {
-      // Classic script tag - use currentScript
       const url = new URL(scriptTag.src);
       config.widgetUrl = url.origin + '/widget';
-    } else if (typeof import.meta !== 'undefined' && import.meta.url) {
-      // ES module - use import.meta.url
-      const url = new URL(import.meta.url);
-      config.widgetUrl = url.origin + '/widget';
-      console.log('AI Chat Widget: Using import.meta.url origin', config.widgetUrl);
     } else {
-      // Last resort fallback
+      // Fallback to window.location
       config.widgetUrl = window.location.origin + '/widget';
       console.log('AI Chat Widget: Using window.location fallback origin', config.widgetUrl);
     }
