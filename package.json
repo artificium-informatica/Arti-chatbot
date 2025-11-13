@@ -1,18 +1,26 @@
 {
-  "name": "ai-chatbot",
+  "name": "ai-chatbot-widget",
+  "version": "1.0.0",
+  "description": "Embeddable AI chatbot widget for customer websites",
+  "changelog": {
+    "1.0.0": {
+      "breakingChanges": [
+        "All static pages have been removed.",
+        "Project scope has changed entirely to focus on the embeddable AI chatbot widget.",
+        "Previous static site functionality is no longer available."
+      ],
+      "migrationNotes": "If you were using static pages or relied on the previous project structure, please review the new architecture and migrate your integration to use the embeddable widget. See README.md for updated usage instructions."
+    }
+  },
   "private": true,
-  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "dev:netlify": "netlify dev",
     "build": "tsc -b && vite build",
-    "build:seo": "npm run build && node tools/generate-seo-with-content.cjs && node tools/copy-seo-files.cjs",
-    "generate:seo": "node tools/generate-seo-with-content.cjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "functions:serve": "netlify functions:serve",
-    "deploy": "netlify deploy --prod"
+    "functions:serve": "netlify functions:serve"
   },
   "dependencies": {
     "@huggingface/inference": "^4.8.0",

@@ -311,8 +311,12 @@
     </div>
   </div>
 
-  <!-- Widget Integration - SINGLE LINE -->
-  <script src="http://localhost:8888/widget.js"></script>
+   <!-- Widget Integration:
+       In development (when running Vite locally), use type="module" because Vite serves the TypeScript source as an ES module.
+       In production, use the built widget.js as a regular script WITHOUT type="module":
+       <script src="https://yourdomain.com/widget.js"></script>
+  -->
+  <script type="module" src="http://localhost:8888/widget.js"></script>
 
   <!-- Optional: Custom Configuration (commented out - uncomment to test) -->
   <!--

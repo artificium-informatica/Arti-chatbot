@@ -1,15 +1,20 @@
-# AI-powered Virtual Assistant Application
+# AI Chatbot Widget
 
-A modern, responsive AI-powered Virtual Assistant application built with React, TypeScript, and Netlify Serverless Functions. Features real-time conversations with AI models through HuggingFace API integration.
+An embeddable AI chatbot widget built with React, TypeScript, and Netlify Serverless Functions. Designed for integration into customer websites with customizable branding and multi-provider LLM support.
 
 ## ✨ Features
 
-- **Modern UI**: Clean, responsive design with message bubbles and typing indicators
+- **Embeddable Widget**: Easy integration via script tag + iframe
+- **Widget Launcher**: Floating button that opens chat interface
+- **Multi-Provider LLM**: Support for HuggingFace, OpenAI (Anthropic ready)
 - **Real-time Chat**: Live conversations with AI assistant
+- **Customizable Branding**: Per-customer configuration (colors, icon, name)
+- **Multilingual**: English and Polish support (configurable per deployment)
 - **Session Storage**: Chat history persisted during browser session
-- **Error Handling**: Robust error handling with user-friendly messages
+- **RAG Support**: Optional Retrieval-Augmented Generation
 - **Serverless Backend**: Netlify Functions for secure API calls
-- **Mobile Responsive**: Optimized for smartphones, tablets, and desktop
+- **Mobile Responsive**: Optimized for all device sizes
+- **API Throttling**: Rate limiting and queue management
 
 
 UI based on [Figma project designed by slothUI](https://www.figma.com/community/file/1393822153168458311)
@@ -22,7 +27,7 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 ### Prerequisites
 
 - Node.js 20+ installed
-- HuggingFace account and API key
+- At least one LLM provider API key (HuggingFace or OpenAI)
 - Git
 
 ### Installation
@@ -43,23 +48,23 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
    # Copy the example file
    cp .env.local.example .env.local
    
-   # Edit .env.local and add your HuggingFace API key and LLM model of your choice
+   # Edit .env.local and configure for your customer deployment
+   # See Configuration section below for all options
    ```
 
 4. **Run the development server**
    ```bash
-   # For frontend development
-   npm run dev
-   
    # For full-stack development with functions
    npm run dev:netlify
    ```
 
 5. **Open your browser**
-   - Frontend only: http://localhost:5173
-   - With Netlify Functions: http://localhost:8888
+   - Widget interface: http://localhost:8888/widget
+   - Test page: http://localhost:8888/test-widget.html
 
-## 🔑 Getting HuggingFace API Key
+## 🔑 Getting API Keys
+
+### HuggingFace
 
 1. Visit [HuggingFace](https://huggingface.co/)
 2. Sign up or log in to your account
@@ -67,141 +72,108 @@ UI based on [Figma project designed by slothUI](https://www.figma.com/community/
 4. Create a new token with read permissions
 5. Copy the token to your `.env.local` file
 
+### OpenAI
+
+1. Visit [OpenAI Platform](https://platform.openai.com/)
+2. Sign up or log in to your account
+3. Navigate to API keys section
+4. Create a new API key
+5. Copy the key to your `.env.local` file
+
 
 ## 🔧 Development Scripts
 
-- `npm run dev` - Start development server (frontend only)
-- `npm run dev:netlify` - Start with Netlify Functions
+- `npm run dev:netlify` - Start with Netlify Functions (recommended)
 - `npm run build` - Build for production
-- `npm run build:seo` - Build with SEO static files (recommended for production)
-- `npm run generate:seo` - Generate static SEO HTML files only
 - `npm run lint` - Run ESLint
 - `npm run preview` - Preview production build
 - `npm run deploy` - Deploy to Netlify
 
-## 🔍 SEO Configuration
+## 🎨 Widget Integration
 
-This project includes **production-grade SEO optimization** with full content pre-rendering for web crawlers while maintaining the React SPA experience for users.
+Once deployed, integrate the widget into any website:
 
-⚠️ **Critical**: Search engines rank based on **actual page content** (500+ words), not just meta tags! Our hybrid approach solves the SPA SEO problem.
-
-### The Problem with SPA SEO
-
-Traditional React SPAs have two fatal SEO flaws:
-1. **Client-side rendering**: Meta tags load via JavaScript (crawlers may miss them)
-2. **No actual content**: Crawlers see only the shell HTML, no indexable text content
-
-Result: Poor rankings, missing social previews, low keyword visibility.
-
-### Our Solution
-
-**Hybrid Architecture**: Different content for crawlers vs. users, served via Netlify redirects.
-
-| Visitor Type | URL Visited | What They Get | Benefits |
-|-------------|-------------|---------------|----------|
-| **Googlebot** | `/en/about` | `/_seo/en/about.html` (static HTML) | ✅ 500-1000 words content<br>✅ All meta tags<br>✅ Proper H1/H2/H3<br>✅ Fast (8-12 KB)<br>✅ **No React SPA** |
-| **User (Chrome)** | `/en/about` | `/index.html` (React SPA) | ✅ Full SPA experience<br>✅ Dynamic interactions<br>✅ Client-side routing |
-
-### Building with SEO
-
-```bash
-# Recommended for production deployment
-npm run build:seo
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Website</title>
+</head>
+<body>
+  <h1>Welcome to My Site</h1>
+  
+  <!-- Add widget script -->
+  <script src="https://your-widget.netlify.app/widget.js"></script>
+  
+  <!-- Optional: Configure widget via window.AIChatWidgetConfig -->
+  <script>
+    window.AIChatWidgetConfig = {
+      position: 'bottom-right',
+      width: 400,
+      height: 600
+    };
+  </script>
+</body>
+</html>
 ```
 
-This command:
-1. Builds the React app (`npm run build`)
-2. Generates 12 static HTML files with **full page content** (6 pages × 2 languages)
-3. Copies them to `dist/_seo/` for crawler serving via Netlify redirects
-
-**Output**: Each SEO file contains:
-- ✅ 500-1000 words of actual content (extracted from locale JSON files)
-- ✅ All meta tags (title, description, keywords, OG, Twitter Card)
-- ✅ Proper semantic HTML (H1, H2, H3, sections, lists)
-- ✅ Internal navigation links
-- ✅ Hreflang tags (bilingual EN/PL support)
-- ✅ Schema.org structured data
-- ✅ **Critically**: NO React SPA loading (crawlers see pure HTML)
-
-**Why full content matters**: Google ranks based on content quality and quantity. Meta tags alone give you 20% of SEO value; content gives you the other 80%. See [`tools/SEO_CONTENT_PROBLEM.md`](tools/SEO_CONTENT_PROBLEM.md) for the full explanation.
-
-### SEO Content Management
-
-All SEO metadata is stored in locale JSON files:
-- `src/locales/en/*.json` - English SEO content
-- `src/locales/pl/*.json` - Polish SEO content
-
-Each page has a `seo` section with:
-- `title` - Page title
-- `description` - Meta description
-- `keywords` - SEO keywords
-- `ogTitle` - Open Graph title (social media)
-- `ogDescription` - Open Graph description
-
-**Example** (`src/locales/en/about.json`):
-```json
-{
-  "seo": {
-    "title": "About Us - AI Solutions Company",
-    "description": "Learn about our company...",
-    "keywords": "AI company, development team, experts",
-    "ogTitle": "About Us - AI Experts",
-    "ogDescription": "Meet the team behind innovative solutions"
-  }
-}
-```
-
-### Testing SEO
-
-```bash
-# Test as a web crawler
-curl -A "Googlebot" https://artificiuminformatica.pl/en/about
-
-# Check for keywords meta tag
-curl -A "Googlebot" https://artificiuminformatica.pl/en/about | grep "keywords"
-```
-
-**Tools for testing:**
-- [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
-- [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
-- [Twitter Card Validator](https://cards-dev.twitter.com/validator)
-
-📖 **Full documentation**: See [`tools/SEO_SETUP.md`](tools/SEO_SETUP.md) for complete setup guide
+The widget will appear as a floating button in the specified position.
 
 ## 🌐 Deployment
 
-### Netlify Deployment
+### Per-Customer Deployment
 
-1. **Build and deploy**
+Each customer gets their own Netlify deployment:
+
+1. **Clone this repository for the customer**
    ```bash
-   npm run build
-   npm run deploy
+   git clone https://github.com/yourusername/ai-chatbot-widget.git customer-name-widget
+   cd customer-name-widget
    ```
 
-2. **Set environment variables in Netlify**
-   - Go to Netlify dashboard
-   - Site settings → Environment variables
+2. **Configure customer environment variables**
+   ```bash
+   # Edit .env.local with customer-specific settings
+   # See Configuration section below
+   ```
+
+3. **Create Netlify site**
+   ```bash
+   netlify sites:create --name customer-name-widget
+   ```
+
+4. **Set environment variables in Netlify**
+   ```bash
+   netlify env:import .env.local
+   ```
+
+5. **Deploy**
+   ```bash
+   npm run build
+   netlify deploy --prod
+   ```
+
+6. **Provide integration code to customer**
+   ```html
+   <script src="https://customer-name-widget.netlify.app/widget.js"></script>
+   ```
 
 
-3. **Domain configuration**
-   - Custom domain setup in Netlify dashboard
-   - HTTPS automatically configured
-
-
-## 🧪 Testing the Integration
+## 🧪 Testing the Widget
 
 1. Start the development server with `npm run dev:netlify`
-2. Open http://localhost:8888
-3. Type a message and press Enter
-4. Verify the AI responds correctly
-5. Check browser console for any errors
-6. Test error scenarios (invalid API key, network issues)
+2. Open http://localhost:8888/test-widget.html to see the widget in action
+3. Or open http://localhost:8888/widget directly to test the iframe view
+4. Type a message and press Enter
+5. Verify the AI responds correctly
+6. Check browser console for any errors
+7. Test error scenarios (invalid API key, network issues)
 
-## 🔧 Configuration - Environment Variables for AI-powered Virtual Assistant
+## 🔧 Configuration - Environment Variables for AI Chatbot Widget
 
 ### Provider Configuration
 
-The application supports multiple AI providers. Configure at least one provider's API key:
+The widget supports multiple AI providers. Configure at least one provider's API key:
 
 | Provider | Variable | Description |
 |----------|----------|-------------|
@@ -226,11 +198,23 @@ The application supports multiple AI providers. Configure at least one provider'
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `VITE_SHOW_LLM_SELECTION` | Enable model selection dropdown | `true` |
+| `VITE_SHOW_LLM_SELECTION` | Enable model selection dropdown | `false` |
 | `VITE_CHAT_LANGUAGE` | UI language (`en` or `pl`) | `en` |
-| `VITE_MAX_MESSAGE_SIZE` | Character limit for user messages | `1000` |
+| `VITE_MAX_MESSAGE_SIZE` | Character limit for user messages | `500` |
 | `VITE_CHATBOT_NAME` | Chatbot display name | `Arti` |
-| `VITE_CHAT_ROUTE` | Route path for chat interface | `/` |
+| `VITE_COMPANY_NAME` | Customer company name | Required |
+| `VITE_COMPANY_WEBSITE` | Customer website URL | Required |
+
+### Widget Appearance
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `VITE_CHATBOT_ICON` | Icon filename in public/ | `Arti_icon.png` |
+| `VITE_WIDGET_BUTTON_SUBTITLE` | Button subtitle text | `Ask our AI assistant!` |
+| `VITE_WIDGET_BUTTON_CTA` | Call-to-action text | `Ask Arti` |
+| `VITE_WIDGET_POSITION` | Position (`bottom-right`, `bottom-left`, etc.) | `bottom-right` |
+| `VITE_WIDGET_WIDTH` | Widget width in pixels | `400` |
+| `VITE_WIDGET_HEIGHT` | Widget height in pixels | `600` |
 
 See `.env.local.example` for complete configuration options including backend settings (RAG, throttling, system prompts, etc.).
 
@@ -242,23 +226,40 @@ Create a `.env.local` file in the root directory for local development:
 HUGGINGFACE_API_KEY=your_huggingface_api_key_here
 OPENAI_API_KEY=your_openai_api_key_here
 
-# Multi-provider model configuration (new format)
+# Model configuration
 VITE_DEFAULT_MODEL=openai:gpt-4o-mini
 VITE_AVAILABLE_MODELS=openai:gpt-4o,openai:gpt-4o-mini,huggingface:Qwen/Qwen3-30B-A3B-Instruct-2507
 
-# OR use legacy HuggingFace-only format (still supported)
-# VITE_DEFAULT_HUGGINGFACE_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507
-# VITE_HUGGINGFACE_AVAILABLE_MODELS=Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Llama-3.1-8B-Instruct
+# Customer Configuration
+VITE_CHATBOT_NAME=Arti
+VITE_COMPANY_NAME=Customer Company Name
+VITE_COMPANY_WEBSITE=https://customer-website.com
+
+# Widget Appearance
+VITE_CHATBOT_ICON=Arti_icon.png
+VITE_WIDGET_BUTTON_SUBTITLE=Ask our AI assistant!
+VITE_WIDGET_BUTTON_CTA=Ask Arti
+VITE_WIDGET_POSITION=bottom-right
+VITE_WIDGET_WIDTH=400
+VITE_WIDGET_HEIGHT=600
 
 # UI Configuration
-VITE_SHOW_LLM_SELECTION=true
+VITE_SHOW_LLM_SELECTION=false
 VITE_CHAT_LANGUAGE=en
-VITE_MAX_MESSAGE_SIZE=1000
-# VITE_CHAT_ROUTE=/chat  # Optional: change chat route (default: /)
+VITE_MAX_MESSAGE_SIZE=500
+
+# Backend Configuration
+MAX_USER_MESSAGES=10
+OUTPUT_TOKENS_LIMIT=500
+ENABLE_RAG=true
+CUSTOM_SYSTEM_PROMPT=true
+CHATBOT_DOMAIN_EXPERTISE=customer service and support
+THROTTLING_INTERVAL=2000
+THROTTLING_QUEUE_LENGTH=5
 ```
 
 ### Production (Netlify)
-Configure these environment variables in your Netlify dashboard:
+Configure these environment variables in your Netlify dashboard for each customer deployment:
 
 1. Go to your Netlify site dashboard
 2. Navigate to Site settings > Environment variables
@@ -273,13 +274,34 @@ Configure these environment variables in your Netlify dashboard:
 - `VITE_DEFAULT_MODEL`: Default model with provider prefix (e.g., `openai:gpt-4o-mini`)
 - `VITE_AVAILABLE_MODELS`: Comma-separated list of models with provider prefixes
 
+**Customer Configuration** (customize per customer):
+- `VITE_CHATBOT_NAME`: Customer's chatbot name
+- `VITE_COMPANY_NAME`: Customer company name
+- `VITE_COMPANY_WEBSITE`: Customer website URL
+
+**Widget Configuration** (customize per customer):
+- `VITE_CHATBOT_ICON`: Icon filename
+- `VITE_WIDGET_BUTTON_SUBTITLE`: Button subtitle
+- `VITE_WIDGET_BUTTON_CTA`: Call-to-action text
+- `VITE_WIDGET_POSITION`: Widget position
+- `VITE_WIDGET_WIDTH`: Width in pixels
+- `VITE_WIDGET_HEIGHT`: Height in pixels
+
 **UI Configuration**:
 - `VITE_SHOW_LLM_SELECTION`: Enable model selection (true/false)
 - `VITE_CHAT_LANGUAGE`: Language code (en/pl)
 - `VITE_MAX_MESSAGE_SIZE`: Character limit for messages
-- `VITE_CHAT_ROUTE`: Chat interface route path (default: `/`)
 
-See `.env.local.example` for all available backend configuration options.
+**Backend Configuration**:
+- `MAX_USER_MESSAGES`: Conversation limit
+- `OUTPUT_TOKENS_LIMIT`: Token limit
+- `ENABLE_RAG`: Enable RAG (true/false)
+- `CUSTOM_SYSTEM_PROMPT`: Enable custom prompts (true/false)
+- `CHATBOT_DOMAIN_EXPERTISE`: Domain specialization
+- `THROTTLING_INTERVAL`: Rate limit interval (ms)
+- `THROTTLING_QUEUE_LENGTH`: Queue size
+
+See `.env.local.example` for all available options.
 
 ### Getting API Keys
 
@@ -302,7 +324,8 @@ See `.env.local.example` for all available backend configuration options.
 - Never commit API keys to version control
 - Use different API keys for development and production
 - Regularly rotate your API keys
-- Monitor API usage in HuggingFace dashboard
+- Monitor API usage in provider dashboards
+- Each customer deployment should have isolated API keys
 
 ## 🐛 Troubleshooting
 

@@ -622,7 +622,6 @@ VITE_SHOW_LLM_SELECTION=true
 VITE_MAX_MESSAGE_SIZE=1000
 VITE_CHAT_LANGUAGE=en
 VITE_CHATBOT_NAME=Arti
-VITE_CHAT_ROUTE=/  # Optional: change chat route (default: /)
 
 # Navigation & Static Pages
 VITE_ENABLE_NAVIGATION_MENU=true  # Show/hide hamburger menu
@@ -783,7 +782,6 @@ VITE_HUGGINGFACE_AVAILABLE_MODELS=Qwen/Qwen3-30B-A3B-Instruct-2507,meta-llama/Ll
    - `/{lang}/products` - Products page
    - `/{lang}/pricing` - Pricing page
    - `/{lang}/contact` - Contact page
-   - Configurable chat route via `VITE_CHAT_ROUTE` (default: `/`)
 4. **Navigation Menu**: Hamburger menu (mobile) or desktop navigation bar for static pages
 5. **Language Switching**: LanguageSwitcher component updates locale and redirects to corresponding route
 
