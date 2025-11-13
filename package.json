@@ -2,6 +2,16 @@
   "name": "ai-chatbot-widget",
   "version": "1.0.0",
   "description": "Embeddable AI chatbot widget for customer websites",
+  "changelog": {
+    "1.0.0": {
+      "breakingChanges": [
+        "All static pages have been removed.",
+        "Project scope has changed entirely to focus on the embeddable AI chatbot widget.",
+        "Previous static site functionality is no longer available."
+      ],
+      "migrationNotes": "If you were using static pages or relied on the previous project structure, please review the new architecture and migrate your integration to use the embeddable widget. See README.md for updated usage instructions."
+    }
+  },
   "private": true,
   "type": "module",
   "scripts": {

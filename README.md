@@ -204,7 +204,6 @@ The widget supports multiple AI providers. Configure at least one provider's API
 | `VITE_CHATBOT_NAME` | Chatbot display name | `Arti` |
 | `VITE_COMPANY_NAME` | Customer company name | Required |
 | `VITE_COMPANY_WEBSITE` | Customer website URL | Required |
-| `VITE_CHAT_ROUTE` | Widget route path | `/widget` |
 
 ### Widget Appearance
 
@@ -248,7 +247,6 @@ VITE_WIDGET_HEIGHT=600
 VITE_SHOW_LLM_SELECTION=false
 VITE_CHAT_LANGUAGE=en
 VITE_MAX_MESSAGE_SIZE=500
-VITE_CHAT_ROUTE=/widget
 
 # Backend Configuration
 MAX_USER_MESSAGES=10
@@ -293,7 +291,6 @@ Configure these environment variables in your Netlify dashboard for each custome
 - `VITE_SHOW_LLM_SELECTION`: Enable model selection (true/false)
 - `VITE_CHAT_LANGUAGE`: Language code (en/pl)
 - `VITE_MAX_MESSAGE_SIZE`: Character limit for messages
-- `VITE_CHAT_ROUTE`: Widget route path (default: `/widget`)
 
 **Backend Configuration**:
 - `MAX_USER_MESSAGES`: Conversation limit

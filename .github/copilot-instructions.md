@@ -7,7 +7,6 @@ IMPORTANT! IF YOU NEED MORE DETAILS TO COMPLETE A TASK, ASK FIRST!
 1. Start EVERY task by reading & aligning: `docs/REQUIREMENTS.md` (scope), `docs/DESIGN.md` (summary). If user requests a significant work read also `docs/DESIGN_FULL.md` (details). If behavior changes, update ONLY these existing docs (no new doc files) plus this file if guidance shifts.
 2. Architecture (do not fight it):
 	- React + TypeScript SPA (Vite). UI components in `src/components/*`; cross-cutting state via React Context in `src/contexts/*`.
-	- Routing: React Router with widget route via `VITE_CHAT_ROUTE` (default: `/widget`). Simple routing for iframe embedding.
 	- Services layer (`src/services/*`): Chat API (`chatService.ts`), model config (`modelService.ts`), storage/session (`storageService.ts`), predefined messages (`predefinedMessageService.ts`). Keep new logic here, not inside components.
 	- Backend: Single Netlify Function `netlify/functions/chat.ts` orchestrates: system prompt injection → domain expertise tagging → optional RAG context → throttled LLM `chatCompletion` → structured JSON reply.
 	- RAG utilities isolated in `netlify/functions/utils/ragUtils.ts`; API rate limiting in `apiThrottler.ts` (singleton FIFO queue + interval). Avoid duplicating these concerns.

@@ -622,7 +622,6 @@ THROTTLING_QUEUE_LENGTH=5                   # Max concurrent requests
 # Advanced (rarely changed)
 VITE_ENABLE_STATIC_PAGES=false
 VITE_ENABLE_NAVIGATION_MENU=false
-VITE_CHAT_ROUTE=/widget
 ```
 
 **Removed from Widget:**

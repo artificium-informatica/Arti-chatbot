@@ -92,7 +92,7 @@ Frontend (exposed to browser - VITE_ prefix):
 - `VITE_CHATBOT_NAME` - Chatbot display name
 - `VITE_COMPANY_NAME` - Customer company name
 - `VITE_COMPANY_WEBSITE` - Customer website URL
-- `VITE_CHAT_ROUTE` - Widget route path (default: '/widget')
+
 - Widget appearance:
   - `VITE_CHATBOT_ICON` - Icon filename
   - `VITE_WIDGET_BUTTON_SUBTITLE` - Button subtitle text
